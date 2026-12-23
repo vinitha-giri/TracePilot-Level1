@@ -1,0 +1,20 @@
+[
+{"id": "c0", "expect": "database_connectivity", "logs": [["unit-a", 5, "Every attempt to open a database session ended in a timeout"]], "component": "unit-a", "relevant": [0], "kind": "clear"},
+{"id": "c1", "expect": "authentication_permissions_connectivity", "logs": [["unit-a", 5, "Login to the bucket was turned down because the key is no longer valid"]], "component": "unit-a", "relevant": [0], "kind": "clear"},
+{"id": "c2", "expect": "api_or_dependency", "logs": [["unit-a", 5, "The carrier endpoint keeps bouncing our calls with too many requests"]], "component": "unit-a", "relevant": [0], "kind": "clear"},
+{"id": "c3", "expect": "infrastructure_or_configuration", "logs": [["unit-a", 5, "The pod was killed after it exceeded its memory allowance"]], "component": "unit-a", "relevant": [0], "kind": "clear"},
+{"id": "c4", "expect": "data_pipeline", "logs": [["unit-a", 5, "Nightly task is hung and the downstream batch never started"]], "component": "unit-a", "relevant": [0], "kind": "clear"},
+{"id": "c5", "expect": "schema_or_data_contract", "logs": [["unit-a", 5, "Writes are failing since the attribute delivery_slot disappeared from the payload"]], "component": "unit-a", "relevant": [0], "kind": "clear"},
+{"id": "c6", "expect": "data_quality", "logs": [["unit-a", 5, "Half of the rows arrived blank and several order values are negative"]], "component": "unit-a", "relevant": [0], "kind": "clear"},
+{"id": "c7", "expect": "framework_or_application_code", "logs": [["unit-a", 5, "Unhandled exception crashed the export function"]], "component": "unit-a", "relevant": [0], "kind": "clear"},
+{"id": "b0", "expect": null, "logs": [["unit-a", 5, "Updated the on-call guide section about database timeouts"]], "relevant": [], "kind": "ambiguous"},
+{"id": "b1", "expect": null, "logs": [["unit-a", 5, "Chaos exercise: we pretended the vendor API was throttling"]], "relevant": [], "kind": "ambiguous"},
+{"id": "b2", "expect": null, "logs": [["unit-a", 5, "Token expiry reminder: rotate within the next two weeks"]], "relevant": [], "kind": "ambiguous"},
+{"id": "b3", "expect": null, "logs": [["unit-a", 5, "No action needed, the disk full alert from last night cleared itself"]], "relevant": [], "kind": "ambiguous"},
+{"id": "b4", "expect": null, "logs": [["unit-a", 5, "Engineer asked whether a 403 is possible after the migration"]], "relevant": [], "kind": "ambiguous"},
+{"id": "b5", "expect": null, "logs": [["unit-a", 5, "Circuit breaker configured to open on repeated timeouts"]], "relevant": [], "kind": "ambiguous"},
+{"id": "b6", "expect": null, "logs": [["unit-a", 5, "Added unit tests for missing column handling"]], "relevant": [], "kind": "ambiguous"},
+{"id": "b7", "expect": null, "logs": [["unit-a", 5, "Support macro for failed payments was renamed"]], "relevant": [], "kind": "ambiguous"},
+{"id": "b8", "expect": null, "logs": [["unit-a", 5, "Latency dashboard now shows an error rate panel"]], "relevant": [], "kind": "ambiguous"},
+{"id": "b9", "expect": null, "logs": [["unit-a", 5, "Memory limit increased so pods are not killed"]], "relevant": [], "kind": "ambiguous"}
+]

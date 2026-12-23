@@ -1,0 +1,117 @@
+{
+  "metrics": {
+    "precision": 1.0,
+    "recall": 0.5733,
+    "specificity": 1.0,
+    "f1": 0.7288,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.4267
+  },
+  "data": "SYNTHETIC",
+  "seed": 2026,
+  "per_cell": 50,
+  "levels": {
+    "clean": {
+      "cases": 150,
+      "top_accuracy": 1.0,
+      "coverage": 1.0,
+      "wrong_verified": 0,
+      "verified_accuracy": 1.0
+    },
+    "moderate": {
+      "cases": 150,
+      "top_accuracy": 0.9467,
+      "coverage": 0.62,
+      "wrong_verified": 0,
+      "verified_accuracy": 1.0
+    },
+    "severe": {
+      "cases": 150,
+      "top_accuracy": 0.6667,
+      "coverage": 0.1,
+      "wrong_verified": 0,
+      "verified_accuracy": 1.0
+    },
+    "unknown_cause": {
+      "cases": 150,
+      "top_accuracy": 0.0,
+      "coverage": 0.0,
+      "wrong_verified": 0,
+      "verified_accuracy": null
+    }
+  },
+  "calibration_all": {
+    "count": 600,
+    "brier_score": 0.0832,
+    "ece": 0.1216,
+    "bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 150,
+        "mean_confidence": 0.0,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "count": 19,
+        "mean_confidence": 0.3558,
+        "accuracy": 0.4737
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "count": 57,
+        "mean_confidence": 0.4544,
+        "accuracy": 0.5965
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "count": 116,
+        "mean_confidence": 0.5801,
+        "accuracy": 0.7845
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "count": 20,
+        "mean_confidence": 0.774,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 238,
+        "mean_confidence": 0.8555,
+        "accuracy": 1.0
+      }
+    ]
+  },
+  "calibration_verified": {
+    "count": 258,
+    "brier_score": 0.0237,
+    "ece": 0.1509,
+    "bins": [
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "count": 20,
+        "mean_confidence": 0.774,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 238,
+        "mean_confidence": 0.8555,
+        "accuracy": 1.0
+      }
+    ]
+  },
+  "confidence_modified": false,
+  "protocol": "Known-cause cases use noisy support labels; unknown-cause cases are out-of-vocabulary observations with no valid support mapping to the candidate set.",
+  "limitations": "Synthetic cases are generated from the benchmark's declared mechanism; they are not independent real-world or production evidence. Unknown-cause results test abstention when candidate support is absent, not detection of every possible novel failure.",
+  "sha256": "887454630fd9db161f211909dad724525ebe313e63e67608a36db1a8cfedb642"
+}

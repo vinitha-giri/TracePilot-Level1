@@ -1,0 +1,18 @@
+[
+{"id":"h01","kind":"clear","expect":"schema_or_data_contract","logs":[["parcel-mapper",5,"Upstream feed renamed the property consignee_pin, so the loader rejects every row"]]},
+{"id":"h02","kind":"clear","expect":"authentication_permissions_connectivity","logs":[["rate-card-sync",5,"The signing certificate for this service identity expired and the login was rejected"]]},
+{"id":"h03","kind":"clear","expect":"api_or_dependency","logs":[["quote-broker",5,"Partner gateway says slow down: request allowance used up, backing off"]]},
+{"id":"h04","kind":"clear","expect":"database_connectivity","logs":[["slot-planner",5,"Unable to reach the MySQL replica; the handshake never completed"]]},
+{"id":"h05","kind":"clear","expect":"infrastructure_or_configuration","logs":[["label-printer",5,"Scratch volume ran out of space while spooling output"]]},
+{"id":"h06","kind":"clear","expect":"data_quality","logs":[["eta-scorer",5,"Thousands of records have negative transit weights and empty destination values"]]},
+{"id":"h07","kind":"clear","expect":"data_pipeline","logs":[["manifest-roller",5,"Hourly job missed its slot and remains stuck behind the previous run"]]},
+{"id":"h08","kind":"clear","expect":"framework_or_application_code","logs":[["tariff-engine",5,"TypeError: NoneType object is not subscriptable in price_for, unhandled"]]},
+{"id":"h09","kind":"clear","expect":"gcp_service","logs":[["scan-archive",5,"BigQuery reported an internal error and the service is temporarily unavailable"]]},
+{"id":"h10","kind":"clear","expect":"sql_or_transformation","logs":[["margin-rollup",5,"The model query failed because it divides by a zero quantity"]]},
+{"id":"h11","kind":"ambiguous","expect":null,"logs":[["depot-gateway",5,"Operation did not finish as expected"]]},
+{"id":"h12","kind":"ambiguous","expect":null,"logs":[["depot-gateway",5,"Partner is throttling our calls"],["depot-gateway",6,"Role lacks permission to read the bucket"]]},
+{"id":"h13","kind":"ambiguous","expect":null,"logs":[["fleet-view",5,"Telemetry gremlins observed by the night shift"]],"changes":[["fleet-view",1,"Rotated the service account certificate"]]},
+{"id":"h14","kind":"ambiguous","expect":null,"logs":[["fleet-view",5,"No memory pressure and disk has plenty of space"]]},
+{"id":"h15","kind":"false_alarm","expect":null,"observed":0,"logs":[["quote-broker",5,"Partner is throttling our calls"]]},
+{"id":"h16","kind":"ambiguous","expect":null,"logs":[["route-cache",5,"Database session timed out"]],"health":[["route-cache",7,"database reachable and healthy"]]}
+]

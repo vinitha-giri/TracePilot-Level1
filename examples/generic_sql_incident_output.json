@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "demo-sql-001",
+  "status": "PROBABLE_RCA",
+  "classification": {
+    "failure_domain": "schema_or_data_contract",
+    "candidate_domains": [
+      "schema_or_data_contract",
+      "sql_or_transformation"
+    ],
+    "secondary_domains": [
+      "sql_or_transformation"
+    ],
+    "severity": "high",
+    "first_affected_component": "orders-loader"
+  },
+  "root_cause": {
+    "component": "orders-loader",
+    "statement": "Probable schema or data contract at orders-loader. An engineer must confirm the causal mechanism.",
+    "failure_domains": [
+      "schema_or_data_contract",
+      "sql_or_transformation"
+    ],
+    "evidence_ids": [
+      "EV-a8903188a223c5",
+      "EV-92543b90b9357b",
+      "EV-f0f543b3fe7af7",
+      "EV-157aaefce67e5d"
+    ],
+    "downstream_impact_candidates": [
+      "orders-dashboard"
+    ],
+    "causal_chain": [
+      {
+        "step": 1,
+        "claim": "A change was recorded on orders-loader before the first failure",
+        "relation": "temporal_correlation_only",
+        "evidence_ids": [
+          "EV-157aaefce67e5d"
+        ]
+      },
+      {
+        "step": 2,
+        "claim": "orders-loader shows schema or data contract evidence",
+        "relation": "observed",
+        "evidence_ids": [
+          "EV-92543b90b9357b"
+        ]
+      },
+      {
+        "step": 3,
+        "claim": "Further abnormal observations on orders-loader",
+        "relation": "observed",
+        "evidence_ids": [
+          "EV-a8903188a223c5",
+          "EV-f0f543b3fe7af7"
+        ]
+      }
+    ]
+  },
+  "explanation": {
+    "abnormal_signal": "orders transformation failures: observed 42 > threshold 5",
+    "first_affected_component": "orders-loader",
+    "leading_component": "orders-loader",
+    "supporting_evidence_ids": [
+      "EV-a8903188a223c5",
+      "EV-92543b90b9357b",
+      "EV-f0f543b3fe7af7",
+      "EV-157aaefce67e5d"
+    ],
+    "contradicting_evidence_ids": [],
+    "possible_triggers": [
+      "EV-157aaefce67e5d"
+    ],
+    "why_leading": "orders-loader is the only component with pre-alert failure evidence.",
+    "downstream_candidates": [
+      "orders-dashboard"
+    ],
+    "causal_chain": [
+      {
+        "step": 1,
+        "claim": "A change was recorded on orders-loader before the first failure",
+        "relation": "temporal_correlation_only",
+        "evidence_ids": [
+          "EV-157aaefce67e5d"
+        ]
+      },
+      {
+        "step": 2,
+        "claim": "orders-loader shows schema or data contract evidence",
+        "relation": "observed",
+        "evidence_ids": [
+          "EV-92543b90b9357b"
+        ]
+      },
+      {
+        "step": 3,
+        "claim": "Further abnormal observations on orders-loader",
+        "relation": "observed",
+        "evidence_ids": [
+          "EV-a8903188a223c5",
+          "EV-f0f543b3fe7af7"
+        ]
+      }
+    ],
+    "verification_needed": [
+      "Compare the current schema with the consumer contract and the last successful run."
+    ],
+    "abstention_reasons": []
+  },
+  "confidence": {
+    "score": 70,
+    "type": "evidence-weighted heuristic, not calibrated probability",
+    "factors": {
+      "base": 20,
+      "evidence_types": 20,
+      "specific_signal": 15,
+      "separation": 10,
+      "change_precedes_failure": 5,
+      "contradiction": 0,
+      "ambiguity": 0
+    },
+    "explanation": "Specific signal, two evidence types and separation from alternatives.",
+    "limitations": "Keyword-based signals; independence means different record types, not verified sources."
+  },
+  "hypotheses": [
+    {
+      "component": "orders-loader",
+      "score": 4.6,
+      "evidence_ids": [
+        "EV-a8903188a223c5",
+        "EV-92543b90b9357b",
+        "EV-f0f543b3fe7af7",
+        "EV-157aaefce67e5d"
+      ],
+      "evidence_types": [
+        "log",
+        "metric"
+      ],
+      "failure_tags": [
+        "schema_or_data_contract",
+        "sql_or_transformation"
+      ],
+      "domain_scores": {
+        "schema_or_data_contract": 3,
+        "sql_or_transformation": 2.5
+      },
+      "specific_signal": true,
+      "first_seen": "2026-12-23T10:04:00+00:00",
+      "pre_alert_records": 3,
+      "causal_status": "probable_candidate"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "logs",
+      "kind": "log",
+      "component": "orders-loader",
+      "timestamp": "2026-12-23T10:05:00+00:00",
+      "description": "SQL transformation failed: column customer_region not found",
+      "tags": [
+        "schema_or_data_contract",
+        "sql_or_transformation"
+      ],
+      "untrusted_instruction_detected": false,
+      "indicates_healthy": false,
+      "id": "EV-92543b90b9357b"
+    },
+    {
+      "source": "logs",
+      "kind": "log",
+      "component": "orders-loader",
+      "timestamp": "2026-12-23T10:06:00+00:00",
+      "description": "Retry exhausted after relation lookup error",
+      "tags": [
+        "sql_or_transformation"
+      ],
+      "untrusted_instruction_detected": false,
+      "indicates_healthy": false,
+      "id": "EV-f0f543b3fe7af7"
+    },
+    {
+      "source": "metrics",
+      "kind": "metric",
+      "component": "orders-loader",
+      "timestamp": "2026-12-23T10:04:00+00:00",
+      "description": "Metric failed_rows=42 rows; baseline=1",
+      "tags": [],
+      "untrusted_instruction_detected": false,
+      "indicates_healthy": false,
+      "id": "EV-a8903188a223c5"
+    },
+    {
+      "source": "changes",
+      "kind": "change",
+      "component": "orders-loader",
+      "timestamp": "2026-12-23T10:01:00+00:00",
+      "description": "Deployment changed dbt model projection",
+      "tags": [
+        "sql_or_transformation",
+        "change_event"
+      ],
+      "untrusted_instruction_detected": false,
+      "indicates_healthy": false,
+      "id": "EV-157aaefce67e5d"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "upstream": "crm-source",
+      "downstream": "orders-loader",
+      "source": "demo-lineage"
+    },
+    {
+      "upstream": "orders-loader",
+      "downstream": "orders-dashboard",
+      "source": "demo-lineage"
+    }
+  ],
+  "missing_evidence": [],
+  "data_handling": {
+    "untrusted_text_is_data": true,
+    "issues": [],
+    "secrets_masked": true
+  },
+  "safety": {
+    "read_only": true,
+    "writes_performed": false,
+    "remediation_executed": false,
+    "human_approval_required": true
+  },
+  "approval_boundary": "Level 1 diagnosis only; no changes are applied."
+}

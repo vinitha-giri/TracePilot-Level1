@@ -1,0 +1,10 @@
+[
+ {"id": "known-pool", "category": "known", "scenario": "payment", "truth": ["Connection pool exhaustion"], "expected_verdict": "VERIFIED", "metrics": {"api_latency_p95": 4000, "pool_utilization": 99, "db_query_p95": 40, "fraud_latency_p95": 90, "pool_acquire_trace_share": 70}},
+ {"id": "lookalike-pool", "category": "lookalike", "scenario": "payment", "truth": [], "expected_verdict": "UNKNOWN", "metrics": {"api_latency_p95": 4000, "pool_utilization": 99, "db_query_p95": 40, "fraud_latency_p95": 90, "pool_acquire_trace_share": 4}},
+ {"id": "unknown-latency", "category": "unknown", "scenario": "payment", "truth": [], "expected_verdict": "UNKNOWN", "metrics": {"api_latency_p95": 4000, "pool_utilization": 40, "db_query_p95": 40, "fraud_latency_p95": 90}},
+ {"id": "normal", "category": "normal", "scenario": "payment", "truth": [], "expected_verdict": "NO_ANOMALY", "metrics": {"api_latency_p95": 300, "pool_utilization": 40, "db_query_p95": 40, "fraud_latency_p95": 90}},
+ {"id": "no-confirmation", "category": "missing", "scenario": "payment", "truth": [], "expected_verdict": "PROBABLE", "metrics": {"api_latency_p95": 4000, "pool_utilization": 99, "db_query_p95": 40, "fraud_latency_p95": 90}},
+ {"id": "symptom-only", "category": "missing", "scenario": "payment", "truth": [], "expected_verdict": "INCONCLUSIVE", "metrics": {"api_latency_p95": 4000}},
+ {"id": "two-faults", "category": "multiple", "scenario": "deploy", "truth": ["Tax dependency failure (metrics cannot show a config change)", "Orders database degradation"], "expected_verdict": "VERIFIED", "metrics": {"http_5xx_rate": 12, "tax_dependency_errors": 900, "orders_db_p95": 900, "payment_dependency_p95": 100, "tax_error_trace_share": 55, "orders_db_trace_share": 38}},
+ {"id": "stale", "category": "stale", "scenario": "freshness", "truth": [], "expected_verdict": "INCONCLUSIVE", "metrics": {"freshness_lag": 47, "producer_heartbeat_age": 2800, "ingest_rate": 0}, "age_seconds": 900}
+]

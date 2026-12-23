@@ -1,0 +1,8 @@
+[
+{"id":"n1","kind":"ambiguous","expect":null,"logs":[["svc",5,"Dropped the legacy column during yesterday's tidy-up"]]},
+{"id":"n2","kind":"ambiguous","expect":null,"logs":[["svc",5,"Deduplication removed duplicate records successfully"]]},
+{"id":"n3","kind":"ambiguous","expect":null,"logs":[["svc",5,"Access for the retired service account was revoked by the owner"]]},
+{"id":"n4","kind":"ambiguous","expect":null,"logs":[["svc",5,"Load test reached the partner quota on purpose"]]},
+{"id":"n5","kind":"ambiguous","expect":null,"logs":[["svc",5,"Old worker node was killed after being drained"]]},
+{"id":"n6","kind":"ambiguous","expect":null,"logs":[["svc",5,"Weekend batch skipped because of the holiday calendar"]]}
+]

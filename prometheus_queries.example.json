@@ -1,0 +1,34 @@
+{
+ "payment": {
+  "api_latency_p95": {
+   "query": "payment_api_latency_p95_ms",
+   "timestamp_query": "timestamp(payment_api_latency_p95_ms)",
+   "unit": "ms"
+  },
+  "pool_utilization": {
+   "query": "payment_pool_utilization_percent",
+   "timestamp_query": "timestamp(payment_pool_utilization_percent)",
+   "unit": "%"
+  },
+  "db_query_p95": {
+   "query": "payment_db_query_p95_ms",
+   "timestamp_query": "timestamp(payment_db_query_p95_ms)",
+   "unit": "ms"
+  },
+  "pool_acquire_trace_share": {
+   "query": "payment_pool_acquire_trace_share",
+   "timestamp_query": "timestamp(payment_pool_acquire_trace_share)",
+   "unit": "%"
+  },
+  "db_query_trace_share": {
+   "query": "payment_db_query_trace_share",
+   "timestamp_query": "timestamp(payment_db_query_trace_share)",
+   "unit": "%"
+  },
+  "fraud_trace_share": {
+   "query": "payment_fraud_trace_share",
+   "timestamp_query": "timestamp(payment_fraud_trace_share)",
+   "unit": "%"
+  }
+ }
+}

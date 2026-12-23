@@ -1,0 +1,40 @@
+{
+  "benchmark": "TracePilot synthetic streaming detector benchmark",
+  "scope": "Controlled generated telemetry only; not production or independent holdout data",
+  "samples": 60,
+  "confusion": {
+    "tp": 48,
+    "fp": 0,
+    "tn": 12,
+    "fn": 0
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "specificity": 1.0,
+  "per_scenario": {
+    "payment": {
+      "tp": 16,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "freshness": {
+      "tp": 16,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "deploy": {
+      "tp": 16,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  }
+}

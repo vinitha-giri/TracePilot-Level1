@@ -1,0 +1,14 @@
+[
+{"id":"g1","expect":"schema_or_data_contract","logs":[["svc",5,"Load aborted: the incoming file no longer carries the delivery_zone attribute the table expects"]]},
+{"id":"g2","expect":"authentication_permissions_connectivity","logs":[["svc",5,"Writer was refused by the bucket because its role lacks the right to create objects"]]},
+{"id":"g3","expect":"api_or_dependency","logs":[["svc",5,"Carrier endpoint is throttling us; calls are bounced until the quota window resets"]]},
+{"id":"g4","expect":"database_connectivity","logs":[["svc",5,"Could not open a session to the Postgres primary: the socket timed out"]]},
+{"id":"g5","expect":"infrastructure_or_configuration","logs":[["svc",5,"Worker was killed by the kernel after exceeding its memory allowance"]]},
+{"id":"g6","expect":"data_quality","logs":[["svc",5,"Half of this morning's shipments arrived with a blank postcode and several appear twice"]]},
+{"id":"g7","expect":"data_pipeline","logs":[["svc",5,"The nightly DAG never started because its sensor was still waiting"]]},
+{"id":"a1","expect":null,"logs":[["svc",5,"Something went wrong; request did not complete"]]},
+{"id":"a2","expect":null,"logs":[["svc",5,"HTTP 403 while fetching the manifest"],["svc",6,"Vendor answered HTTP 429"]]},
+{"id":"m1","expect":null,"logs":[["billing",5,"Database connection refused"],["search",5,"Database connection refused"]]},
+{"id":"c1","expect":null,"logs":[["svc",5,"Database connection refused"]],"health":[["svc",7,"database reachable, all probes healthy"]]},
+{"id":"u1","expect":null,"changes":[["svc",1,"Updated the colour of the admin banner"]],"logs":[["svc",5,"Users report slowness"]]}
+]

@@ -1,0 +1,46 @@
+# Local data and reports
+/output/
+/examples/*.html
+/reports/
+/artifacts/
+/private/
+/datasets/
+*.log
+*.sqlite*
+*.db
+*.jsonl
+*.local
+# Secrets and environments
+.env
+.env.*
+*.env
+.envrc
+.venv*/
+venv/
+env/
+secrets/
+credentials/
+*credentials*.json
+*service-account*.json
+*secret*.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.token
+.netrc
+.pypirc
+# Tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage*
+htmlcov/
+.idea/
+.vscode/
+*.tmp
+*.bak

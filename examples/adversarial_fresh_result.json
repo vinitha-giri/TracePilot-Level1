@@ -1,0 +1,165 @@
+{
+  "cases": 18,
+  "clear_cases": 8,
+  "clear_incident_recall": 0.875,
+  "diagnosis_precision": 0.636,
+  "benign_false_positive_rate": 0.4,
+  "abstention_rate": 0.389,
+  "evidence_relevance_accuracy": 0.5,
+  "evidence_records_judged": 18,
+  "root_cause_attribution_accuracy": 1.0,
+  "clear_correct_diagnosis": 7,
+  "clear_abstained": 1,
+  "incorrect_diagnoses": 4,
+  "ambiguous_cases": 10,
+  "ambiguous_abstained": 6,
+  "false_alarm_cases": 0,
+  "false_positives": 0,
+  "citations_correct": 18,
+  "results": [
+    {
+      "id": "c0",
+      "kind": "clear",
+      "expect": "database_connectivity",
+      "status": "PROBABLE_RCA",
+      "domain": "database_connectivity",
+      "citations_ok": true
+    },
+    {
+      "id": "c1",
+      "kind": "clear",
+      "expect": "authentication_permissions_connectivity",
+      "status": "INCONCLUSIVE",
+      "domain": "unclassified",
+      "citations_ok": true
+    },
+    {
+      "id": "c2",
+      "kind": "clear",
+      "expect": "api_or_dependency",
+      "status": "PROBABLE_RCA",
+      "domain": "api_or_dependency",
+      "citations_ok": true
+    },
+    {
+      "id": "c3",
+      "kind": "clear",
+      "expect": "infrastructure_or_configuration",
+      "status": "PROBABLE_RCA",
+      "domain": "infrastructure_or_configuration",
+      "citations_ok": true
+    },
+    {
+      "id": "c4",
+      "kind": "clear",
+      "expect": "data_pipeline",
+      "status": "PROBABLE_RCA",
+      "domain": "data_pipeline",
+      "citations_ok": true
+    },
+    {
+      "id": "c5",
+      "kind": "clear",
+      "expect": "schema_or_data_contract",
+      "status": "PROBABLE_RCA",
+      "domain": "schema_or_data_contract",
+      "citations_ok": true
+    },
+    {
+      "id": "c6",
+      "kind": "clear",
+      "expect": "data_quality",
+      "status": "PROBABLE_RCA",
+      "domain": "data_quality",
+      "citations_ok": true
+    },
+    {
+      "id": "c7",
+      "kind": "clear",
+      "expect": "framework_or_application_code",
+      "status": "PROBABLE_RCA",
+      "domain": "framework_or_application_code",
+      "citations_ok": true
+    },
+    {
+      "id": "b0",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "PROBABLE_RCA",
+      "domain": "database_connectivity",
+      "citations_ok": true
+    },
+    {
+      "id": "b1",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "PROBABLE_RCA",
+      "domain": "api_or_dependency",
+      "citations_ok": true
+    },
+    {
+      "id": "b2",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "INCONCLUSIVE",
+      "domain": "unclassified",
+      "citations_ok": true
+    },
+    {
+      "id": "b3",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "INCONCLUSIVE",
+      "domain": "unclassified",
+      "citations_ok": true
+    },
+    {
+      "id": "b4",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "PROBABLE_RCA",
+      "domain": "authentication_permissions_connectivity",
+      "citations_ok": true
+    },
+    {
+      "id": "b5",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "INCONCLUSIVE",
+      "domain": "unclassified",
+      "citations_ok": true
+    },
+    {
+      "id": "b6",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "PROBABLE_RCA",
+      "domain": "schema_or_data_contract",
+      "citations_ok": true
+    },
+    {
+      "id": "b7",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "INCONCLUSIVE",
+      "domain": "unclassified",
+      "citations_ok": true
+    },
+    {
+      "id": "b8",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "INCONCLUSIVE",
+      "domain": "unclassified",
+      "citations_ok": true
+    },
+    {
+      "id": "b9",
+      "kind": "ambiguous",
+      "expect": null,
+      "status": "INCONCLUSIVE",
+      "domain": "infrastructure_or_configuration",
+      "citations_ok": true
+    }
+  ]
+}

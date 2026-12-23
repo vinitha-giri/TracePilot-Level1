@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- TracePilot generated report -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TracePilot · Investigation report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#182033;font:15px/1.5 'Segoe UI',Arial,sans-serif}h1,h2,h3,p,pre{margin:0}header{background:#172038;color:#fff}header>div,main{width:min(1140px,92%);margin:auto}.row,header>div,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header>div{min-height:68px;padding:13px 0}.brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.8px;font-weight:700}header .head{color:#d7d6fb;font:12px monospace}.logo{width:28px;height:28px}main{padding:28px 0 38px}.mono,code,pre,.stat{font:13px/1.55 Consolas,monospace}h1{font-size:clamp(26px,3vw,34px);letter-spacing:-1.1px;line-height:1.15;margin:5px 0 8px}h2{font-size:20px;letter-spacing:-.5px;line-height:1.22}h3{font-size:15px;line-height:1.4}.eyebrow{font:700 11px/1.5 'Segoe UI',Arial,sans-serif;letter-spacing:1.45px;color:#5a47b6;text-transform:uppercase}.muted{color:#596780;font-size:13px}.status{display:inline-block;padding:5px 10px;background:#fff1e3;color:#983f08;border-radius:5px;font-size:13px;font-weight:600}.signal{margin-bottom:22px}.layout{display:grid;grid-template-columns:1.24fr 1fr;gap:18px}article,aside{min-width:0}.panel{border-radius:13px;background:white;border:1px solid #dce1ed;padding:23px;margin-bottom:17px;box-shadow:0 2px 5px #28325404}.hero{background:#272051;color:#fff;border:none;padding:26px}.hero .eyebrow{color:#c1baff}.hero .muted{color:#dcd7f9}.hero h2{font-size:22px;margin:10px 0 8px;letter-spacing:-.45px;line-height:1.28}.subtitle{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:17px;font-size:13px;color:#d6d0fb}.subtitle b{color:white}.spacer{margin-top:15px}button{background:white;color:#3d4b68;border-radius:6px;border:1px solid #d4dbe8;font:600 13px 'Segoe UI',Arial,sans-serif;padding:9px 11px;cursor:pointer}button:hover,button:focus-visible{background:#f0edff;border-color:#6554bf}button[aria-pressed=true]{background:#513dae;border-color:#513dae;color:white}button:focus-visible,summary:focus-visible{outline:3px solid #de904c;outline-offset:2px}#options{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}#impact{background:#f2f0fc;border-left:3px solid #6254b3;border-radius:3px;padding:14px;margin-top:12px}#impact p{margin-top:5px;font-size:14px}#impact[data-change=true]{background:#fff2e7;border-color:#c46121}.tag{display:inline-block;font-size:12px;background:#e3f5f0;color:#086755;border-radius:5px;padding:4px 8px;font-weight:600}.row+.muted,h2+.muted{margin-top:8px}.measure{margin:17px 0 8px}.track{height:13px;background:#eef0f6;border-radius:4px;margin-top:7px}.fill{height:100%;border-radius:4px;background:#167863}.fill.warn{background:#be5614}.rule{padding:12px 0;border-bottom:1px solid #eaedf4}.rule:last-child{border-bottom:0;padding-bottom:0}.step{display:flex;align-items:flex-start;gap:11px;margin:18px 0 0}.num{flex:0 0 24px;height:24px;border-radius:50%;background:#eeeafb;color:#5743aa;text-align:center;font:600 12px/24px Consolas,monospace}.step>div{min-width:0}.citations{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.citations button{font:12px Consolas,monospace;padding:4px 7px;color:#5546a3;background:#f5f3ff;border-color:#e2dcf9}.citations button[aria-pressed=true]{color:#fff;background:#5942b4}#record{max-height:320px;background:#141f36;color:#e8f2ff;padding:15px;margin-top:10px;border-radius:7px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px}#record:focus{outline:2px solid #4a3bb4}details{margin-top:12px}summary{font-weight:600;cursor:pointer}p,h1,h2,h3,.mono,.stat{overflow-wrap:anywhere}.small{font-size:13px}hr{border:0;border-top:1px solid #dce1ed;margin:17px 0}.warntext{color:#93450e}footer{font-size:12px;color:#566681}.hide{display:none!important}@media(max-width:800px){.layout{display:block}.panel,.hero{padding:18px}main{padding-top:20px}.hero h2{font-size:20px}header>div{gap:5px 14px}#record{max-height:unset}}@media print{.layout{display:block}.panel{break-inside:avoid}.hero{background:white;color:#182033}.hero *{color:#182033!important}#record{color:black;background:#fff}}
+</style>
+<header><div><div class="brand"><svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 7h17l7 8-7 8H3l7-8Z" fill="#a599fa"/><path d="M4 15h15" stroke="white" stroke-width="3"/><circle cx="19" cy="15" r="3.4" fill="white"/></svg>TracePilot</div><div class="head"><span>SYNTHETIC LAB</span><span>·</span><span id="mode"></span></div></div></header>
+<main>
+<section class="signal"><div class="row"><div class="eyebrow">Freshness investigation</div><span id="at" class="muted mono"></span></div><div class="row"><h1 id="signal"></h1><span id="verdict" class="status"></span></div><p class="muted" id="target"></p></section>
+<div class="layout">
+<article>
+<section class="panel hero"><div class="eyebrow" id="kind"></div><h2 id="cause"></h2><p class="muted" id="check"></p><div class="subtitle" id="stats"></div></section>
+<section class="panel" id="experiment"><div class="row"><h2 id="exp-title">Same batch, two filters</h2><span class="tag">Read-only replay</span></div><p class="muted" id="batch"></p><div id="bars"></div><p class="muted spacer" id="scope"></p></section>
+<section class="panel"><h2>What happened</h2><p class="muted">Select a citation to inspect its source record.</p><div id="steps"></div><div id="alternatives"></div><div id="missing"></div></section>
+</article>
+<aside>
+<section class="panel"><h2>Challenge the diagnosis</h2><p class="muted">Hide one evidence source. Compare the result with the original finding.</p><div id="options"></div><div aria-live="polite" id="impact"></div><p class="muted spacer">These checks reran the verifier on saved observations. They made no changes to the pipeline.</p></section>
+<section class="panel" id="source"><div class="row"><h2>Evidence</h2><span class="tag" id="source-name"></span></div><p class="muted" id="record-name"></p><pre id="record" tabindex="0"></pre></section>
+<section class="panel"><h2>Investigation log</h2><p class="muted" id="cost"></p><div id="actions"></div></section>
+</aside>
+</div><footer>TracePilot &nbsp; / &nbsp; Local development report. Confidence describes the strength of observed evidence. Times in UTC.</footer>
+</main>
+<script type="application/json" id="data">__REPORT_JSON__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), put=(id,x)=>$(id).textContent=x
+const {report:r,usage:u,experiment:e,withdrawals:w}=JSON.parse($('data').textContent)
+const nice=s=>s.split('_').join(' ').replace(/^./,c=>c.toUpperCase())
+function add(root,tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;root.append(el);return el}
+put('mode',u.mode==='stub'?'SCRIPTED STUB':u.execution==='fallback'?'POLICY FALLBACK':!u.model_calls?'OFFLINE RULES':!u.accepted_choices?'POLICY FALLBACK':(u.mode==='local'?'LOCAL GATEWAY · UNVERIFIED':'PROVIDER GUIDANCE')+(u.fallback?' + FALLBACK':''))
+put('at',r.alert.at.replace('T',' · ').replace('Z',' UTC'))
+put('signal','Reported delay of '+r.alert.observed+' minutes')
+put('target',r.alert.target+'   /   Alert threshold ≥ '+r.alert.threshold+' min')
+put('verdict',nice(r.verdict))
+put('kind',r.diagnosis.causes.length>1?'Multiple replay contributors':r.root_cause?'Supported explanation':r.verdict==='false_alarm'?'Alert check':'Cause unresolved')
+put('cause',r.root_cause?.statement??r.finding.statement)
+if(r.root_cause)put('check',r.finding.statement)
+for(const [name,value] of Object.entries({Domain:r.domain,Severity:r.severity,Confidence:r.confidence})){const span=add($('stats'),'span','',name+'  ');add(span,'b','',nice(value))}
+if(!e){$('experiment').classList.add('hide')}else{
+const drift=e.mode==='inputs', dist=obj=>Object.entries(obj).map(([k,v])=>k+' × '+v).join(' / ')
+if(e.mode==='joint'){
+put('exp-title','Two batches, two filters')
+put('batch','Rows admitted by each '+e.field+' filter. Previous ['+e.previous.join(', ')+'] · Current ['+e.current.join(', ')+']')
+const table=add($('bars'),'table','spacer')
+table.style.width='100%'
+table.style.textAlign='left'
+const head=add(table,'tr')
+for(const label of ['Input','Previous','Current'])add(head,'th','small',label)
+e.matrix.forEach(([old,now],i)=>{
+ const tr=add(table,'tr')
+ add(tr,'td','small',(i?'Current':'Previous')+' · '+dist(i?e.counts:e.previous_counts))
+ for(const value of [old,now])add(tr,'td','stat',value)
+})
+put('scope','Both factors changed. Only the diagonal cells were observed together. The other two are isolated replay counts. Operational responsibility remains unverified.')
+}else{
+if(drift){put('exp-title','Same allowlist, two batches');put('batch','The '+e.field+' filter allowed ['+e.current.join(', ')+'] in both runs.')}
+else put('batch',e.rows+' input rows at '+e.at.slice(11,19)+' UTC. '+Object.entries(e.counts).map(([k,v])=>k+' × '+v).join('   /   '))
+for(const [k,which,n] of [['Previous',e.previous,e.before],['Current',e.current,e.after]]){
+const box=add($('bars'),'div','measure'),row=add(box,'div','row')
+const total=drift&&k==='Previous'?e.previous_rows:e.rows
+add(row,'span','small',drift?k+' · '+dist(k==='Previous'?e.previous_counts:e.counts):k+' · '+e.field+' in ['+which.join(', ')+']')
+add(row,'b','',n+' / '+total+' pass')
+const t=add(box,'div','track');add(t,'div',k==='Previous'?'fill':'fill warn').style.width=100*n/total+'%'
+}
+put('scope',drift?'The allowed set stayed the same. Replaying both input distributions reproduces the loss. The reason the producer changed its values remains unknown.':'Only the allowed values changed in this calculation. The replay checks this filter on the observed batch and leaves the live configuration untouched.')
+}
+}
+if(e?.attribution){
+ const a=e.attribution
+ const x=a.loss_shapley
+ add($('bars'),'p','small spacer','Attributed row loss · input '+x.input+' · filter '+x.filter+' · interaction '+a.interaction_loss)
+ add($('bars'),'p','muted','The interaction is already split between both contributions. Negative values offset loss. These effects apply only to the replay.')
+}
+const ev=new Map(r.evidence.map(v=>[v.record.id,v]))
+function pick(id,scroll=false){
+const v=ev.get(id); if(!v)return
+put('record-name',id+'  /  '+v.record.component);put('source-name',v.source)
+put('record',JSON.stringify(v.record,null,2))
+document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===id))
+if(scroll){$('record').focus({preventScroll:true});const a=$('source').getBoundingClientRect();if(a.bottom>window.innerHeight||a.top<0)$('source').scrollIntoView({block:'center'})}
+}
+let first=null
+for(const [j,step] of [...r.chain,r.finding,...(r.root_cause?[r.root_cause]:[])].entries()){
+const d=add($('steps'),'div','step');add(d,'span','num',j+1)
+const b=add(d,'div');add(b,'p','',step.statement);const links=add(b,'div','citations')
+for(const id of step.evidence_ids){const cite=add(links,'button','',(ev.get(id)?.source??'missing')+' · '+id.slice(-5));cite.dataset.key=id;cite.title=id;cite.onclick=()=>pick(id,true);first=first??id}
+}
+pick(e?.evidence_ids[1]??first)
+if(r.alternatives.length){add($('alternatives'),'hr');add($('alternatives'),'h3','','Competing explanations');for(const a of r.alternatives){const d=add($('alternatives'),'div','rule');add(d,'p','small',a.hypothesis+' · '+nice(a.assessment));const links=add(d,'div','citations');for(const id of a.evidence_ids){const b=add(links,'button','',ev.get(id).source+' · '+id.slice(-5));b.dataset.key=id;b.onclick=()=>pick(id,true)}}}
+if(r.missing.length){add($('missing'),'hr');add($('missing'),'h3','','Still needed');for(const msg of r.missing)add($('missing'),'p','small',msg)}
+const base={diagnosis:r.diagnosis,verdict:r.verdict,cause:r.root_cause?.statement??null,confidence:r.confidence,finding:r.finding.statement,missing:r.missing}
+const labels={'Unrelated changes':'Hide unrelated changes',changes:'Hide change history',runs:'Hide job runs',metrics:'Hide metrics',contracts:'Hide contracts',lineage:'Hide dependencies'}
+function present(title,x,b){
+for(const child of $('options').children)child.setAttribute('aria-pressed',String(child===b))
+const outcome=$('impact');outcome.replaceChildren()
+const changed=base.diagnosis.kind!==x.diagnosis.kind||base.cause!==x.cause||x.verdict!==base.verdict
+outcome.dataset.change=String(changed)
+add(outcome,'h3','',title==='Original'?'Original finding':!changed?'Finding unchanged':x.verdict==='undetermined'?'Incident unverified':!x.cause?'Cause withdrawn':'Finding changed')
+add(outcome,'p','small',nice(x.verdict)+' · Confidence '+x.confidence)
+add(outcome,'p','',x.cause??x.finding)
+if(!x.cause&&x.missing.length)add(outcome,'p','small',x.missing.join(' '))
+}
+for(const [key,val] of Object.entries({Original:base,...w})){const btn=add($('options'),'button','',labels[key]??key);btn.onclick=()=>present(key,val,btn)}
+$('options').firstChild.click()
+put('cost',u.tool_calls+' tool reads · '+u.accepted_choices+' of '+u.model_calls+(u.mode==='stub'?' scripted calls used':' model calls used')+' · '+(u.total_tokens??'unknown')+' tokens · '+u.duration_ms+' ms')
+for(const decision of u.decisions){
+ const d=add($('actions'),'div','rule')
+ add(d,'h3','',nice(decision.by)+' · inspect '+decision.tool)
+ for(const [i,h] of decision.hypotheses.entries()){
+  add(d,'p','small',(i+1)+'. '+nice(h.hypothesis_id)+' · '+nice(h.expected_observation)+(h.counterevidence.length?' · counterevidence observed':''))
+  const links=add(d,'div','citations')
+  for(const id of h.cited_ids.filter(id=>ev.has(id))){
+   const b=add(links,'button','',(h.counterevidence.includes(id)?'Against':'Evidence')+' · '+id.slice(-5))
+   b.dataset.key=id;b.onclick=()=>pick(id,true)
+  }
+ }
+}
+if(u.proposal_review)add($('actions'),'p','small spacer','Final proposal · '+nice(u.proposal_review.outcome)+' after evidence checks')
+for(const action of r.actions){const d=add($('actions'),'div','rule');add(d,'h3','',nice(action.tool));add(d,'p','small',action.purpose);add(d,'p','muted',action.result)}
+</script>
+</html>

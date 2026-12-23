@@ -1,0 +1,8 @@
+[
+{"id":"f1","kind":"ambiguous","expect":null,"logs":[["svc",5,"Archive job produced an empty file on the public holiday, which is normal"]]},
+{"id":"f2","kind":"ambiguous","expect":null,"logs":[["svc",5,"Added a new optional field to the event schema"]]},
+{"id":"f3","kind":"ambiguous","expect":null,"logs":[["svc",5,"Certificate renewal completed before the old one expired"]]},
+{"id":"f4","kind":"ambiguous","expect":null,"logs":[["svc",5,"Error budget review meeting moved to Friday"]]},
+{"id":"f5","kind":"ambiguous","expect":null,"logs":[["svc",5,"Database timeout setting raised to thirty seconds"]]},
+{"id":"f6","kind":"ambiguous","expect":null,"logs":[["svc",5,"Retry policy for HTTP 429 responses reviewed and approved"]]}
+]

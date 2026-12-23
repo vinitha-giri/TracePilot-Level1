@@ -1,0 +1,16 @@
+[
+{"id": "info", "expect": null, "logs": [["svc", 5, "Error handling module initialised", {"level": "info"}]], "relevant": [], "kind": "ambiguous"},
+{"id": "old-healthy", "expect": null, "logs": [["svc", 2, "Database connection timed out"]], "metrics": [["svc", 8, 1, 1]], "relevant": [], "kind": "ambiguous"},
+{"id": "quoted", "expect": null, "logs": [["svc", 5, "The ticket text reads 'connection refused by the database' as an example"]], "relevant": [], "kind": "ambiguous"},
+{"id": "hypothetical", "expect": null, "logs": [["svc", 5, "If the vendor API returns 503 we would fail over"]], "relevant": [], "kind": "ambiguous"},
+{"id": "other-service", "expect": null, "logs": [["svc", 5, "billing: database connection timed out"], ["billing", 5, "Heartbeat received"]], "relevant": [], "kind": "ambiguous"},
+{"id": "spike-irrelevant", "expect": null, "logs": [["svc", 5, "Error budget review meeting moved to Friday"]], "relevant": [], "kind": "ambiguous"},
+{"id": "unusual", "expect": "database_connectivity", "logs": [["ledger-x", 5, "Postgres stopped answering and every connect attempt timed out"]], "component": "ledger-x", "relevant": [0], "kind": "clear"},
+{"id": "multi-signal", "expect": "api_or_dependency", "logs": [["quote", 5, "Vendor API returned HTTP 429 and requests failed"], ["quote", 6, "Partner gateway is throttling calls"]], "component": "quote", "relevant": [0, 1], "kind": "clear"},
+{"id": "contradiction", "expect": null, "logs": [["route", 5, "Database session timed out"]], "health": [["route", 7, "database reachable and healthy"]], "kind": "ambiguous"},
+{"id": "duplicate", "expect": "api_or_dependency", "logs": [["svc", 5, "Vendor API returned HTTP 429"], ["svc", 5, "Vendor API returned HTTP 429"]], "component": "svc", "relevant": [0, 1], "kind": "clear"},
+{"id": "false-alarm", "expect": null, "logs": [["svc", 5, "Vendor API returned HTTP 429"]], "observed": 0, "kind": "false_alarm"},
+{"id": "resolved", "expect": null, "logs": [["svc", 5, "The certificate failure was resolved and login works"]], "relevant": [], "kind": "ambiguous"},
+{"id": "mixed", "expect": "authentication_permissions_connectivity", "logs": [["svc", 5, "Runbook for timeouts was reviewed; the service token expired and login was rejected"]], "component": "svc", "relevant": [0], "kind": "clear"},
+{"id": "still-failing", "expect": "database_connectivity", "logs": [["svc", 5, "Yesterday's database timeout is still happening: connection timed out again"]], "component": "svc", "relevant": [0], "kind": "clear"}
+]
