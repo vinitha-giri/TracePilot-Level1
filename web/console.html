@@ -1,0 +1,360 @@
+<style>
+#session{padding-block:20px 0}
+#modebar{display:flex;max-width:100%;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding-bottom:14px}
+#modebar button:hover{background:var(--raised);color:var(--text)}
+#modebar button:focus-visible{outline-offset:0}
+#modebar .short{display:none}
+#local{color:var(--body);gap:7px}
+#local .icon{color:var(--teal)}
+#local small{font:12px var(--mono)}
+@media(max-width:1010px){
+ #modebar .short{display:inline}
+ #modebar .long{display:none}
+ #modebar button{flex:auto;padding-inline:8px}
+}
+@media(max-width:555px){
+ #modebar{gap:2px;padding-bottom:9px}
+ #modebar .short{font-size:11px;letter-spacing:-.025em}
+ #local small{display:none}
+}
+#modebar button{background:transparent;color:var(--muted);border:none;min-height:35px}
+#modebar button[aria-pressed=true]{background:#1a3334;color:var(--teal)}
+#run-title{margin:26px 0 21px}
+#run-title p{margin-top:8px;font-size:15px}
+#workbench{display:grid;grid-template-columns:minmax(320px, .82fr) minmax(0, 1.45fr);gap:20px;padding-bottom:18px}
+#setup{padding:20px;display:grid;gap:17px}
+#setup label,.label{display:block;font-size:13px;font-weight:600;color:var(--body)}
+#setup select,#setup .select,#setup input[type=file]{width:100%;margin-top:4px;min-height:42px}
+#setup select{font-size:14px}
+#setup .select>.icon{top:16px}
+#setup small{display:block;margin-top:6px}
+#setup #start{width:100%;font-size:14px;min-height:45px}
+#setup input[type=file]{font-size:13px}
+#setup input[type=checkbox]{min-height:0;accent-color:var(--teal)}
+#setup a{color:var(--teal);font-size:13px}
+#samples{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px}
+#budget{display:flex;gap:7px;margin-top:8px}
+#budget button{flex:1;min-height:38px}
+#budget [aria-pressed=true]{color:var(--teal);background:#142f2d;border-color:#388478}
+#log-panel{display:flex;flex-direction:column;min-height:340px}
+#log-panel .heading{min-height:58px}
+#stream{flex:1;overflow:auto;max-height:440px}
+#stream .item{padding:11px 18px;align-items:start;gap:13px}
+#stream .stamp{width:30px;height:30px}
+#stream p{font-size:13px;margin-top:2px}
+#stream time{font-size:11px}
+#stream strong{font-weight:550}
+#awaiting{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:13px;padding:20px;background:radial-gradient(#26313c .8px,transparent 1px) center/18px 18px,#0d131b}
+#awaiting p{max-width:38ch;font-size:14px;color:var(--muted)}
+#pipeline{max-width:430px;width:97%;margin-bottom:12px}
+#pipeline svg{width:100%;height:auto;display:block}
+#pipeline .pipe-symbol{stroke-width:1.75;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#pipeline .pipe-labels{display:grid;grid-template-columns:repeat(3,1fr);color:var(--muted);font:12px var(--mono)}
+#awaiting h3{font-size:18px}
+#awaiting p{max-width:43ch}
+#log-foot{padding:15px 19px;border-top:1px solid var(--edge);font-size:13px}
+#problem{color:var(--red);padding:14px;background:#2d1d22;border-radius:8px}
+#outcome{padding:18px;border-top:1px solid var(--edge);background:#112424;border-radius:0 0 12px 12px}
+#outcome p{margin-top:8px}
+#exportbar{margin-block:16px 0}
+#exportbar button{min-height:35px;font-size:12px}
+#session .meta{font-size:13px}
+@media(max-width:850px){
+ #workbench{grid-template-columns:minmax(0,1fr);gap:14px}
+ #session{padding-top:14px}
+ #run-title{margin:17px 0}
+ #modebar{width:100%}
+ #modebar button{flex:1;font-size:12px;padding-inline:5px}
+ #setup{padding:15px;gap:13px}
+ #pipeline{max-width:330px;margin-bottom:3px}
+ #pipeline .pipe-labels{font-size:11px}
+ #stream .item{padding:12px}
+ #stream{max-height:390px}
+ #exportbar{gap:6px}
+ #exportbar button{padding-inline:9px}
+}
+@media(max-width:450px){#modebar .icon{display:none}#modebar button{padding-inline:3px}}
+</style>
+<section id="session" class="wrap">
+  <nav id="modebar" aria-label="Dashboard mode">
+    <button id="live-mode" aria-label="Live monitoring"><span class="long">Live monitoring</span><span class="short">Live</span></button>
+    <button id="fresh" aria-label="New investigation"><span class="long">New investigation</span><span class="short">New run</span></button>
+    <button id="telemetry-mode" aria-label="External telemetry"><span class="long">External telemetry</span><span class="short">Telemetry</span></button>
+    <button id="generic-mode" aria-label="Generic JSON"><span class="long">Generic JSON</span><span class="short">JSON</span></button>
+    <button id="demo-mode" aria-label="Recorded demonstration"><span class="long">Recorded demonstration</span><span class="short">Gallery</span></button>
+  </nav>
+  <span class="compact meta" id="local"><small>Local service · </small>Read only</span>
+  <div id="launch">
+    <div id="run-title">
+      <h1>Run an investigation</h1>
+      <p>Collect fresh evidence from a synthetic pipeline or inspect a saved JSON snapshot.</p>
+    </div>
+    <div id="workbench">
+      <section class="panel">
+        <div id="setup-title"></div>
+        <div id="setup">
+          <div><label for="origin">Evidence source</label><div id="input-origin"></div></div>
+          <div id="scenario-controls">
+            <label for="category">Incident category</label><div id="input-case"></div>
+            <small>Randomized development cases with varied batches, names and timing. No production connection.</small>
+          </div>
+          <div id="import-controls" hidden>
+            <label for="upload">Public snapshot · JSON</label>
+            <input type="file" accept=".json,application/json" id="upload">
+            <small>One normalized public case, up to 256 KiB and 256 records. Remove sensitive data first. The service processes the file in memory.</small>
+            <div id="samples">
+              <a href="/samples/filter.json" download>Filter sample</a>
+              <a href="/samples/throughput.json" download>Throughput</a>
+              <a href="/samples/unknown.json" download>Unknown fault</a>
+            </div>
+          </div>
+          <div><span class="label">Evidence budget</span>
+            <div role="group" id="budget" aria-label="Evidence read cap">
+              <button value="3">3 reads</button><button value="4">4 reads</button><button value="5" aria-pressed="true">5 reads</button>
+            </div>
+            <small>Maximum source reads, plus one alert. Verification may finish sooner.</small>
+          </div>
+          <div id="model-opt" hidden>
+            <label><input type="checkbox" id="gemini"> Use authorized Gemini guidance for this run</label>
+            <small>Sends redacted synthetic observations. May incur charges. Up to two requests within the session cap.</small>
+          </div>
+          <span class="compact meta" id="policy"></span>
+          <div role="alert" id="problem" hidden></div>
+          <button id="start" class="primary">Start investigation</button>
+        </div>
+      </section>
+      <section class="panel" id="log-panel">
+        <div class="heading"><h2 id="log-heading">Execution log</h2><div id="status" role="status"></div></div>
+        <div id="awaiting">
+          <div id="pipeline" aria-hidden="true">
+            <svg viewBox="0 0 420 132">
+              <g fill="none" stroke="#39746f" stroke-width="1.5">
+                <path d="M97 66H183 M237 66H323"/>
+                <path d="M97 66C141 66 125 21 158 21S177 66 210 66S230 111 262 111S282 66 323 66" stroke-dasharray="4 4"/>
+                <path d="M97 66C141 66 125 111 158 111S177 66 210 66S230 21 262 21S282 66 323 66" stroke-dasharray="4 4"/>
+                <circle cx="158" cy="21" r="4" fill="#51e0c1"/><circle cx="158" cy="111" r="4" fill="#91baff"/>
+                <circle cx="262" cy="21" r="4" fill="#91baff"/><circle cx="262" cy="111" r="4" fill="#51e0c1"/>
+              </g>
+              <g fill="#122c2e" stroke="#35776c">
+                <rect x="43" y="39" width="54" height="54" rx="15"/>
+                <rect x="183" y="39" width="54" height="54" rx="15"/>
+                <rect x="323" y="39" width="54" height="54" rx="15"/>
+              </g>
+              <g class="pipe-symbol" color="#51e0c1">
+                <path d="M54 66h8l4 -12 7 24 4 -12h9"/>
+                <path d="M205 53h10v7h-10zM196 72h10v7h-10zM214 72h10v7h-10zM210 60v6m-9 6v-6h18v6"/>
+                <path d="M350 52l-11 5v6q0 11 11 17 11-6 11-17v-6zM345 65l4 4 6-7"/>
+              </g>
+            </svg>
+            <div class="pipe-labels"><span>Signal</span><span>Dependencies</span><span>Verification</span></div>
+          </div>
+          <h3>Ready to collect evidence</h3>
+          <p>Start a run to follow each read and see how new evidence changes the diagnosis.</p>
+        </div>
+        <div id="stream" hidden role="log" tabindex="0" aria-label="Execution events"></div>
+        <div class="spread muted" id="log-foot"><span id="run-id">No run selected</span><span id="account">Times in UTC</span></div>
+        <div id="outcome" hidden></div>
+      </section>
+    </div>
+  </div>
+  <div id="exportbar" class="spread" hidden>
+    <div class="line"><button id="again">New run</button><button id="history">Execution log</button></div>
+    <div class="line" id="downloads"><button id="save-json">Export JSON</button><button id="save-html">Export HTML</button></div>
+    <span id="restore-note" class="muted" hidden>Restore the original to export it.</span>
+  </div>
+</section>
+<script>
+{
+  const enabled=__MODEL_ENABLED__
+  let exhausted=false
+  const main=document.querySelector('main')
+  main.before($('session'))
+  $('tools').after($('local'))
+  const titles={alert:['alert','Alert received'],read:['search','Evidence retrieved'],signal:['pulse','Independent signal check'],
+    dependencies:['map','Dependency discovery'],hypotheses:['rank','Hypotheses formed'],revision:['rank','Hypotheses revisited'],
+    replay:['lab','Counterfactual replay'],verification:['read','Deterministic verification'],diagnosis:['check','Final diagnosis']}
+  const options=[['blind','Randomized incident'],['joint','Joint contributors'],['changing','Changing root causes'],
+    ['silent','Configuration failure'],['drift','Input drift'],['schema','Breaking contract'],['denied','Access denial'],
+    ['throttle','Throttling'],['missing','Missing telemetry'],['retry','Failure and retry'],['monitor','Stale monitor']]
+  let current=null, running=false, budget=5, active=true
+  function prepend(id,symbol){$(id).insertAdjacentHTML('afterbegin',icon(symbol).value)}
+  for(const [id,symbol] of Object.entries({fresh:'pulse','demo-mode':'play','live-mode':'output',start:'play','log-heading':'timeline',local:'read',
+      'generic-mode':'code','telemetry-mode':'db',again:'restart',history:'timeline','save-json':'file','save-html':'code'}))prepend(id,symbol)
+  put('setup-title',heading('change','Investigation settings'))
+  put('input-origin',select('origin','Evidence source',[['lab','Synthetic lab'],['file','External JSON snapshot']],'lab','layers'))
+  put('input-case',select('category','Incident category',options,'blind'))
+  put('status',pill('Idle'))
+  const external=()=>$('origin').value==='file'
+  function config(){
+    $('scenario-controls').hidden=external()
+    $('import-controls').hidden=!external()
+    $('model-opt').hidden=external()||!enabled||exhausted
+    if(external())$('gemini').checked=false
+    if(exhausted&&!external())return put('policy',html`${icon('read')}Offline rules · Gemini session cap reached`)
+    put('policy',html`${icon('read')}${ $('gemini').checked?'Gemini guidance · deterministic verification':'Offline rules · No model requests'}`)
+  }
+  document.addEventListener('model-budget',event=>{
+    exhausted=enabled&&event.detail===0
+    if(exhausted)$('gemini').checked=false
+    config()
+  })
+  $('origin').onchange=()=>{clearRun();config()}
+  $('category').onchange=clearRun
+  $('upload').onchange=clearRun
+  $('gemini').onchange=config
+  for(const b of $('budget').children)b.onclick=()=>{
+    clearRun()
+    budget=Number(b.value)
+    for(const other of $('budget').children)other.setAttribute('aria-pressed',other===b)
+  }
+  function controls(){
+    const reviewing=active&&current&&$('launch').hidden
+    $('exportbar').hidden=!reviewing
+    $('downloads').hidden=!!hidden
+    $('history').hidden=!!hidden
+    $('restore-note').hidden=!hidden
+    $('tools').hidden=active&&!reviewing
+    $('local').hidden=!$('tools').hidden
+  }
+  document.addEventListener('report-loaded',controls)
+  function switchMode(mode,review=false){
+    for(const button of $('modebar').children)button.setAttribute('aria-pressed',button.id===mode)
+    if($('monitoring')){
+      $('monitoring').hidden=mode!=='live-mode'
+      document.dispatchEvent(new Event('monitor-visibility'))
+    }
+    document.dispatchEvent(new CustomEvent('intake-mode',{detail:mode}))
+    active=mode!=='demo-mode'
+    $('launch').hidden=mode!=='fresh'||review
+    main.hidden=active&&!review
+    tab='overview'
+    if(!main.hidden)load(active?current.result:initial)
+    else{
+      // Discard the previous DOM, including any open searches and comparison state.
+      for(const id of ['tools','intro','navigation','content','footer'])$(id).replaceChildren()
+      controls()
+    }
+    window.scrollTo(0,0)
+  }
+  for(const button of $('modebar').children)button.onclick=()=>{
+    clearRun()
+    $('gemini').checked=false
+    config()
+    switchMode(button.id)
+  }
+  $('again').onclick=()=>{clearRun();switchMode('fresh')}
+  $('history').onclick=()=>switchMode('fresh')
+  function clearRun(){
+    current=null
+    $('outcome').hidden=true
+    $('outcome').replaceChildren()
+    $('stream').replaceChildren()
+    $('stream').hidden=true
+    $('awaiting').hidden=false
+    $('awaiting').querySelector('h3').textContent='Ready to collect evidence'
+    $('problem').hidden=true
+    put('run-id','No run selected')
+    put('account','Times in UTC')
+    put('status',pill('Idle'))
+  }
+  function progress(e){
+    const [symbol,name]=titles[e.stage]
+    $('awaiting').hidden=true
+    const panel=$('stream')
+    panel.hidden=false
+    panel.insertAdjacentHTML('beforeend',html`<div class="item" data-stage="${e.stage}">
+      <span class="stamp ${e.stage==='diagnosis'?'teal':'blue'}">${icon(symbol)}</span>
+      <div class="grow"><div class="spread"><strong>${name}</strong><time title="${e.at}">${e.at.slice(11,23)} UTC</time></div>
+      <p>${e.detail}</p>
+      ${e.ranking?html`<small>${nice(e.selection)} · ${e.ranking.map(label).join(' / ')}</small>`:''}</div></div>`.value)
+    panel.scrollTop=panel.scrollHeight
+    put('run-id','Run '+e.run_id)
+    if(e.reads)put('account',e.reads+' / '+budget+' reads · '+num(e.elapsed_ms)+' ms')
+  }
+  async function run(){
+    if(running)return
+    running=true
+    clearRun()
+    const fields=document.querySelectorAll('#modebar button,#launch button,#launch input,#launch select')
+    fields.forEach(input=>input.disabled=true)
+    const imported=external()
+    put('status',pill('Running','amber'))
+    try{
+      const body={budget}
+      if(imported){
+        const file=$('upload').files[0]
+        if(!file||!file.size||file.size>262144)throw Error('Select a nonempty JSON snapshot up to 256 KiB.')
+        body.external=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+      }else{
+        body.category=$('category').value
+        body.gemini=$('gemini').checked
+      }
+      if(innerWidth<=850)$('log-panel').scrollIntoView()
+      const response=await fetch('/investigate',{method:'POST',headers:{'Content-Type':'application/json','X-TracePilot':'investigate'},
+        body:JSON.stringify(body),cache:'no-store',redirect:'error'})
+      const stream=response.body.pipeThrough(new TextDecoderStream()).getReader()
+      let pending='',id=null,sequence=0,result=null
+      while(true){
+        const {value,done}=await stream.read()
+        if(done)break
+        pending+=value
+        const lines=pending.split('\n')
+        pending=lines.pop()
+        for(const line of lines){
+          const msg=JSON.parse(line)
+          if(msg.error)throw Error(msg.error)
+          if(msg.event){
+            id??=msg.event.run_id
+            if(id!==msg.event.run_id||msg.event.sequence!==++sequence||result)throw Error('Event sequence mismatch.')
+            progress(msg.event)
+          }else if(msg.result&&msg.result.run_id===id&&msg.result.events.length===sequence&&!result)result=msg
+          else throw Error('Unexpected service response.')
+        }
+      }
+      if(pending)throw Error(JSON.parse(pending).error||'Truncated response.')
+      if(!result||!response.ok)throw Error('The investigation ended without a verified result.')
+      current=result
+      document.dispatchEvent(new CustomEvent('model-budget',{detail:current.remaining}))
+      put('status',pill('Completed','teal'))
+      const {report,usage}=current.result
+      $('outcome').hidden=false
+      put('outcome',html`<div class="spread"><strong>${nice(report.verdict)} · ${describes(report)}</strong>
+        <button class="primary" id="inspect-run">Inspect diagnosis ${icon('arrow')}</button></div>
+        <p>${report.root_cause?.statement||report.finding.statement}</p>
+        ${!report.diagnosis.causes.length&&report.missing.length?html`<p>Next check · ${report.missing[0]}</p>`:''}
+        <small>${imported?'External snapshot':'Synthetic lab'} · ${modes[usage.execution]}${usage.fallback?' · Fallback used':''} · ${usage.provider_attempts} provider attempts</small>`)
+      $('inspect-run').onclick=()=>switchMode('fresh',true)
+      $('inspect-run').focus({preventScroll:true})
+      if(innerWidth<=850)$('outcome').scrollIntoView({block:'nearest'})
+    }catch(error){
+      current=null
+      put('status',pill('Failed','red'))
+      $('awaiting').querySelector('h3').textContent='No result available'
+      put('problem',error instanceof TypeError||error instanceof SyntaxError?
+        'Unable to read the snapshot or contact the local service. Check the file and server.':error.message)
+      $('problem').hidden=false
+      $('problem').scrollIntoView({block:'nearest'})
+    }finally{
+      fields.forEach(input=>input.disabled=false)
+      $('gemini').checked=false
+      config()
+      running=false
+    }
+  }
+  $('start').onclick=run
+  function save(type){
+    if(!active||!current||hidden||current.result!==base)return
+    const json=type==='json'
+    const blob=new Blob([json?JSON.stringify(current.result,null,2):current.html],{type:json?'application/json':'text/html'})
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(blob)
+    a.download='tracepilot-'+current.result.run_id+'.'+type
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  }
+  $('save-json').onclick=()=>save('json')
+  $('save-html').onclick=()=>save('html')
+  config()
+  switchMode('fresh')
+}
+</script>

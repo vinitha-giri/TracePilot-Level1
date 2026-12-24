@@ -1,0 +1,384 @@
+<style>
+#monitoring{padding-block:22px 38px}
+#monitoring h1{font-size:clamp(24px,2.2vw,32px)}
+#monitoring .subhead{margin-top:6px;color:var(--muted);font-size:13px}
+#monitoring .compact{flex-wrap:wrap}
+#monitoring .heading{padding:13px 17px;min-height:52px}
+#monitoring h2{font-size:16px}
+#simulation-config{background:var(--panel);border:1px solid var(--edge);padding:15px;border-radius:10px;margin-top:14px}
+#simulation-config input[type=number]{width:100px}
+#simulation-config input[type=checkbox]{accent-color:var(--teal);min-height:0}
+#monitor-error{margin-top:12px;color:var(--red)}
+#monitor-clock{font:12px var(--mono)}
+#sandbox{margin-top:17px;padding:11px 15px;gap:10px}
+#sandbox .select select{width:255px}
+#sim-note{font-size:13px}
+#sim-note .icon{color:var(--muted)}
+#live-charts{display:grid;gap:13px;grid-template-columns:repeat(4,minmax(0,1fr));margin-block:16px}
+.telemetry{display:block;text-align:left;background:var(--panel);padding:14px 16px 11px;border-radius:12px;border:1px solid var(--edge);font-size:13px;font-weight:450;min-width:0}
+.telemetry .spread{gap:3px}
+.telemetry .amount{font-weight:580;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.telemetry .unit{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:500}
+.telemetry>svg{width:100%;height:53px;display:block;margin:8px 0 0}
+.telemetry .icon{width:15px;height:15px;color:var(--muted)}
+.telemetry small{font-size:11px}
+.dash{border-top:2px dashed #879eb6;display:inline-block;width:16px;margin-right:4px;vertical-align:middle}
+#operations{display:grid;grid-template-columns:minmax(0,2fr) minmax(330px,1fr);gap:16px;align-items:start}
+#live-network{position:relative;background:radial-gradient(#283441 .8px,transparent 1px) center /16px 16px,#0d131b;isolation:isolate;overflow:hidden}
+#live-network>svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.machine{display:flex;position:absolute;transform:translate(-50%,-50%);flex-direction:column;gap:3px;border:0;background:none;padding:0;font-size:12px}
+.machine strong{font-weight:550;text-align:center;line-height:1.1}
+.machine small{color:var(--tone);font-size:11px;font-weight:500}
+.machine .node-icon{width:37px;height:37px;margin:0;border-radius:10px;background:color-mix(in srgb,var(--tone) 12%,#10161e);position:relative}
+.machine .node-icon>.icon{width:20px;height:20px}
+.machine .status{width:14px;height:14px}
+.machine:hover{background:transparent;color:var(--teal)}
+.machine:hover .node-icon{border-color:var(--tone)}
+#platform-values{border-top:1px solid var(--edge);padding:14px 17px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#platform-values button{align-items:start;flex-direction:column;gap:1px;text-align:left;min-height:0;padding:0;border:0;background:none}
+#platform-values button:hover strong{color:var(--teal)}
+#platform-values strong{display:block;font-size:15px;font-weight:550;margin-top:2px}
+#alert-list,.recent-list{max-height:460px;overflow:auto}
+.live-entry{padding:15px 17px;border-bottom:1px solid var(--fine);font-size:13px}
+.live-entry:last-child{border-bottom:0}
+.live-entry .result{font-weight:600;margin-block:10px 5px;font-size:16px}
+.live-entry p{margin-bottom:10px}
+.live-entry a{font-weight:550;color:var(--teal);text-decoration:none;min-height:30px;display:inline-flex;align-items:center;gap:5px}
+.live-entry a:hover{text-decoration:underline}
+.live-entry details{margin-top:7px}
+.live-entry summary{color:var(--body);cursor:pointer}
+.live-entry details p{margin:10px 0 0}
+.live-entry details small{display:block}
+#anomalies .event{display:flex;gap:10px;padding:10px 6px;align-items:flex-start;text-align:left}
+#anomalies .stamp{height:26px;width:26px}
+#anomalies .icon{height:14px}
+#anomalies .event:before{left:19px;top:35px}
+#anomalies .event strong{font-size:13px}
+#anomalies .event .sub{font-size:12px}
+#monitoring .stack{gap:16px}
+#objectives{padding:0 17px}
+#objectives .pair{font-size:13px}
+#objectives .pair dd{font-variant-numeric:tabular-nums}
+#live-archive{max-height:430px;overflow:auto}
+#live-archive .result{font-size:14px}
+#monitoring .empty{padding:22px 17px;color:var(--muted);font-size:13px}
+#monitoring .empty .compact{margin-bottom:7px;color:var(--body)}
+#monitoring footer{border-top:1px solid var(--edge);margin-top:20px}
+@media(max-width:1100px){
+ #operations{grid-template-columns:minmax(0,1fr)}
+ #operations .stack{display:contents}
+ #live-alerts{order:-2}
+ #live-map{order:-1}
+ #live-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sandbox .select{flex:1}
+ #sandbox .select select{width:100%}
+}
+@media(max-width:700px){
+ #modebar .icon{display:none}
+ #modebar button{line-height:1.25;min-height:43px}
+ #monitoring{padding-top:14px}
+ #monitoring h2{font-size:15px}
+ #monitoring .heading{padding:10px 12px}
+ #sandbox{padding:12px}
+ #sandbox .line{width:100%}
+ #sandbox .select{flex-basis:100%}
+ #sandbox button{flex:1;font-size:12px;padding-inline:4px}
+ #live-charts{gap:9px;margin-block:11px}
+ .telemetry{padding:10px 11px;font-size:12px}
+ .telemetry .amount{font-size:22px}
+ .telemetry>svg{height:35px}
+ #platform-values{grid-template-columns:repeat(2,1fr)}
+ #live-network .machine{font-size:11px}
+ #monitor-clock{font-size:11px}
+ #operations,#monitoring .stack{gap:12px}
+}
+</style>
+<section id="monitoring" hidden>
+  <div class="spread">
+    <div><div class="line"><h1>Shipment platform</h1><span id="live-health" role="status"></span></div>
+      <p class="subhead">Synthetic telemetry · Offline rules · Read only</p>
+    </div>
+    <div id="monitor-clock" class="muted"></div>
+  </div>
+  <div class="panel spread" id="sandbox">
+    <div id="sim-note" class="compact">Synthetic controls</div>
+    <div class="line">
+      <span id="fault-picker" class="select"></span>
+      <button class="primary" id="inject">Inject fault</button>
+      <button id="configure" aria-expanded="false" aria-controls="simulation-config">Setup</button>
+    </div>
+  </div>
+  <div id="simulation-config" hidden>
+    <div class="line">
+      <label>Seed <input type="number" min="0" max="999999" id="sim-seed" value="17"></label>
+      <label>Clock <select id="speed"><option value="5">5×</option><option value="10">10×</option><option value="25">25×</option></select></label>
+      <label class="compact"><input type="checkbox" id="automatic"> Schedule random faults</label>
+      <button id="restart-sim">Restart healthy</button>
+    </div>
+    <p class="subhead">Restart clears this simulator’s history for all local tabs. Leave random faults off for a guided run. Only the simulator can end a fault.</p>
+  </div>
+  <p id="monitor-error" role="alert" hidden></p>
+  <section id="live-charts" aria-label="Observed signals and rolling healthy medians"></section>
+  <div id="operations">
+    <div class="stack">
+      <section class="panel" id="live-map">
+        <div id="map-heading"></div>
+        <div id="live-network" aria-label="Live dependency map"></div>
+        <div id="platform-values"></div>
+      </section>
+      <section class="panel" id="objective-panel">
+        <div id="objective-heading"></div>
+        <dl id="objectives"></dl>
+      </section>
+      <section class="panel">
+        <div id="history-heading"></div>
+        <div id="live-archive"></div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="panel" id="live-alerts">
+        <div id="active-heading"></div>
+        <div id="alert-list"></div>
+      </section>
+      <section class="panel">
+        <div id="event-heading"></div>
+        <div class="event-list recent-list" id="anomalies"></div>
+      </section>
+    </div>
+  </div>
+  <footer class="spread"><span class="compact">Read only · No remediation · Human approval required</span><span>Last 60 samples · No model requests</span></footer>
+</section>
+<script>
+{
+  const panel=$('monitoring')
+  $('launch').after(panel)
+  const faults=__FAULTS__
+  put('fault-picker',html`<select aria-label="Synthetic fault" id="fault">${Object.entries(faults).map(([k,v])=>html`<option value="${k}">${v}</option>`)}</select>${icon('down')}`)
+  put('inject',html`${icon('flask')}Inject fault`)
+  put('configure',html`${icon('change')}Setup`)
+  put('objective-heading',heading('pulse','Detection objectives',html`<small>3 breaches to open · 3 clear samples to close</small>`))
+  put('event-heading',heading('timeline','Recent events',html`<small>Simulation UTC</small>`))
+  put('history-heading',heading('clock','Incident history',html`<small>Last 12 closed signals</small>`))
+  const fields={
+    requests:['Requests','/ 5 s'],cpu:['Worker CPU','%'],pool:['Pool in use','%'],lag:['Delivery delay','s'],
+    response_ms:['Tracking response','ms'],status:['Carrier HTTP',''],free:['DB sessions free',''],
+    network_ms:['Transit','ms'],auth_errors:['Auth failures',''],incoming:['Input','rows'],
+    outgoing:['Delivered','rows'],queue:['Queue','rows'],errors:['Tracking errors','']
+  }
+  const symbols={identity:'read',carrier_api:'code',uplink:'pulse',registry:'layers',ingestion:'box',
+    transform:'filter',workers:'grid',warehouse:'db',analytics:'output',monitor:'pulse',tracking_api:'code'}
+  const tone=status=>({healthy:'teal',failed:'red',waiting:'amber',slow:'amber',stale:'amber'})[status]||'neutral'
+  const graphName=n=>({identity:'Auth',carrier_api:'Carrier API',tracking_api:'Tracking API'})[n]||nice(n)
+  const charts=['requests','cpu','pool','lag']
+  let latest=null, clock=null, generation=0
+  function graphLine(rows,k,baseline,color){
+    const vals=rows.map(item=>item.stats[k])
+    const high=Math.max(...vals,...baseline,1)
+    const x=i=>300*i/Math.max(1,rows.length-1), y=v=>51-46*v/high
+    const trace=series=>series.map((v,i)=>v==null?'':((!i||series[i-1]==null?'M':'L')+x(i).toFixed(2)+' '+y(v).toFixed(2))).join(' ')
+    return html`<svg role="img" aria-label="${fields[k][0]} across ${rows.length} samples, maximum ${num(Math.max(...vals))}" viewBox="0 0 300 56" preserveAspectRatio="none">
+      <path d="M0 8H300M0 29H300M0 51H300" stroke="var(--fine)"/>
+      <path d="${trace(vals)} L${x(vals.length-1)} 55 L0 55Z" fill="var(--${color})" opacity=".08"/>
+      <path d="${trace(baseline)}" fill="none" stroke="#879eb6" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <path d="${trace(vals)}" fill="none" stroke="var(--${color})" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>`
+  }
+  function card(k,series,large=false){
+    const values=series.at(-1).stats, typical=series.map(r=>r.typical[k])
+    const [name,unit]=fields[k]
+    const color=k==='lag'&&values[k]>=10||k==='pool'&&values[k]===100||k==='cpu'&&values[k]===100?'amber':k==='requests'?'blue':'teal'
+    return html`<div class="spread"><span class="muted">${name}</span>${large?'':icon('expand')}</div>
+      <div class="spread"><span class="amount">${num(values[k])} <span class="unit">${unit}</span></span>
+      <small><i class="dash"></i>${typical.at(-1)==null?'Learning':'Median '+num(typical.at(-1))}</small></div>
+      ${graphLine(series,k,typical,color)}`
+  }
+  put('live-charts',html`${charts.map(k=>html`<button class="telemetry" data-chart="${k}" id="chart-${k}"></button>`)}`)
+  function inspectChart(k){
+    const rows=latest.series
+    openDialog(fields[k][0],html`<div class="pad">
+      <div class="telemetry">${card(k,rows,true)}</div>
+      <p class="subhead">Snapshot · ${time(rows[0].at)} to ${time(rows.at(-1).at)} UTC. The dashed line shows the median of up to 30 earlier healthy samples.</p>
+      <dl>${[...rows].reverse().map(sample=>pair(time(sample.at),num(sample.stats[k])+' '+fields[k][1]))}</dl>
+    </div>`)
+  }
+  function inspectMachine(node){
+    const details=latest.resources.find(x=>x.component===node)
+    const run=latest.runs.find(x=>x.component===node)
+    const refs=latest.edges.filter(e=>e.component===node||e.downstream===node)
+    const status=latest.nodes[node]
+    openDialog(graphName(node),html`<div class="pad"><div class="spread">${pill(nice(status),tone(status))}
+      <time>Snapshot · ${time(latest.series.at(-1).at)} UTC</time></div>
+      <dl>${Object.entries({...details,...run}).filter(([k])=>!['id','batch','at','component','dimensions'].includes(k)).map(([k,v])=>pair(nice(k),Array.isArray(v)?v.join(', ')||'None':v))}</dl>
+      ${refs.map(e=>html`<div class="rule">${e.component} → ${e.downstream}</div>`)}
+      ${run?html`<small>${run.batch}</small>`:html`<small>Observed lag · ${num(latest.series.at(-1).stats.lag)} seconds</small>`}</div>`)
+  }
+  function diagram(data){
+    const canvas=$('live-network'), width=canvas.clientWidth, compact=width<735
+    const groups=layout(data.edges,data.edges[0].component), positions=new Map()
+    const height=compact?groups.length*99+12:370
+    canvas.style.height=height+'px'
+    for(const [i,group] of groups.entries())for(const [j,n] of group.entries()){
+      const column=(i+.5)/groups.length, row=(j+.5)/group.length
+      positions.set(n,[width*(compact?row:column),height*(compact?column:row)-15,compact?width/group.length:width/groups.length])
+    }
+    const wire=e=>{
+      const [x,y]=positions.get(e.component),[X,Y]=positions.get(e.downstream)
+      const d=compact?`M${x} ${y+53} C${x} ${y+73} ${X} ${Y-42} ${X} ${Y-21}`:
+        `M${x+22} ${y} C${(x+X)/2} ${y} ${(x+X)/2} ${Y} ${X-22} ${Y}`
+      const end=compact?`M${X-4} ${Y-27}l4 6 4-6`:`M${X-28} ${Y-4}l6 4-6 4`
+      return html`<path d="${d} ${end}" stroke="var(--${tone(data.nodes[e.component])})" opacity=".72" stroke-width="1.5" fill="none"/>`
+    }
+    const selected=document.activeElement?.dataset.machine
+    put('live-network',html`<svg aria-hidden="true">${data.edges.map(wire)}</svg>${[...positions].map(([name,[x,y,w]])=>{
+      const state=data.nodes[name]
+      return html`<button class="machine ${tone(state)}" data-machine="${name}" style="left:${x}px;top:${y+17}px;width:${w}px">
+        <span class="node-icon">${icon(symbols[name]||'layers')}<span class="status">${icon(state==='healthy'?'check':'bang')}</span></span>
+        <strong>${graphName(name)}</strong><small>${nice(state)}</small></button>`
+    })}`)
+    if(selected)canvas.querySelector(`[data-machine="${selected}"]`)?.focus({preventScroll:true})
+  }
+  function incident(c){
+    const dismissed=c.verdict==='false_alarm'
+    const finished=c.status==='complete', step=c.events.at(-1)
+    const state=dismissed?'False alarm':c.recovered?'Recovered':c.verdict==='undetermined'?'Unconfirmed':'Active'
+    const status=c.recovered?time(c.alert.at)+' → '+time(c.recovered):'Detected '+time(c.alert.at)
+    return html`<article class="live-entry" data-incident="${c.id}">
+      <div class="spread">${pill(state,c.recovered||dismissed?'teal':'amber')}<time>${status} UTC</time></div>
+      <div class="result">${finished?describes({diagnosis:c.diagnosis}):nice(c.status)}</div>
+      <p>${c.alert.target} · ${signalText(c.alert)}</p>
+      ${finished?html`<p>${c.statement}</p>${!c.diagnosis.causes.length&&c.missing.length?html`<p>${c.missing[0]}</p>`:''}
+        <div class="spread"><a class="report-link" href="/incidents/${c.id}.html" target="_blank" rel="noopener">Inspect report ${icon('arrow')}</a>
+          <small>${c.reads} reads · ${num(c.elapsed_ms)} ms</small></div>`:html`<p>${step?.detail||'No completed investigation'}</p>`}
+      <details><summary>Execution log · ${c.events.length} steps</summary>
+        <small>Wall clock UTC · Alert at ${time(c.alert.at)} simulation UTC</small>
+        ${c.events.map(e=>html`<p>${nice(e.stage)} <time>${e.at.slice(11,23)}</time><small>${e.detail}</small></p>`)}
+        ${finished?html`<a href="/incidents/${c.id}.json" download>Download JSON</a>`:''}
+      </details>
+    </article>`
+  }
+  function resetReadings(){
+    for(const id of ['alert-list','live-archive','live-network','anomalies','platform-values','objectives','map-heading','active-heading','monitor-clock','sim-note',...charts.map(k=>'chart-'+k)]){
+      $(id).replaceChildren()
+      delete $(id).dataset.snapshot
+    }
+  }
+  function drawLive(data){
+    if(!data.series.length){
+      resetReadings()
+      put('live-health',pill('Starting','blue'))
+      return
+    }
+    const last=data.series.at(-1)
+    const all=Object.values(data.nodes), ok=all.filter(v=>v==='healthy').length
+    const active=data.incidents.filter(c=>!c.recovered)
+    const closed=data.incidents.filter(c=>c.recovered)
+    const breaches=data.objectives.filter(o=>o.count)
+    const status=data.warmup?'Learning · '+data.warmup+' more samples':ok<all.length?'Degraded':active.length?'Verifying recovery':'Healthy'
+    put('live-health',pill(status,data.warmup?'blue':ok<all.length||active.length?'amber':'teal'))
+    put('monitor-clock',html`${time(last.at)} UTC · ${data.speed}× simulation · Seed ${data.seed}`)
+    put('sim-note',html`${icon('clock')}${data.remaining?'Fault expires in '+data.remaining*data.step+' simulated seconds':'Fault duration · 80 simulated seconds'}<span class="muted">${data.automatic?'Random schedule on':'Operator controlled'}</span>`)
+    for(const k of charts)put('chart-'+k,card(k,data.series))
+    put('map-heading',heading('map','Platform dependencies',html`<small>${ok} / ${all.length} healthy</small>`))
+    diagram(data)
+    const focused=document.activeElement?.dataset.chart
+    put('platform-values',html`${['incoming','outgoing','queue','free','network_ms','response_ms','auth_errors','status'].map(k=>html`<button data-chart="${k}"><small>${fields[k][0]}</small><strong>${num(last.stats[k])} ${fields[k][1]}</strong></button>`)}`)
+    if(focused)$('platform-values').querySelector(`[data-chart="${focused}"]`)?.focus({preventScroll:true})
+    put('objectives',html`${data.objectives.map(o=>{
+      const [name,unit]=signalInfo[o.metric]
+      return html`<div class="pair"><dt>${name}<br><small>${o.target}</small></dt>
+        <dd>≥ ${o.threshold} ${unit} · ${o.active?o.clearing?'Clearing '+o.clearing+'/3':'Open':o.count?o.count+'/3 breaches':data.warmup?'Learning':'Watching'}</dd></div>`
+    })}`)
+    put('active-heading',heading('search','Autonomous investigations',pill(active.length+' open',active.length?'amber':'neutral')))
+    const pending=breaches.map(o=>html`<div class="live-entry"><strong>${signalInfo[o.metric][0]} outside objective</strong>
+      <p>${o.target} · ${o.count} of 3 consecutive breaches</p></div>`)
+    const update=(id,h)=>{
+      const el=$(id)
+      if(el.dataset.snapshot===h.value)return
+      const expanded=[...el.querySelectorAll('details[open]')].map(d=>d.closest('article').dataset.incident)
+      el.dataset.snapshot=h.value
+      put(id,h)
+      for(const key of expanded)el.querySelector(`[data-incident="${key}"] details`)?.setAttribute('open','')
+    }
+    update('alert-list',html`${pending}${active.map(incident)}
+      ${!pending.length&&!active.length?html`<div class="empty"><strong class="compact teal tint">${icon('read')}Monitoring four objectives</strong>
+        A sustained breach starts a read-only investigation automatically. Choose a fault above or enable the random schedule in Setup.</div>`:''}`)
+    update('live-archive',html`${closed.length?closed.map(incident):empty('Closed signals and verified reports will appear here.') }`)
+    put('anomalies',html`${data.notices.length?data.notices.map(item=>{
+      const color=({detected:'red',suspect:'amber',verified:'blue',failed:'red'})[item.kind]||'teal'
+      return html`<div class="event ${color}"><span class="stamp">${icon(color==='teal'?'check':'pulse')}</span>
+        <div class="grow"><div class="spread"><strong>${nice(item.kind)}</strong><time>${time(item.at)}</time></div>
+        <span class="sub">${item.detail}</span></div></div>`
+    }):empty('No anomalies observed in this session.')}`)
+  }
+  panel.addEventListener('click',event=>{
+    const b=event.target.closest('button')
+    if(!b||!latest?.series.length)return
+    if(b.dataset.chart)inspectChart(b.dataset.chart)
+    if(b.dataset.machine)inspectMachine(b.dataset.machine)
+  })
+  function problem(message){
+    $('monitor-error').hidden=false
+    put('monitor-error',message)
+  }
+  async function poll(token){
+    if(panel.hidden||token!==generation)return
+    let data
+    try{
+      const response=await fetch('/monitor',{cache:'no-store',redirect:'error'})
+      if(!response.ok)throw Error()
+      data=await response.json()
+    }catch{
+      if(token===generation){
+        problem('Monitoring unavailable. Last readings are stale. Reconnecting to the local service.')
+        put('live-health',pill('Disconnected','red'))
+      }
+    }
+    if(panel.hidden||token!==generation)return
+    if(data){
+      $('monitor-error').hidden=true
+      latest=data
+      drawLive(data)
+    }
+    clock=setTimeout(()=>poll(token),data?.speed===25?200:550)
+  }
+  function refresh(){
+    clearTimeout(clock)
+    poll(++generation)
+  }
+  async function control(payload){
+    const buttons=[$('inject'),$('restart-sim')]
+    buttons.forEach(b=>b.disabled=true)
+    try{
+      const response=await fetch('/simulation',{method:'POST',redirect:'error',headers:{
+        'Content-Type':'application/json','X-TracePilot':'investigate'},body:JSON.stringify(payload)})
+      if(!response.ok)throw Error()
+      if('seed' in payload){
+        $('simulation-config').hidden=true
+        $('configure').setAttribute('aria-expanded','false')
+        resetReadings()
+        latest=null
+      }
+      refresh()
+    }catch{problem('The simulator command failed. Check the local service and setup values.')}
+    finally{buttons.forEach(b=>b.disabled=false)}
+  }
+  $('inject').onclick=()=>control({fault:$('fault').value})
+  $('configure').onclick=()=>{
+    const box=$('simulation-config')
+    box.hidden=!box.hidden
+    $('configure').setAttribute('aria-expanded',!box.hidden)
+    if(!box.hidden&&latest){
+      $('sim-seed').value=latest.seed
+      $('speed').value=latest.speed
+      $('automatic').checked=latest.automatic
+    }
+  }
+  $('restart-sim').onclick=()=>{
+    const seed=$('sim-seed')
+    if(!seed.value||!seed.reportValidity())return
+    control({seed:Number(seed.value),speed:Number($('speed').value),automatic:$('automatic').checked})
+  }
+  document.addEventListener('monitor-visibility',refresh)
+  window.addEventListener('resize',()=>{if(!panel.hidden&&latest?.series.length)diagram(latest)})
+}
+</script>

@@ -1,0 +1,990 @@
+<!doctype html>
+<!-- TracePilot generated report -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TracePilot · Investigation</title>
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#0a0e13;--panel:#11171f;--raised:#19212d;--edge:#29323e;--fine:#222b36;
+ --text:#edf2fa;--body:#c0cbd9;--muted:#99a9bd;--teal:#51e0c1;--amber:#ffc06b;--red:#ff827e;--blue:#91baff;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --pad:clamp(16px,3.4vw,64px);--gap:18px
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre,dl,dd{margin:0}
+body{font:14px/1.52 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.24;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(25px,2.5vw,36px);letter-spacing:-.04em}
+h2{font-size:17px;letter-spacing:-.02em}
+h3{font-size:15px;letter-spacing:-.01em}
+p{color:var(--body)}
+small,.small{font-size:12px}
+.muted,small{color:var(--muted)}
+.mono,code,time,pre{font:13px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+time{font-size:12px;color:var(--muted)}
+.eyebrow{font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.red{--tone:var(--red)}.amber{--tone:var(--amber)}.teal{--tone:var(--teal)}.blue{--tone:var(--blue)}.neutral{--tone:var(--muted)}
+.tint{color:var(--tone)}
+.icon{width:18px;height:18px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.line,.spread,.group,.heading,.mark,.pill,.pair,.item,.section,.action,.metric-label,.compact,.navlinks,button{display:flex;align-items:center;gap:9px}
+.spread,.heading,.pair{justify-content:space-between}
+.line,.group,.spread,.heading,.pair,.section{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.stack{display:grid;gap:var(--gap);align-content:start;grid-template-columns:minmax(0,1fr)}
+.wrap{max-width:1600px;padding-inline:var(--pad);margin:auto}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+input,button,select{min-height:39px;min-width:0;max-width:100%;background:var(--raised);border:1px solid #334050;padding:8px 14px;border-radius:8px}
+button,select{font-size:13px;font-weight:550;justify-content:center;transition:background .15s,border-color .15s,color .15s}
+button:hover,select:hover{background:#222e3b;border-color:#53657c}
+button:disabled{opacity:.54;cursor:default}
+button.primary{background:var(--teal);color:#06251e;border-color:transparent;font-weight:650}
+button.primary:hover{background:#82efd6}
+button.plain,button.link,.tabs button,.event,.cell,.node,.record,.jump{border:0;background:none;min-height:0;padding:0}
+button.link{color:var(--teal);gap:5px;min-height:32px}
+button.link .icon{width:15px}
+button.link:hover{text-decoration:underline}
+button.plain{color:var(--muted);width:34px;height:34px}
+button.plain:hover,.record:hover,.event:hover,.jump:hover{background:var(--raised);color:var(--text)}
+:focus-visible{outline:3px solid #a7dafe;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:#0f141b;border-bottom:1px solid var(--edge)}
+.bar{min-height:66px;gap:14px}
+.mark{font-size:21px;font-weight:680;letter-spacing:-.8px}
+.mark svg{width:32px;height:34px}
+.crumb{border-left:1px solid #35404f;margin-left:11px;padding-left:19px;color:var(--muted);font-size:14px}
+.bar .group{gap:18px}
+.meta{color:var(--muted);font-size:13px}
+.meta .icon,.metric-label .icon{width:16px;height:16px}
+.select{position:relative;display:inline-flex;align-items:center;min-width:0;max-width:100%}
+.select>.icon{position:absolute;pointer-events:none;left:12px;color:var(--teal)}
+.select>.icon:last-child{left:auto;right:11px;width:15px;color:var(--body)}
+select{appearance:none;padding-right:34px;background:#161d27}
+.select .icon+select{padding-left:38px}
+.intro{padding-block:27px 22px}
+.intro .spread{gap:16px}
+.title{gap:12px}
+#summary{margin-top:10px;max-width:96ch;font-size:15px}
+.pill{display:inline-flex;gap:6px;white-space:normal;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent);border:1px solid color-mix(in srgb,var(--tone) 20%,transparent);font-size:12px;font-weight:550;line-height:1.3;border-radius:6px;padding:4px 8px}
+.pill .icon{width:14px;height:14px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tone);flex:none}
+.panel{min-width:0;border:1px solid var(--edge);border-radius:12px;background:var(--panel)}
+.metrics{display:grid;grid-template-columns:1fr 1.12fr 1fr 1fr;padding-block:18px;align-items:stretch}
+.metric{padding:0 clamp(15px,1.8vw,30px);display:grid;align-content:space-between;gap:8px;min-width:0}
+.metric+.metric{border-left:1px solid var(--edge)}
+.metric-label{font-size:13px;color:var(--muted);font-weight:500;gap:7px}
+.metric-value{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.035em;font-weight:550;font-variant-numeric:tabular-nums;line-height:1.25}
+.metric-value small{font-weight:400;font-size:13px;letter-spacing:0}
+.metric-value .icon{color:var(--muted)}
+.spark{width:34%;height:32px;margin-left:auto;overflow:visible}
+.level{display:inline-flex;gap:3px;align-items:flex-end}
+.level i{width:5px;border-radius:1px;background:var(--tone)}
+.level i:nth-child(1){height:8px}.level i:nth-child(2){height:13px}.level i:nth-child(3){height:18px}
+.level .off{background:#445163}
+.tabs{margin:14px 0 20px;border-bottom:1px solid var(--edge)}
+.navlinks{gap:clamp(20px,2.25vw,40px);flex-wrap:wrap}
+.tabs button{min-height:47px;position:relative;border-radius:0;font-size:14px;color:var(--muted);gap:8px;font-weight:550}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-current]{color:var(--teal)}
+.tabs button[aria-current]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--teal)}
+.count{border-radius:5px;background:var(--raised);padding:1px 6px;color:var(--body);font:12px var(--mono)}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(335px,1fr);gap:var(--gap);align-items:start}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.heading{padding:15px 21px;min-height:58px;border-bottom:1px solid var(--fine)}
+.heading h2,.section h3{display:flex;align-items:center;gap:10px}
+.heading h2 .icon{color:var(--muted);width:19px;height:19px}
+.heading .compact{gap:5px}
+.pad{padding:21px}
+.pair,.item{padding:13px 0;min-width:0}
+.pair+.pair,.item+.item{border-top:1px solid var(--fine)}
+.pair dd{text-align:right;max-width:75%}
+.pair dt{color:var(--muted)}
+.banner{margin-top:18px;padding:12px 16px;border:1px solid #735331;background:#291f16;color:var(--amber);border-radius:9px}
+.banner button{font-size:12px;min-height:32px}
+footer{color:var(--muted);font-size:12px;padding-block:22px 35px}
+footer .icon{height:15px}
+/* Topology. The scroll area is local to the map for exceptionally wide paths. */
+.map-scroll{overflow:auto;background:radial-gradient(#2b3644 .8px,transparent .9px) center / 16px 16px,#0d131b;max-height:500px}
+.network{position:relative;isolation:isolate}
+.wires{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-50%);flex-direction:column;width:126px;gap:2px;line-height:1.4}
+.node-icon,.stamp{border:1px solid color-mix(in srgb,var(--tone) 54%,#24313f);background:color-mix(in srgb,var(--tone) 9%,#10161e);color:var(--tone);display:grid;place-content:center;flex:none}
+.node-icon{width:52px;height:52px;border-radius:14px;position:relative;transition:transform .2s;margin:0 auto 8px}
+.node-icon>.icon{width:26px;height:26px;stroke-width:1.65}
+.node-icon .status{position:absolute;right:-6px;bottom:-5px;background:var(--tone);color:#07131c;width:19px;height:19px;border:2px solid #0d131b;display:grid;place-content:center;border-radius:50%}
+.status .icon{width:11px;height:11px;stroke-width:3}
+.node:hover .node-icon{transform:translateY(-3px);border-color:var(--tone)}
+.node .mono{font-size:13px;font-weight:600;display:block}
+.node small{color:var(--tone);font-weight:500;display:block;margin-top:2px}
+.map-foot{padding:10px 20px;border-top:1px solid var(--fine);font-size:12px;color:var(--muted);min-height:46px}
+.map-foot .line{gap:16px}
+.map-foot .compact{gap:6px}
+.map-foot select{font:12px var(--mono);min-height:30px;padding:4px 29px 4px 9px}
+.event-list{padding:10px 12px}
+.event{position:relative;width:100%;text-align:left;padding:13px 9px;align-items:flex-start;justify-content:flex-start;gap:13px;font-weight:400}
+.event:not(:last-child):before{content:"";position:absolute;left:25px;top:42px;bottom:-15px;width:1px;background:#34414f}
+.stamp{width:34px;height:34px;border-radius:50%;z-index:1;border-color:color-mix(in srgb,var(--tone) 26%,#222b36)}
+.event strong,.record strong{font-size:14px;font-weight:600;color:var(--text)}
+.event .sub{display:block;color:var(--muted);margin-top:3px;font-size:13px}
+.event .compact{gap:8px;justify-content:space-between;margin-bottom:3px;flex-wrap:wrap}
+.event .badge{font-size:11px;color:var(--tone);font-weight:600}
+.event>.icon,.record>.icon{width:15px;margin:auto 0;color:var(--muted)}
+.event-list.long .event{padding-block:16px}
+.replay-body{display:grid;grid-template-columns:1.18fr 1fr;align-items:start;gap:24px;padding:20px}
+.matrix{display:grid;grid-template-columns:minmax(60px,.85fr) repeat(2,minmax(0,1fr));gap:7px;align-items:stretch}
+.axis{display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--body);font-size:12px;line-height:1.4;text-align:center;gap:3px}
+.axis.row{align-items:flex-start;text-align:left}
+.axis code{font-size:11px;color:var(--muted)}
+.cell{flex-direction:column;border:1px solid color-mix(in srgb,var(--tone) 35%,#172131);border-radius:8px;padding:12px 4px;gap:2px;color:var(--tone);background:color-mix(in srgb,var(--tone) 9%,#0e151e)}
+.cell.model{border-style:dashed}
+.cell strong{font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.03em}
+.cell span{font-size:11px;display:flex;align-items:center;gap:5px}
+.cell .dot{width:6px;height:6px}
+.model .dot{background:none;border:1px solid var(--tone)}
+.cell:hover,.cell[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 16%,#10151b)}
+.losses{border-left:1px solid var(--edge);padding-left:24px}
+.losses .pair{font-size:13px;gap:5px;padding:8px 0}
+.losses .pair+.pair{border:0}
+.losses h3{margin-bottom:12px}
+.impact-bar{display:flex;height:11px;gap:3px;border-radius:4px;overflow:hidden;margin:14px 0 7px}
+.impact-bar div{background:var(--tone)}
+.losses .note{margin-top:8px;padding-top:12px;border-top:1px solid var(--edge);font-size:13px}
+.full .cell{padding:24px 6px}
+.full .cell strong{font-size:32px}
+.full .axis,.full .losses .pair{font-size:14px}
+.full .replay-body{padding:26px;gap:34px}
+.callout{margin-top:14px;font-size:13px;background:#0b1118;border:1px solid var(--edge);border-radius:8px;padding:14px}
+.cites{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cites button,.mini{min-height:30px;line-height:1.3;padding:5px 8px;font:12px var(--mono);color:#bcd0e5;gap:6px;border-radius:6px}
+.cites .icon{width:13px;height:13px}
+.rule{padding:16px 20px}
+.rule+.rule{border-top:1px solid var(--fine)}
+.rule p,.pad p+p,.pad h3+p,.rule h3+.muted{margin-top:6px;font-size:14px}
+.rule small{display:block;margin-top:7px;font-size:13px}
+.num{font:12px var(--mono);color:var(--muted)}
+.filters{display:flex;gap:12px;flex-wrap:wrap}
+.filters input{flex:1 1 170px;font-size:16px}
+.record{display:flex;text-align:left;width:100%;padding:13px 10px;font-weight:400;gap:14px}
+.record+.record{border-top:1px solid var(--fine)}
+.record .pill{min-width:85px;justify-content:center}
+.record small{display:block;font:12px var(--mono)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--edge);border-radius:8px;background:var(--bg);color:#c3e5f7;padding:16px;margin-top:12px}
+dialog{color:var(--text);background:var(--panel);border:1px solid #3a4657;border-radius:15px;padding:0;width:min(94%,680px);max-height:90dvh;box-shadow:0 20px 100px #0007;overflow:auto}
+dialog.wide{width:min(96%,1300px)}
+dialog::backdrop{background:#02060bc2}
+body:has(dialog[open]){overflow:hidden}
+dialog>.heading{position:sticky;top:0;background:var(--panel);z-index:5}
+dialog .pad{padding-top:17px}
+#options{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+#options button[aria-pressed=true],.jump[aria-current]{color:var(--teal);border-color:#378573;background:#12332e}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.comparison article{padding:14px;min-width:0;border:1px solid var(--edge);border-radius:10px}
+.comparison p{font-size:13px;margin-top:8px}
+.comparison .active{border-color:#367469}
+.jump{padding:9px;justify-content:start;border:1px solid transparent}
+.player{border-bottom:1px solid var(--edge);padding:18px 0}
+.player h2{font-size:22px;margin:8px 0}
+.progress{display:flex;margin:15px 0;gap:4px}
+.progress i{flex:1;height:4px;border-radius:3px;background:#334152}
+.progress i.done{background:var(--teal)}
+.player-controls{margin:14px 0;gap:6px}
+.player-controls button{flex:1;padding-inline:8px}
+.mobile-nav,.mobile-only{display:none}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px}
+.intro p,.intro .meta{grid-column:1/-1}
+.intro .action{justify-self:end}
+.strength{border-left:1px solid #394352;margin-left:4px;padding-left:13px}
+.journey{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.journey article{flex:1 1 155px}
+.journey h3{margin:5px 0}
+@media(max-width:660px){
+ .strength{width:100%;border:0;padding:0;margin:0;gap:6px}
+ .journey{flex-direction:column;align-items:flex-start;gap:9px}
+ .journey article{flex:none}
+ .journey>.icon{transform:rotate(90deg)}
+ .intro .meta span{white-space:normal}
+}
+@media(min-width:1031px) and (max-height:950px){
+ .bar{min-height:58px}
+ .intro{padding-block:18px 15px}
+ .metrics{padding-block:12px}
+ .tabs{margin:7px 0 14px}
+ .tabs button{min-height:43px}
+ .heading{min-height:49px;padding-block:9px}
+ .event{padding-block:10px}
+ .map-foot{min-height:39px;padding-block:6px}
+ .replay-body{padding-block:15px}
+ .cell{padding-block:9px}
+ .losses .pair{padding-block:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open],#content>*{animation:reveal .16s ease-out}
+ @keyframes reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:1190px){
+ .replay-body{gap:16px;padding:16px}.losses{padding-left:16px}
+ .grid{grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr)}
+ .navlinks{gap:18px}.tabs button{font-size:13px}
+ .metric-value{font-size:20px}.metric-value small{font-size:12px}
+}
+@media(max-width:1030px){
+ .grid{grid-template-columns:1fr}.metric-value{font-size:19px;gap:6px}
+ .metric-label{font-size:12px}.metric{padding-inline:14px}
+ .tabs .icon{display:none}.navlinks{justify-content:space-between;gap:10px}
+ .crumb{display:none}.intro{display:flex;align-items:flex-start;flex-direction:column}.intro .action{order:3;margin-top:14px}.intro .action button{padding-inline:10px}
+ .full .replay-body{padding:16px;gap:16px}
+}
+@media(max-width:800px){
+ .metrics{grid-template-columns:1fr 1fr;padding:0}
+ .metric{padding:14px 16px}.metric:nth-child(3){border-left:0}
+ .metric:nth-child(n+3){border-top:1px solid var(--edge)}
+ .columns{grid-template-columns:minmax(0,1fr)}
+ .action{order:3}.intro .spread{gap:12px}
+ .intro{padding-block:20px 16px}
+ .bar .group{gap:10px}.bar .meta{font-size:12px}
+ .tabs .navlinks{display:none}.mobile-nav{display:flex;max-width:100%}
+ .mobile-nav .select,.mobile-nav select{width:100%}.mobile-nav select{height:44px;font-size:14px;border-color:#385056}.mobile-nav:before{content:"View";flex:none;white-space:nowrap;color:var(--muted);margin:auto 12px auto 0;font-size:13px}.tabs .mobile-nav .icon{display:block}
+ .tabs{border:0;margin:14px 0}
+}
+@media(max-width:660px){
+ :root{--gap:14px}
+ .bar{min-height:60px;gap:8px;flex-wrap:nowrap}.mark{font-size:18px;gap:6px}
+ .mark svg{width:26px}.bar .meta{display:none}.bar .group{min-width:0;flex-shrink:1}
+ .bar select{width:100%;text-overflow:ellipsis;font-size:12px}
+ .title{gap:8px}.title h1{width:100%}
+ #summary{font-size:14px}
+ .heading{padding:10px 14px;min-height:52px}.heading h2{font-size:16px}
+ .pad,.rule{padding:15px}.replay-body,.full .replay-body{grid-template-columns:1fr;padding:15px}
+ .losses{border-left:none;border-top:1px solid var(--edge);padding:16px 0 0}
+ .full .axis{font-size:12px}.full .cell{padding:16px 3px}
+ .metric{gap:6px;padding:13px}.metric-label{gap:5px}
+ .metric-value{font-size:18px}.metric-value small{font-size:11px}
+ .metric-value .spark{display:none}
+ .record{gap:8px;flex-wrap:wrap}.record .pill{min-width:0;font-size:11px}.record .grow{flex-basis:58%}
+ .record time{width:100%}
+ .action{width:100%;gap:8px}.action button{flex:1;min-height:43px;padding:8px 5px;font-size:12px;gap:6px}
+ .event-list{padding:6px}.event{gap:10px}
+ .node{flex-direction:row;width:86%;gap:18px;text-align:left;justify-content:flex-start;padding-left:5%}
+ .node-icon{width:39px;height:39px;border-radius:10px;margin:0}.node-icon>.icon{width:21px;height:21px}
+ .node .mono{font-size:14px}.map-foot{padding:10px 14px}.map-foot .line{gap:10px}
+ .comparison{grid-template-columns:1fr}.player-controls{flex-wrap:wrap}.player-controls button{flex-basis:45%}
+ .mobile-only{display:inline-flex;color:var(--muted);font-size:12px;gap:5px;align-items:center}
+ .mobile-only svg{width:15px}
+ .intro .meta{font-size:12px;gap:6px}
+ .title{width:100%}
+ .node:not(.split)>span:last-child{flex:1;display:flex;align-items:center;justify-content:space-between;gap:5px}
+ .node:not(.split) small{text-align:right}
+ .node:not(.split){width:92%;padding-inline:4%}
+ .node.split{flex-direction:column;gap:4px;text-align:center}
+ .node.split .mono{font-size:12px}
+ .map-foot .select,.map-foot select{width:100%}
+ .map-foot select{min-height:37px}
+ .filters .select{flex:1 1 120px}
+ .filters select{width:100%}
+}
+@media(max-width:400px){
+ :root{--pad:12px}
+ .heading{gap:5px}.heading .link{font-size:12px}
+ .metric-label .icon,.heading h2 .icon,.bar .select>.icon:first-child{display:none}
+ .bar .select select{padding-left:10px}
+ .metric{padding-inline:10px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar spread">
+<div class="compact">
+<div class="mark">
+<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M3 10 17 3l16 7-15 7z" fill="#63e6cd"/><path d="m3 15 14 7 16-7v6l-16 8-5-2.5v-6L3 16Z" fill="#27a991"/><path d="m3 21 6 3v6l8 4v-3L3 24Z" fill="#63e6cd"/><path d="m17 22 16-7v6l-16 8Z" fill="#4cceb2"/></svg>
+TracePilot</div><span class="crumb">Investigations</span>
+</div>
+<div class="group" id="tools"></div>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to explore this offline report.</noscript>
+<div id="intro"></div>
+<nav class="tabs" aria-label="Investigation sections" id="navigation"></nav>
+<div id="content"></div>
+<footer id="footer" class="spread"></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<script type="application/json" id="data">__REPORT_JSON__</script>
+<script>
+'use strict'
+// Only templates can create markup. All interpolated observations are escaped.
+class Fragment { constructor(value){ this.value=value } }
+function escape(value){
+  if(value instanceof Fragment) return value.value
+  if(Array.isArray(value)) return value.map(escape).join('')
+  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+}
+const html=(parts,...values)=>new Fragment(parts.reduce((s,t,i)=>s+escape(values[i-1])+t,''))
+const $=id=>document.getElementById(id)
+const put=(id,content)=>$(id).innerHTML=escape(content)
+const icons={
+ layers:'M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5',
+ down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',arrow:'M4 12h16m-6-6 6 6-6 6',
+ back:'M20 12H4m6-6-6 6 6 6',x:'M6 6l12 12M6 18 18 6',
+ alert:'M12 3 2 21h20zM12 9v4m0 4v.2',check:'M4 12l5 5L20 6',bang:'M12 4v10m0 5v1',
+ read:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',
+ flask:'M9 3h6M10 3v7L4 20q-.4 1 1 1h14q1 0 1-1l-6-10V3M8 14h8',
+ play:'M6 4v16l14-8z',pause:'M8 5v14m8-14v14',restart:'M4 11a8 8 0 1 1 2 7M4 5v6h6',
+ remove:'M5 3h10l4 4v14H5zM14 3v5h5M9 14h6',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+ pulse:'M2 12h5l3-9 4 18 3-9h5',output:'M4 20v-6m5 6V5m6 15V9m5 11V3',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ map:'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4',
+ lab:'M3 8h16l-4-4m6 12H5l4 4M4 6v4m16 4v4',
+ timeline:'M5 5a2 2 0 1 1 4 0 2 2 0 1 1-4 0m2 2v9m-2 2a2 2 0 1 1 4 0 2 2 0 1 1-4 0M13 5h7m-7 6h4m-4 7h7',
+ rank:'M5 20V9M3 11l2-2 2 2M12 20V4m-2 2 2-2 2 2m5 14v-5m-2 2 2-2 2 2',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+ db:'M4 6a8 3.5 0 1 1 16 0 8 3.5 0 1 1-16 0M4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0',
+ code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+ filter:'M3 4h18l-7 9v6l-4 2v-8z',
+ change:'M3 6h4m4 0h10M3 18h10m4 0h4M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m6 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ box:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
+ expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+ file:'M5 3h10l4 4v14H5zM14 3v5h5M9 13h6m-6 4h5',
+}
+const icon=name=>html`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}" fill="${name==='play'?'currentColor':'none'}"/></svg>`
+const pill=(s,tone='neutral',symbol)=>html`<span class="pill ${tone}">${symbol?icon(symbol):html`<i class="dot"></i>`}${s}</span>`
+const nice=s=>String(s??'').replaceAll('_',' ').replaceAll('+',' + ').replace(/^./,c=>c.toUpperCase())
+const time=t=>t.slice(11,19)
+const date=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+const num=n=>n==null?'Unavailable':n.toLocaleString('en-US',{maximumFractionDigits:3})
+const uniq=a=>Array.from(new Set(a))
+const heading=(name,title,action='')=>html`<div class="heading"><h2>${icon(name)}${title}</h2>${action}</div>`
+const btn=(act,text,symbol,style='',val='')=>html`<button data-act="${act}" data-value="${val}" class="${style}">${symbol?icon(symbol):''}${text}</button>`
+const link=(title,key)=>btn('nav',html`${title}${icon('arrow')}`,null,'link',key)
+const pair=(term,detail)=>html`<div class="pair"><dt>${term}</dt><dd>${detail}</dd></div>`
+const select=(id,label,options,current,symbol)=>html`<label class="select">${symbol?icon(symbol):''}<select id="${id}" aria-label="${label}">${options.map(([k,v])=>html`<option value="${k}" ${String(k)===String(current)?'selected':''}>${v}</option>`)}</select>${icon('down')}</label>`
+const empty=text=>html`<p class="pad muted">${text}</p>`
+const modes={scripted:'Scripted planner',offline_rules:'Offline rules',provider_response:'Provider response',loopback_unverified:'Local gateway · unverified',fallback:'Policy fallback',reverification:'Evidence recheck'}
+const sections={overview:['grid','Overview'],replay:['lab','Replay lab'],timeline:['timeline','Timeline'],hypotheses:['rank','Hypotheses'],evidence:['search','Evidence'],safety:['read','Safety & usage']}
+const sourceNames={alert:'Alert',metrics:'Metrics',lineage:'Dependencies',runs:'Job runs',resources:'Operation counters',changes:'Change history',contracts:'Contracts','Unrelated changes':'Unrelated changes'}
+const names={cpu_saturation:'CPU saturation',api_failure:'API failure',configuration:'Configuration',input_shift:'Input shift',contract:'Data contract',dependency:'Dependency',authorization:'Authorization',refusal:'Request refusal',unclassified:'Other mechanisms',throughput:'Throughput'}
+const label=k=>names[k]||nice(k)
+const initial=JSON.parse($('data').textContent)
+const cases=[initial,...initial.gallery||[]]
+let base,view,r,u,hidden,records,byID,cited,experiments,events,tab='overview',replayIndex=0,instant
+const list=src=>records.filter(x=>x.source===src).map(x=>x.record)
+const mode=()=> (modes[u.execution]||nice(u.execution))+(u.fallback&&u.execution!=='fallback'?' + fallback':'')
+const ref=(id,caption)=>html`<button data-key="${id}" title="${id}" aria-label="Inspect ${byID.get(id).source} ${id}">${icon('file')}${caption||nice(byID.get(id).source)+' · '+id.slice(-5)}</button>`
+const cites=ids=>ids?.length?html`<div class="cites">${uniq(ids).map(id=>ref(id))}</div>`:''
+const describes=report=>report.diagnosis.causes.map(label).join(' + ')||nice(report.diagnosis.kind)
+function load(b,key=''){
+  // Replace every derived index on any evidence or scenario change.
+  base=b
+  hidden=key
+  view=hidden?base.withdrawals[key]:base
+  r=view.report
+  u=view.usage
+  byID=new Map(r.evidence.map(x=>[x.record.id,x]))
+  cited=new Set(byID.keys())
+  for(const [source,rows] of Object.entries(view.observations||{})){
+    for(const record of rows) byID.set(record.id,{record,source})
+  }
+  records=[...byID.values()].sort((a,b)=>Date.parse(a.record.at)-Date.parse(b.record.at))
+  experiments=r.episodes.filter(x=>x.replay).map(x=>x.replay)
+  if(!experiments.length&&view.experiment)experiments.push(view.experiment)
+  replayIndex=0
+  instant=r.episodes[0]?.at||r.alert.at
+  events=timelineEvents()
+  draw()
+}
+function summary(){
+  const e=view.experiment, ca=r.diagnosis.causes, ep=r.episodes
+  if(r.root_cause)return r.root_cause.statement
+  if(ca.length>1){
+    if(ep.length===1&&e)return `The ${e.field} filter and incoming data both changed at ${ep[0].component}. Output fell from ${num(e.matrix[0][0])} to ${num(e.matrix[1][1])} rows.`
+    if(ep[0].role==='initiating'&&ep[1]?.role==='sustaining')
+      return `${ep[0].causes.map(label).join(' and ')} initiated the failure at ${ep[0].component}. ${ep[1].causes.map(label).join(' and ')} sustained it at ${ep[1].component}.`
+    return `Supported contributors include ${ca.map(label).join(' and ')} across ${uniq(ep.map(x=>x.component)).join(', ')}.`
+  }
+  if(ca.length&&ep.length)return 'Supported contributors include '+ca.map(label).join(' and ')+'. '+r.finding.statement
+  return r.finding.statement+(r.verdict==='incident'?' '+(r.diagnosis.kind==='ambiguous'?'The evidence supports competing explanations.':'The cause remains unresolved.'):'')
+}
+function spark(node){
+  const values=list('runs').filter(x=>x.component===node&&x.rows_out!=null).map(x=>x.rows_out)
+  if(values.length<2)return ''
+  const max=Math.max(...values,1)
+  const points=values.map((v,i)=>[i*95/(values.length-1),27-24*v/max])
+  const line=points.map(([x,y],i)=>i?`H${x}V${y}`:`M${x} ${y}`).join('')
+  return html`<svg class="spark ${values.at(-1)<max?'red':'teal'} tint" role="img" aria-label="Output of ${node} by run, oldest to newest" viewBox="0 0 95 30">
+  <title>${node} · rows per run · ${values.join(' / ')}</title><path d="${line}V30H0Z" fill="currentColor" opacity=".09"/>
+  <path d="${line}" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="95" cy="${points.at(-1)[1]}" r="3" fill="currentColor"/></svg>`
+}
+const signalInfo={
+  delivery_delay_seconds:['Delivery delay','s',m=>(Date.parse(m.at)-Date.parse(m.last_write_utc))/1000],
+  latency_ms:['Response time','ms',m=>m.duration_ms],
+  loss_percent:['Delivery loss','%',m=>100*(m.expected-m.delivered)/m.expected],
+  error_percent:['Request errors','%',m=>100*m.errors/m.requests]
+}
+const signalText=a=>signalInfo[a.metric]?signalInfo[a.metric][0]+' · '+num(a.observed)+' '+signalInfo[a.metric][1]:'Reported lag · '+a.observed+' min'
+function overviewStats(){
+  const {alert:a,confidence_detail:grades}=r
+  const measured=list('metrics').find(x=>r.finding.evidence_ids.includes(x.id)&&x.component===a.target&&(signalInfo[a.metric]||x.last_write_utc))
+  const [metric,unit,read]=signalInfo[a.metric]||[]
+  const lag=measured?(Date.parse(a.at)-Date.parse(measured.last_write_utc))/60000:null
+  const episode=r.episodes.find(e=>e.role!=='recovered')
+  const output=list('runs').find(x=>episode?.component===x.component&&episode.evidence_ids.includes(x.id)&&x.at===episode.at&&x.rows_in&&x.rows_out!=null)
+  const stat=(symbol,name,value)=>html`<div class="metric"><div class="metric-label">${icon(symbol)}${name}</div><div class="metric-value">${value}</div></div>`
+  const level=grades.incident.level
+  const n={high:3,medium:2,low:1}[level]||0
+  return html`<section class="metrics panel" aria-label="Incident measurements">
+    ${metric?stat('pulse',metric,measured?html`<span>${num(read(measured))} ${unit} <small>/ ${num(a.threshold)} ${unit} limit</small></span>`:'Unknown'):stat('clock','Measured lag',lag==null?'Unknown':html`<span>${num(lag)} min <small>/ ${num(a.threshold)} min limit</small></span>`)}
+    ${output?stat('output',output.http_status?'Request output':'Batch output',html`<span>${num(output.rows_out)} <small>/ ${num(output.rows_in)} in</small></span>${spark(output.component)}`):stat('db','Affected target',html`<code>${a.target}</code>`)}
+    ${stat('layers','Failure domain',r.domain)}
+    ${stat('read','Verdict confidence',html`<span class="level ${n===3?'teal':'amber'}">${[1,2,3].map(i=>html`<i class="${i>n?'off':''}"></i>`)}</span>${nice(level)}`)}
+  </section>`
+}
+function draw(){
+  const a=r.alert,confirmed=r.verdict==='incident'
+  const sim=base.usage.simulation_source||base.usage.mode==='stub'
+  const levels=uniq(r.confidence_detail.factors.map(f=>f.level))
+  const strength=r.root_cause?'Cause confidence · '+nice(r.confidence_detail.root_cause.level):
+    levels.length?'Factor confidence · '+levels.map(nice).join(' / '):confirmed?'Cause unresolved':''
+  put('tools',html`<span class="meta compact">${icon('read')}Read only</span>
+    <span class="meta compact">${icon('flask')}${sim?'Simulated data':base.usage.data_origin||'Recorded report'}</span>
+    ${cases.length>1&&cases.includes(base)?select('scenario','Judge demo scenario',cases.map((c,i)=>[i,hidden&&c===base?'Evidence recheck':c.title]),cases.indexOf(base),'layers'):''}`)
+  put('intro',html`${hidden?html`<div class="banner spread" role="status">${sourceNames[hidden]} hidden · Reverified${btn('reset','Restore original','restart')}</div>`:''}
+    <section class="intro">
+    <div class="line title"><h1>${nice(a.target)} ${confirmed?(signalInfo[a.metric]?signalInfo[a.metric][0].toLowerCase():'delay'):'alert'}</h1>
+      <span class="compact">${pill(html`<span id="verdict">${nice(r.verdict)}</span>`,confirmed?'red':r.verdict==='false_alarm'?'teal':'amber')}
+        ${r.severity==='none'?'':pill(nice(r.severity)+' severity',r.severity==='high'?'red':'amber','output')}</span><span class="mobile-only">${icon('flask')}${sim?'Simulated':base.usage.data_origin?'Snapshot':'Recorded'}</span></div>
+      <div class="action">${btn('withdraw','Withdraw evidence','remove')}${btn('play',hidden?'Replay recheck':'Play investigation','play','primary')}</div>
+    <p id="summary">${summary()}</p>
+    <div class="line meta" style="margin-top:10px">${icon('clock')}${date(a.at)} · ${time(a.at)} UTC <span>·</span> ${mode()}
+      ${strength?html`<span class="compact strength">${icon('rank')}${strength}</span>`:''}</div>
+    </section>${overviewStats()}`)
+  put('footer',html`<div class="compact">${icon('read')} Read only · Human approval required for any action</div><span>${mode()} · ${u.tool_calls} evidence reads · ${u.provider_attempts} provider attempts</span>`)
+  show(tab)
+  connect()
+  document.dispatchEvent(new Event("report-loaded"))
+}
+function show(key){
+  tab=key
+  const items=Object.entries(sections)
+  put('navigation',html`<div class="navlinks">${items.map(([k,[symbol,title]])=>html`<button data-act="nav" data-value="${k}" ${key===k?'aria-current=page':''}>${icon(symbol)}${title}${k==='evidence'?html`<span class="count">${records.length}</span>`:''}</button>`)}</div>
+    <div class="mobile-nav">${select('mobile-tab','Dashboard section',items.map(([k,[,title]])=>[k,title]),key,sections[key][0])}</div>`)
+  put('content',({overview,replay:()=>lab(true),timeline:()=>timeline(true),hypotheses,evidence,safety})[key]())
+  if(tab==='evidence')filterRecords()
+}
+function overview(){
+  return html`<div class="grid"><div class="stack">
+    <section class="panel" id="topology">${graph(false)}</section>
+    ${view.experiment?lab(false):diagnosis()}
+    ${view.experiment?diagnosis():''}</div>
+    <aside class="stack">${timeline(false)}${confidence()}</aside>
+  </div>`
+}
+
+// Draw only edges in the selected half-open time interval. Keep all actual
+// edges (including back edges) even when a cycle prevents topological sorting.
+function activeEdges(at){
+  const t=Date.parse(at)
+  return list('lineage').filter(e=>Date.parse(e.at)<=t&&(!e.valid_until||t<Date.parse(e.valid_until)))
+}
+function layout(edges,target=r.alert.target){
+  const nodes=uniq(edges.flatMap(e=>[e.component,e.downstream]).concat(target))
+  const depths=new Map(nodes.map(n=>[n,0])), incoming=new Map(depths),outgoing=new Map()
+  for(const {component:a,downstream:b} of edges){
+    incoming.set(b,incoming.get(b)+1)
+    if(!outgoing.has(a))outgoing.set(a,[])
+    outgoing.get(a).push(b)
+  }
+  const queue=nodes.filter(n=>!incoming.get(n)), order=[]
+  for(const a of queue){
+    order.push(a)
+    for(const b of outgoing.get(a)||[]){
+      depths.set(b,Math.max(depths.get(a)+1,depths.get(b)))
+      incoming.set(b,incoming.get(b)-1)
+      if(!incoming.get(b))queue.push(b)
+    }
+  }
+  let last=Math.max(...depths.values())
+  for(const n of nodes)if(incoming.get(n)) {depths.set(n,++last);order.push(n)}
+  const groups=[]
+  for(const n of order)(groups[depths.get(n)]??=[]).push(n)
+  return groups.filter(Boolean)
+}
+function nodeState(n){
+  const eps=r.episodes.filter(e=>e.component===n&&Date.parse(e.at)<=Date.parse(instant))
+  const ep=eps.at(-1)
+  const run=list('runs').filter(x=>x.component===n&&Date.parse(x.at)<=Date.parse(instant)).at(-1)
+  const target=n===r.alert.target
+  const symbol=target?'db':run?.http_status?'code':run?.applied_filter?'filter':
+    list('metrics').some(x=>x.component===n)?'pulse':run?'box':'layers'
+  if(ep?.role==='recovered')return [symbol,'teal','Recovered']
+  if(ep)return [symbol,'red',ep.causes.length?nice(ep.role):'Observed failure']
+  if(target&&r.verdict==='incident')return [symbol,'amber','Affected target']
+  if(target&&r.verdict==='false_alarm')return [symbol,'teal',signalInfo[r.alert.metric]?'Within limit':'Fresh target']
+  if(run?.outcome==='blocked')return [symbol,'amber','Blocked']
+  if(run?.http_status>=400||run?.outcome==='failed')return [symbol,'red','Failed']
+  if((run?.outcome==='success'&&run.rows_out>0)||(run?.http_status>=200&&run.http_status<300))return [symbol,'teal','Successful']
+  if(run?.rows_out===0)return [symbol,'amber','Empty output']
+  return [symbol,'neutral',target?'Target':symbol==='pulse'?'Monitor':'Unverified']
+}
+function graph(wide){
+  const edges=activeEdges(instant)
+  const groups=layout(edges)
+  const failures=list('runs').filter(o=>cited.has(o.id)&&o.outcome==='failed')
+  const times=uniq([...r.episodes,...failures,r.alert].map(x=>x.at)).sort((a,b)=>Date.parse(a)-Date.parse(b))
+  const vertical=matchMedia('(max-width:660px)').matches
+  const span=Math.max(...groups.map(g=>g.length))
+  const pitch=span>1?132:72
+  const height=vertical?groups.length*pitch+20:span>2?span*116+26:span*139+(matchMedia('(min-width:1031px) and (max-height:950px)').matches?12:45)
+  const width=vertical?span*138:groups.length*(groups.length>=6?128:151)
+  const choose=times.length>1?select(wide?'large-time':'graph-time','Dependency snapshot in UTC',times.map(t=>{
+    const ep=r.episodes.find(e=>e.at===t)
+    const status=t===r.alert.at?'Alert':ep?nice(ep.role):'Failure'
+    return [t,time(t)+' UTC · '+status]
+  }),instant):
+    html`<time>${time(instant)} UTC</time>`
+  const network=html`<div class="map-scroll"><div class="network" style="height:${height}px;min-width:${width}px">
+    <svg aria-hidden="true" class="wires"></svg>
+    ${groups.map((group,i)=>group.map((n,j)=>{
+      const [symbol,tone,status]=nodeState(n)
+      const pos=(i+.5)/groups.length,slot=(j+.5)/group.length
+      const left=vertical?slot:pos
+      const top=vertical?10+pitch*(i+.5):slot*(height-30)
+      return html`<button data-act="node" data-value="${n}" class="node ${tone} ${span>1?'split':''}" style="left:${left*100}%;top:${top}px;${vertical?(span===1?'':'width:'+92/span+'%'):'height:52px;justify-content:flex-start;width:'+(groups.length>=6?126:148)+'px'}">
+        <span class="node-icon">${icon(symbol)}${tone==='neutral'?'':html`<span class="status">${icon(tone==='teal'?'check':'bang')}</span>`}</span>
+        <span><span class="mono">${n}</span><small>${status}</small></span>
+      </button>`
+    }))}
+  </div></div>`
+  return html`${wide?'':heading('map','Dependency map',btn('expand','Expand','expand','link'))}
+    ${edges.length?network:empty('No dependency links available at this time. '+r.alert.target+' is the alert target.')}
+    <div class="map-foot spread"><span class="line">${[['teal','Healthy'],['red','Failure'],['amber','Affected']].map(([tone,t])=>html`<span class="compact"><i class="dot ${tone}"></i>${t}</span>`)}</span>${choose}</div>
+    ${wide?html`<p class="pad muted">Select a node for its recorded observations. Run status reflects the last observation by the selected time. Target status uses the alert-time verdict. Arrows indicate dependencies, not proof of delivery.</p>${edges.map(e=>html`<div class="rule">${e.component} → ${e.downstream}${cites([e.id])}</div>`) }`:''}`
+}
+function connect(){
+  for(const canvas of document.querySelectorAll('.network')){
+    const bounds=canvas.getBoundingClientRect()
+    const nodes=new Map([...canvas.querySelectorAll('.node')].map(el=>{
+      const b=el.querySelector('.node-icon').getBoundingClientRect()
+      return [el.dataset.value,[b.x+b.width/2-bounds.x,b.y+b.height/2-bounds.y]]
+    }))
+    const vertical=matchMedia('(max-width:660px)').matches
+    const latest=new Map(r.episodes.filter(ep=>Date.parse(ep.at)<=Date.parse(instant)).map(ep=>[ep.component,ep]))
+    const active=new Set([...latest.values()].filter(ep=>ep.role!=='recovered').flatMap(ep=>ep.evidence_ids))
+    const wires=activeEdges(instant).map(e=>{
+      const a=nodes.get(e.component),b=nodes.get(e.downstream)
+      if(!a||!b)return ''
+      const [x,y]=vertical?[a[1],a[0]]:a,[X,Y]=vertical?[b[1],b[0]]:b
+      const dir=X>x?1:-1
+      const start=x+dir*(vertical?(canvas.querySelector('.split')?68:21):28),end=X-dir*(vertical?23:31),mid=(start+end)/2
+      const curve=dir>0?`M${start} ${y} C${mid} ${y} ${mid} ${Y} ${end} ${Y}`:
+        `M${start} ${y} Q${mid} ${y-(vertical?65:80)} ${end} ${Y}`
+      const tone=active.has(e.id)?'red':nodeState(e.component)[1]==='teal'?'teal':'neutral'
+      return html`<g class="${tone} tint" transform="${vertical?'matrix(0 1 1 0 0 0)':''}">
+        <path d="${curve}" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".8" stroke-dasharray="${tone==='teal'?'none':'5 4'}"/>
+        <path d="M${end-dir*6} ${Y-4}L${end} ${Y}L${end-dir*6} ${Y+4}" fill="none" stroke="currentColor" stroke-width="1.8"/></g>`
+    })
+    canvas.querySelector('.wires').innerHTML=escape(wires)
+  }
+}
+function refreshGraph(){
+  if($('topology'))put('topology',graph(false))
+  if($('expanded'))put('expanded',graph(true))
+  connect()
+}
+window.addEventListener('resize',refreshGraph)
+
+function detail(x){
+  if(x.source==='alert')return signalText(x.record)
+  const o=x.record
+  if(x.source==='resources')return Object.entries(o).filter(([k])=>!['at','id','component','batch'].includes(k)).map(([k,v])=>nice(k)+' '+num(v)).join(' · ')
+  if(x.source==='metrics'&&signalInfo[r.alert.metric]&&o.component===r.alert.target){
+    const [name,unit,read]=signalInfo[r.alert.metric]
+    if(Number.isFinite(read(o)))return name+' · '+num(read(o))+' '+unit
+  }
+  if(o.downstream)return o.component+' → '+o.downstream
+  if(o.last_write_utc)return 'Last write · '+time(o.last_write_utc)+' UTC'
+  if(o.latest_observed_write_utc)return 'Monitor reading · '+time(o.latest_observed_write_utc)+' UTC'
+  if(o.allowed)return o.field+' allows '+(o.allowed.join(', ')||'no values')
+  if(o.fields||o.required)return (o.fields?'Published ':'Requires ')+(o.fields||o.required).join(', ')
+  if(o.http_status)return 'HTTP '+o.http_status
+  if(o.outcome)return nice(o.outcome)+(o.rows_in!=null&&o.rows_out!=null?` · ${o.rows_in} in → ${o.rows_out} out`:'')
+  return nice(x.source)+' record'
+}
+function timelineEvents(includeContext=false){
+  const rows=[]
+  for(const x of records){
+    const {record:o,source}=x
+    if(!cited.has(o.id)||source==='lineage'){
+      if(includeContext)rows.push({id:o.id,at:o.at,title:sourceNames[source],desc:detail(x),
+        tone:'neutral',symbol:'file',badge:cited.has(o.id)?'Cited':'Context'})
+      continue
+    }
+    const ep=r.episodes.find(e=>e.at===o.at&&e.component===o.component&&e.evidence_ids.includes(o.id))
+    const add=(title,tone,symbol,badge='',desc=detail(x))=>rows.push({title,tone,symbol,badge,desc,id:o.id,at:o.at})
+    if(source==='changes'){
+      const prior=list('changes').some(c=>c.component===o.component&&c.field===o.field&&Date.parse(c.at)<Date.parse(o.at))
+      add(prior?'Configuration update':'Configuration baseline',prior?'amber':'neutral','change')
+    }else if(source==='contracts')add(o.required?'Consumer requirements':'Contract published','blue','file')
+    else if(source==='runs'){
+      if(o.retry_of)add('Retry · '+nice(o.outcome),'blue','restart',ep?nice(ep.role):'')
+      else if(ep){
+        const title=ep.role==='recovered'?'Processing resumed':o.http_status?(o.http_status>=400?'Request failure':'Response measured'):
+          o.outcome==='failed'?'Job failed':o.rows_out===0?'No output rows':o.rows_out>0?'Output shortfall':'Job transition'
+        add(title,ep.role==='recovered'?'teal':'red','pulse',nice(ep.role))
+      }else if(o.outcome==='failed'||o.outcome==='blocked'||o.http_status>=400)add('Upstream failure','red','bang')
+      else add(o.http_status?'Response received':'Job observation','teal','check')
+    }else if(source==='alert')add(signalInfo[o.metric]?'Objective breach':'Freshness alert','amber','alert')
+    else if(source==='resources')add('Operation counters',ep?'red':'blue','pulse',ep?nice(ep.role):'')
+    else if(source==='metrics')add('Direct measurement','blue','clock')
+  }
+  return rows
+}
+function timeline(full,includeContext=false){
+  const shown=full?(includeContext?timelineEvents(true):events):events.length>6?[...events.slice(0,4),...events.slice(-2)]:events
+  return html`<section class="panel" id="timeline">${heading('timeline','Incident timeline',full?select('timeline-filter','Timeline events',[['cited','Cited events'],['all','All observations']],includeContext?'all':'cited'):link('View all','timeline'))}
+  <div class="event-list ${full?'long':''}">${shown.map((e,i)=>html`
+    ${!full&&i===4&&events.length>6?link('View '+(events.length-6)+' more events','timeline'):''}
+    <button class="event ${e.tone}" data-key="${e.id}">
+      <span class="stamp">${icon(e.symbol)}</span>
+      <span class="grow"><span class="compact"><time>${full?date(e.at)+' · ':''}${time(e.at)} UTC</time><span class="badge">${e.badge}</span></span>
+      <strong>${e.title}</strong><span class="sub">${full?byID.get(e.id).record.component+' · ':''}${e.desc}</span></span>${icon('right')}
+    </button>`)}</div></section>
+    ${full?html`<section class="panel" style="margin-top:18px">${heading('pulse','Causal episodes')}
+      ${r.episodes.length?r.episodes.map((e,i)=>html`<article class="rule"><div class="line">${pill(nice(e.role),e.role==='recovered'?'teal':'amber')}<time>${date(e.at)} · ${time(e.at)} UTC</time><code>${e.component}</code></div>
+      <p>${e.statement}</p>${cites(e.evidence_ids)}${e.replay?btn('episode','Open this replay','lab','link',experiments.indexOf(e.replay)):''}</article>`):empty('No causal episodes verified.')}
+    </section>`:''}`
+}
+
+// The verifier owns the counts, signed shares and uncertainty. No estimates here.
+function explainCell(e,row,col){
+  const batch=row?'current':'previous',rule=col?'current':'previous'
+  const hist=row?e.counts:e.previous_counts
+  const allowed=col?e.current:e.previous
+  const count=e.matrix[row][col]
+  return html`<h3>${row===col?'Observed':'Replayed'} · ${num(count)} rows</h3>
+    <p>${nice(batch)} inputs with the ${rule} filter. ${row===col?'This combination ran in the recorded job.':'This combination was evaluated offline, holding the selected inputs fixed.'}</p>
+    <p class="mono">${Object.entries(hist).map(([v,n])=>v+' × '+n).join(' · ')}<br>${e.field} allows ${allowed.join(', ')||'no values'}</p>
+    ${cites([e.evidence_ids[row],e.evidence_ids[2+col]||e.evidence_ids[2]])}`
+}
+function lab(full){
+  const e=experiments[replayIndex]
+  if(!e)return html`<section class="panel">${heading('lab','Counterfactual replay')}
+    ${empty(u.replay_enabled?'No verifiable filter comparison for these observations.':'Replay was disabled for this investigation.')}
+    ${r.missing.map(t=>html`<p class="rule">${t}</p>`)}<div class="rule">${link('Inspect observations','evidence')}</div></section>`
+  const a=e.attribution,shares=a.loss_shapley
+  const parts=[['Configuration','filter','teal'],['Input shift','input','amber']]
+  const filters=[e.previous,e.current]
+  const selector=experiments.length>1?select('episode','Replay episode',experiments.map((x,i)=>[i,time(x.at)+' UTC']),replayIndex):''
+  const scope=html`<span class="compact">${selector}${full?html`<code>${e.field}</code>`:link('Open lab','replay')}</span>`
+  return html`<section id="experiment" class="panel ${full?'full':''}">
+  ${heading('lab','Counterfactual replay',scope)}
+  <div class="replay-body"><div>
+  <div class="matrix" aria-label="Rows admitted for each input and filter combination">
+    <span class="axis row"><span class="eyebrow">Rows out</span></span>
+    ${filters.map((f,i)=>html`<div class="axis">${i?'Current':'Previous'} filter${full?html`<code>${f.join(', ')||'Empty'}</code>`:''}</div>`)}
+    ${e.matrix.map((values,i)=>html`<div class="axis row">${i?'Current':'Previous'} input ${full?html`<code>${i?e.rows:e.previous_rows} rows</code>`:''}</div>
+    ${values.map((v,j)=>{
+      const computed=i!==j
+      return html`<button class="cell ${computed?'model blue':v<e.matrix[0][0]?'red':'teal'}" aria-label="${i?'Current':'Previous'} input, ${j?'current':'previous'} filter, ${v} rows ${computed?'replayed':'observed'}" aria-pressed="false" data-act="cell" data-value="${i},${j}"><strong>${num(v)}</strong><span><i class="dot"></i>${computed?'Replayed':'Observed'}</span></button>`
+    })}`)}
+  </div>
+  <div id="cell-note" aria-live="polite" class="callout" hidden></div>
+  ${full?html`<p class="muted small" style="margin-top:12px">Select a cell to trace its filter and input records.</p>`:''}
+  </div>
+  <div class="losses"><div class="spread"><h3 style="margin:0">Loss attribution</h3><small>${num(a.loss)} rows</small></div>
+    ${parts.every(([,k])=>shares[k]>=0)?html`<div class="impact-bar">${parts.map(([,key,tone])=>shares[key]?html`<div class="${tone}" style="flex:${shares[key]}"></div>`:'')}</div>`:''}
+    <dl>${parts.map(([title,k,tone])=>pair(html`<span class="compact ${tone}"><i class="dot"></i>${title}</span>`,html`<b>${num(shares[k])} rows</b>`))}
+    ${pair('Interaction',num(a.interaction_loss)+' rows')}</dl>
+    <p class="note">${a.interaction_loss?'The estimates split the interaction equally.':'The two effects add up without an interaction.'}</p>
+  </div></div>
+  ${full?html`<div class="rule">
+    <h3>What changed at ${time(e.at)} UTC?</h3>
+    <p>The previous batch produced ${num(e.matrix[0][0])} rows. With current inputs, the previous filter would admit ${num(e.matrix[1][0])}. The current filter admitted ${num(e.matrix[1][1])}.</p>
+    <p>${a.reversing.length?'The sign changes with calculation order. Attribution remains ambiguous.':'Each contribution averages the loss when that factor changes first and when it changes second.'} Negative loss means a factor offset part of the drop.</p>
+    <dl>${parts.map(([title,k])=>pair(title+' · order range',a.order_ranges[k].map(num).join(' to ')+' rows'))}</dl>
+    <small>${nice(a.uncertainty)} · Order ranges describe sensitivity to change order. These calculations cover this filter only and do not prove downstream delivery.</small>${cites(e.evidence_ids)}
+    </div>`:''}</section>`
+}
+function diagnosis(){
+  const steps=[r.finding,...r.chain,...(r.root_cause?[r.root_cause]:[])]
+  return html`<section class="panel" id="diagnosis">${heading('check','Verified findings',pill(nice(r.diagnosis.kind),r.diagnosis.causes.length?'teal':'neutral'))}
+  ${steps.map((x,i)=>html`<div class="rule"><div class="eyebrow">${i===0?'Measurement':x===r.root_cause?'Supported cause':'Evidence '+i}</div><p>${x.statement}</p>${cites(x.evidence_ids)}</div>`)}
+  ${r.missing.length?html`<div class="rule"><h3>Missing evidence</h3>${r.missing.map(t=>html`<p>${t}</p>`)}</div>`:''}</section>`
+}
+function confidence(){
+  const g=r.confidence_detail
+  const grades=[['Incident verdict',g.incident],['Unique cause',g.root_cause],...g.factors.map(f=>[label(f.factor)+' · '+nice(f.role),f])]
+  return html`<section class="panel" id="grades">${heading('read','Confidence by claim')}
+    ${grades.map(([name,grade])=>html`<article class="rule"><div class="spread"><h3>${name}</h3>${pill(nice(grade.level),grade.level==='high'?'teal':grade.level==='medium'?'amber':'neutral')}</div>
+    <p>${grade.reason}</p>${grade.needed.map(x=>html`<small>${x}</small>`)}${cites(grade.evidence_ids)}</article>`)}</section>`
+}
+function actionLog(action){
+  const d=u.decisions.find(x=>x.tool===action.tool)
+  const rev=d?.revision
+  return html`<article class="rule"><div class="spread"><h3>${sourceNames[action.tool]}</h3><small>${action.result}</small></div><p>${d?.reason||action.purpose}</p>
+    ${d?html`<div class="callout">
+      <span class="eyebrow">${nice(d.by)} · ${nice(rev.change)} ranking</span>
+      <p>${rev.previous?label(rev.previous)+' → ':''}${label(rev.current)}</p>
+      ${rev.counterevidence.length?html`<small>Evidence against the previous leader</small>${cites(rev.counterevidence)}`:''}
+      ${d.hypotheses.map((h,i)=>html`<div class="item"><span class="num">${i+1}</span><div class="grow"><strong>${label(h.hypothesis_id)}</strong><small>Expected · ${nice(h.expected_observation)}</small>
+      ${h.counterevidence.length?html`<span class="amber tint">Contradicted</span>${cites(h.counterevidence)}`:''}</div></div>`)}
+      <small>Evidence available to the ranking</small>${cites(d.hypotheses[0].cited_ids)}
+      <p>Signals after this read</p>
+      <small>${Object.entries(d.observation.signals).map(([k,v])=>nice(k)+' · '+(typeof v==='boolean'?(v?'Yes':'No'):v)).join(' / ')}</small>
+    </div>`:''}</article>`
+}
+function evolution(){
+  if(!u.decisions.length)return ''
+  return html`<section class="panel" style="margin-bottom:18px">
+    ${heading('rank','Leading hypotheses',pill(mode(),'neutral'))}
+    <div class="pad journey">
+    ${u.decisions.map(d=>html`<article><span class="eyebrow">Before ${sourceNames[d.tool]}</span>
+      <h3>${label(d.revision.current)}</h3>
+      <span class="small ${d.revision.change==='contradicted'?'amber tint':'muted'}">${d.revision.change==='contradicted'?'Previous leader contradicted':nice(d.revision.change)+' ranking'}</span>
+      </article>${icon('arrow')}`)}
+      <article><span class="eyebrow">Verifier</span><h3>${describes(r)}</h3><small>${nice(r.diagnosis.kind)} diagnosis</small></article>
+    </div></section>`
+}
+function hypotheses(){
+  const choices=[...r.hypotheses,...r.alternatives]
+  return html`${evolution()}<div class="columns">
+  <section class="panel" id="actions">${heading('timeline',hidden?'Retained sources':'Investigation decisions')}
+    ${hidden?empty('Original rankings were discarded for this recheck. Only retained observations were verified.'):''}
+    ${r.actions.map(actionLog)}${u.proposal_review?html`<div class="rule">Final proposal · ${nice(u.proposal_review.outcome)} after verification${cites(u.proposal_review.evidence_ids)}</div>`:''}
+  </section><section class="panel" id="alternatives">${heading('rank','Evidence assessment')}
+    ${!choices.length?empty('No competing explanations can be ranked.'):''}
+    ${choices.map((h,i)=>html`<article class="rule">
+      <div class="spread"><h3>${h.hypothesis||((i+1)+'. '+label(h.hypothesis_id))}</h3>
+      ${pill(nice(h.assessment),h.assessment==='supported'?'teal':h.assessment==='weakened'?'amber':'neutral')}</div>
+      ${h.support?.length?html`<small>Supporting observations</small>${cites(h.support)}`:''}
+      ${h.counterevidence?.length?html`<small>Contradictory observations</small>${cites(h.counterevidence)}`:''}
+      ${cites(h.evidence_ids)}
+    </article>`)}
+    <div class="rule"><h3>Verifier conclusion</h3><p>${describes(r)}</p>${cites(r.diagnosis.evidence_ids)}${r.missing.map(t=>html`<p>${t}</p>`)}</div>
+  </section></div>`
+}
+function row(x){
+  const o=x.record
+  return html`<button class="record" data-key="${o.id}"><time>${date(o.at)}<br>${time(o.at)} UTC</time>
+    ${pill(nice(x.source),cited.has(o.id)?'teal':'neutral')}
+    <span class="grow"><strong>${o.component}</strong> · ${detail(x)}<small>${o.id} · ${cited.has(o.id)?'Cited':'Context'}</small></span>${icon('right')}</button>`
+}
+function evidence(){
+  return html`<section class="panel">${heading('search','Evidence explorer',html`<span id="matches" aria-live="polite" class="muted"></span>`)}
+    <div class="pad"><div class="filters">
+    <input id="search" type="search" aria-label="Search observations" placeholder="Search component, timestamp, value or ID">
+    ${select('source','Evidence source',[['','All sources'],...uniq(records.map(x=>x.source)).map(s=>[s,sourceNames[s]])],'')}
+    ${select('scope','Citation status',[['','All records'],['yes','Cited'],['no','Context']],'')}</div>
+    <p class="small muted" style="margin-block:14px">Context records are retrieved observations outside the cited proof. Select a record to inspect its exact fields.</p>
+    <div id="records"></div></div></section>`
+}
+function filterRecords(){
+  const term=$('search').value.toLowerCase().trim()
+  const source=$('source').value,scope=$('scope').value
+  const matches=records.filter(x=>(!source||x.source===source)&&(!scope||cited.has(x.record.id)===(scope==='yes'))&&
+      (JSON.stringify(x)+' '+detail(x)).toLowerCase().includes(term))
+  put('records',matches.length?matches.map(row):empty('No matching records. Try another source or search.'))
+  put('matches',matches.length+' of '+records.length+' records')
+}
+function eventHistory(){
+  if(!view.events)return ''
+  return html`<section class="panel" style="margin-top:18px">
+    ${heading('timeline','Execution log',html`<code>${view.run_id}</code>`)}
+    ${view.events.map(e=>html`<article class="rule">
+      <div class="spread"><h3>${nice(e.stage)}</h3><time>${e.at} · +${num(e.elapsed_ms)} ms</time></div>
+      <p>${e.detail}</p>${cites(e.evidence_ids)}</article>`)}
+  </section>`
+}
+function safety(){
+  const lines=[['Access',nice(r.safety.mode)],['Remediation',nice(r.safety.remediation)],['Human approval',r.safety.human_approval_required?'Required':'Unknown'],['Execution',mode()],['Recording',hidden?'Reverified from saved evidence':u.simulation_source||u.data_origin||'Saved investigation'],['Counterfactual replay',u.replay_enabled?'Enabled':'Disabled']]
+  const usage=[['Evidence reads',u.tool_calls+(u.tool_budget?' / '+u.tool_budget:'')],['Alert reads',u.signal_reads??0],
+    ['Provider attempts',u.provider_attempts+(u.request_budget?' / '+u.request_budget:'')],['Scripted calls',u.simulated_calls??0],['Accepted choices',u.accepted_choices],
+    ['Fallback',u.fallback?'Used':'None'],['Requested model',u.requested_model||'None'],['Tokens',u.total_tokens??'Unknown'],['Duration',u.duration_ms==null?'Not measured':num(u.duration_ms)+' ms'],
+    ['Simulation seed',u.simulation_seed??'None'],['Prompt revision',u.prompt_revision||'None']]
+  return html`<div class="columns">
+    <section class="panel">${heading('read','Investigation safeguards')}<div class="pad"><dl>${lines.map(a=>pair(...a))}</dl><p class="callout">Only allowlisted sources are read. This dashboard cannot execute a repair. Playback and evidence checks use local data and send no requests.</p></div></section>
+    <section class="panel">${heading('pulse','Recorded usage')}<div class="pad"><dl>${usage.map(a=>pair(...a))}</dl>${(u.calls||[]).map((c,i)=>html`<div class="rule">Call ${i+1} · ${nice(c.status)} · ${c.returned_model||'No model reported'}</div>`)}</div></section>
+  </div>${eventHistory()}`
+}
+
+const modal=$('modal')
+let back=null,timer=null,steps=[],position=0
+function stop(){
+  clearInterval(timer)
+  timer=null
+}
+function openDialog(title,body,returnTo=null,wide=false){
+  stop()
+  back=returnTo
+  modal.className=wide?'wide':''
+  put('modal',html`<div class="heading"><div class="compact">${back?btn('back','Back','back','link'):''}<h2 id="modal-title">${title}</h2></div>
+    <button class="plain" data-act="close" aria-label="Close dialog" autofocus>${icon('x')}</button></div>${body}`)
+  if(!modal.open)modal.showModal()
+  modal.scrollTop=0
+  modal.querySelector('[data-act=close]').focus({preventScroll:true})
+  if(wide)connect()
+}
+modal.addEventListener('cancel',stop)
+modal.addEventListener('close',()=>{
+  if(!modal.open){
+    if($('options'))document.querySelector('[data-act=withdraw]').focus()
+    stop()
+    back=null
+    modal.replaceChildren()
+  }
+})
+function inspect(id){
+  const x=byID.get(id)
+  if(!x)return
+  const returnTo=$('node-list')?()=>inspectNode(node):$('expanded')?expand:$('player')?()=>playback(position):null
+  const node=$('node-list')?.dataset.node
+  openDialog('Evidence record',html`<div class="pad">
+    <div class="spread">${pill(nice(x.source),'teal')}<time>${x.record.at}</time></div>
+    <h3 style="margin-top:18px">${x.record.component}</h3><p>${detail(x)}</p>
+    <pre id="record">${JSON.stringify(x.record,null,2)}</pre>
+    </div>`,returnTo)
+}
+function expand(){
+  openDialog('Dependency map',html`<div id="expanded">${graph(true)}</div>`,null,true)
+}
+function inspectNode(n){
+  const edges=activeEdges(instant)
+  const rows=records.filter(({record:o,source})=>source==='lineage'?edges.includes(o)&&(o.component===n||o.downstream===n):o.component===n)
+  const [symbol,tone,status]=nodeState(n)
+  openDialog(n,html`<div class="pad" id="node-list" data-node="${n}">
+    <div class="spread">${pill(status,tone,symbol)}<time>Map · ${time(instant)} UTC</time></div>
+    <p style="margin:14px 0">Active links and all retained observations for this component, including later records. Target status reflects the alert-time check.</p>
+    ${rows.map(row)}</div>`,$('expanded')?expand:null)
+}
+function comparison(report,active){
+  return html`<article class="${active?'active':''}">
+    <div class="eyebrow">${active?'Current evaluation':'Original · reference only'}</div>
+    <p>${nice(report.verdict)} · ${nice(report.severity)}</p>
+    <p><b>${describes(report)}</b></p><p>${report.root_cause?.statement||report.finding.statement}</p>
+    <p>Verdict confidence · ${nice(report.confidence_detail.incident.level)}<br>
+    Unique cause · ${nice(report.confidence_detail.root_cause.level)}<br>
+    Factors · ${report.confidence_detail.factors.map(f=>label(f.factor)+' ('+f.level+')').join(', ')||'None'}<br>
+    Causal episodes · ${report.episodes.length}</p>
+    </article>`
+}
+function withdraw(focus){
+  openDialog('Withdraw evidence',html`<div class="pad">
+    <p>Remove one category at a time. Each view was independently rechecked by the verifier. No new requests are made.</p>
+    <div id="options">${['',...Object.keys(base.withdrawals)].map(k=>html`<button data-act="hide" data-value="${k}" aria-pressed="${k===hidden}">${k?'Hide '+sourceNames[k].toLowerCase():'Original'}</button>`)}</div>
+    <div class="comparison" aria-live="polite">${comparison(base.report,false)}${comparison(r,true)}</div>
+    <div class="callout">${hidden?sourceNames[hidden]+' removed. ':'All evidence available. '}${r.missing[0]||summary()}</div>
+    <div class="spread" style="margin-top:15px">${btn('reset','Restore original','restart','link')}${btn('close','Inspect dashboard','arrow','primary')}</div>
+  </div>`)
+  if(focus)modal.querySelector('[aria-pressed=true]').focus()
+}
+function recording(){
+  const items=[{name:'Alert received',text:signalText(r.alert)+' on '+r.alert.target,ids:['alert']}]
+  for(const a of r.actions){
+    const d=u.decisions.find(x=>x.tool===a.tool)
+    const rev=d?.revision
+    const rows=list(a.tool).filter(x=>cited.has(x.id))
+    items.push({name:(hidden?'Retained · ':'Read · ')+sourceNames[a.tool],
+      text:(d?.reason||a.purpose)+' '+a.result,
+      more:rev?(rev.change==='contradicted'?
+        'Evidence weakened '+label(rev.previous)+'. New leader · '+label(rev.current):
+        'Leading hypothesis before read · '+label(rev.current)+' ('+rev.change+')'):'',
+      ids:rows.map(x=>x.id)})
+  }
+  for(const ep of r.episodes)items.push({name:nice(ep.role)+' · '+ep.component,text:ep.statement,
+    more:ep.replay?'Replay counts · '+ep.replay.matrix.map(v=>v.join(' / ')).join('  ·  '):time(ep.at)+' UTC',ids:ep.evidence_ids})
+  items.push({name:'Verifier · '+nice(r.verdict),text:summary(),more:describes(r),ids:uniq([...r.finding.evidence_ids,...r.diagnosis.evidence_ids])})
+  return items
+}
+function playback(start=0,auto=false){
+  steps=recording()
+  openDialog('Recorded playback',html`<div class="pad" id="player">
+    <div class="spread">${pill(mode(),'teal')}<small>${base.usage.simulation_source?'Simulated data · ':''}Saved steps · Illustrative timing</small></div>
+    <div id="player-step" aria-live="polite"></div>
+    <div class="line player-controls">${btn('jump','Restart','restart','',0)}${btn('prev','Previous','back')}
+      <button id="toggle" class="primary" data-act="toggle"></button>${btn('next','Next','arrow')}</div>
+    <div class="stack" style="gap:3px">${steps.map((s,i)=>btn('jump',html`<span class="num">${i+1}</span>${s.name}`,null,'jump',i))}</div>
+  </div>`)
+  position=start
+  if(auto)toggle()
+  else paintStep()
+}
+function paintStep(){
+  const step=steps[position]
+  if(position===steps.length-1)stop()
+  put('player-step',html`<div class="progress">${steps.map((_,i)=>html`<i class="${i<=position?'done':''}"></i>`)}</div>
+    <div class="player"><span class="eyebrow">Step ${position+1} of ${steps.length}</span>
+    <h2>${step.name}</h2><p>${step.text}</p><small>${step.more}</small>${cites(step.ids)}</div>`)
+  put('toggle',timer?html`${icon('pause')}Pause`:html`${icon('play')}Play`)
+  modal.querySelector('[data-act=prev]').disabled=position===0
+  modal.querySelector('[data-act=next]').disabled=position===steps.length-1
+  modal.querySelectorAll('.jump').forEach((el,i)=>i===position?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'))
+}
+function toggle(){
+  if(timer)stop()
+  else{
+    if(position===steps.length-1)position=0
+    timer=setInterval(()=>{position++;paintStep()},3600)
+  }
+  paintStep()
+}
+function jump(i){
+  stop()
+  position=Math.max(0,Math.min(i,steps.length-1))
+  paintStep()
+}
+function cell(key){
+  const [i,j]=key.split(',').map(Number)
+  for(const b of document.querySelectorAll('.cell'))b.setAttribute('aria-pressed',b.dataset.value===key)
+  $('cell-note').hidden=false
+  put('cell-note',explainCell(experiments[replayIndex],i,j))
+}
+function navigate(key){
+  show(key)
+  connect()
+  const nav=$('navigation')
+  const focused=matchMedia('(max-width:800px)').matches?$('mobile-tab'):nav.querySelector('[aria-current]')
+  focused.focus({preventScroll:true})
+  if(nav.getBoundingClientRect().top<0)nav.scrollIntoView()
+}
+const handlers={
+  nav:navigate, expand, node:inspectNode, cell,
+  episode:i=>{replayIndex=Number(i);navigate('replay')},
+  withdraw:()=>withdraw(false),hide:key=>{load(base,key);withdraw(true)},
+  reset:()=>{modal.close();load(base);document.querySelector('[data-act=withdraw]').focus()},
+  play:()=>playback(0,true),toggle,jump:i=>jump(Number(i)),prev:()=>jump(position-1),next:()=>jump(position+1),
+  back:()=>back(),close:()=>{
+    const restore=!!$('options')
+    stop()
+    modal.close()
+    if(restore)document.querySelector('[data-act=withdraw]').focus()
+  },
+}
+document.addEventListener('click',event=>{
+  const b=event.target.closest('button')
+  if(!b||b.disabled)return
+  if(b.dataset.key)inspect(b.dataset.key)
+  else if(b.dataset.act)handlers[b.dataset.act](b.dataset.value)
+})
+document.addEventListener('input',event=>{if(event.target.id==='search')filterRecords()})
+document.addEventListener('change',event=>{
+  const {id,value}=event.target
+  if(id==='scenario'){
+    tab='overview'
+    load(cases[Number(value)])
+    $('scenario').focus()
+  }else if(id==='source'||id==='scope')filterRecords()
+  else if(id==='timeline-filter'){
+    put('content',timeline(true,value==='all'))
+    $('timeline-filter').focus()
+  }else if(id==='mobile-tab')navigate(value)
+  else if(id==='episode'){replayIndex=Number(value);navigate(tab);$('episode').focus()}
+  else if(id==='graph-time'||id==='large-time'){instant=value;refreshGraph();$(id).focus()}
+})
+load(initial)
+</script>
+</body>
+</html>

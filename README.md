@@ -1,195 +1,105 @@
-# TracePilot — Read-only Agentic Root-Cause Investigation
+# TracePilot · Level 1
 
-**TracePilot detects an abnormal signal, investigates competing explanations, and produces an evidence-backed diagnosis — without writing to the systems it observes.**
+**Autonomous, read-only, evidence-grounded incident investigation and counterfactual root-cause diagnosis.**
 
-> **Level 1 hackathon prototype.** Synthetic scenarios are used for reproducible demos. Live source adapters are available, but production readiness and real-world diagnostic accuracy have not been established.
+When a shipment dashboard falls behind, is the monitor stale, a database pool exhausted, or a filter silently dropping records? TracePilot detects sustained breaches, follows time-valid dependencies, tests competing hypotheses, replays counterfactual filter versions, and cites exact observations for every claim—leaving every operational decision to a human.
 
-## What it does
+*IIT Madras FedEx SMART Center Hackathon 2027 (SHAASTRA 2027) · Branch: `tracepilot-unified`*
 
-- **Observe:** streaming synthetic telemetry, OpenTelemetry (OTLP/HTTP) metrics ingestion, and optional Prometheus query adapter.
-- **Detect:** threshold and stream-integrity checks identify abnormal signals.
-- **Investigate:** evidence records are validated for freshness, timestamp, unit, range, provenance and conflicts; evidence is prioritised adaptively.
-- **Plan:** optional bounded LLM-assisted evidence prioritisation. The model receives only an allowlisted evidence index (IDs, kinds, hypothesis references and signal names), never raw telemetry values or credentials. It cannot call tools or set a verdict. Offline deterministic policy is the default.
-- **Diagnose:** candidate causes are compared against positive and negative evidence. Unknown, missing, stale or conflicting evidence can produce `UNKNOWN` / `INCONCLUSIVE` / `ABSTAIN` rather than forced blame.
-- **Verify:** a conservative deterministic gate requires at least 3 independent supporting signals, evidence score ≥ 0.65, margin ≥ 0.15, at least 2 evidence types, and no material contradiction. The displayed score is explicitly a heuristic, not a calibrated probability.
-- **Report:** dashboard, evidence provenance, agent trace, investigation history and downloadable report.
+![Live shipment monitoring with a simulated incident](docs/screenshots/incident.png)
 
-## Quick start
+## Key Innovations
 
-Python 3.10+; no third-party packages required.
+- **Counterfactual 2×2 replay & exact Shapley attribution:** Separates overlapping filter changes from input drift (`[[120, 35], [85, 0]]` → 85 rows filter + 35 rows input) and preserves order-sensitivity warnings when effects interact.
+- **Automatic evidence withdrawal:** Drops individual sources (`Operation counters`, `Change history`, etc.) and re-runs the verifier locally so judges can verify that unsupported claims are cleanly removed.
+- **Valid-time lineage & multi-period diagnosis:** Only edges active during the affected batch can mint citations; initiating and sustaining causes receive separate replay episodes.
+- **Honest abstention & strict safety:** Returns `false_alarm`, `UNKNOWN`, `INCONCLUSIVE`, or `root_cause: null` when evidence is contradicted or missing. Read-only by construction—no remediation endpoints exist.
 
-### Windows
+## Quick Start (One Command, Zero Dependencies)
 
-```bat
-py ops_center.py
-```
-
-### macOS / Linux
-
-```bash
-python3 ops_center.py
-```
-
-Open **http://127.0.0.1:8787**. Select a service and use the case controls to demonstrate normal, known-fault, unknown, lookalike, contradictory and missing-evidence behaviour. The **Readiness and integration status** panel and `/api/preflight` endpoint show whether the planner and external sources are configured, without exposing credentials or sending test requests.
-
-Run the complete automated suite:
-
-```bash
-python -B -m unittest discover -v
-```
-
-Run the synthetic stress benchmark:
-
-```bash
-python -B holdout_benchmark.py > HOLDOUT_RESULTS.json
-```
-
-
-## Generic unseen-incident investigation (new)
-
-TracePilot now includes a provider-independent generic bundle investigator for incidents
-outside the three original illustrative service scenarios. It does not use incident IDs,
-known error strings, or a scenario lookup table to select a diagnosis. It validates a
-portable incident bundle, normalises evidence from logs, metrics, changes, commits,
-tickets, health and traces, groups observations by component, compares pre-alert evidence,
-and abstains when the evidence is insufficient.
-
-Run the included example:
-
-```bash
-python -B generic_investigator.py examples/generic_sql_incident.json
-```
-
-The accepted bundle shape is illustrated in `examples/generic_sql_incident.json`.
-Evidence is assigned content-derived IDs; report claims cite those IDs. Text from logs,
-tickets and commits is treated as untrusted data, prompt-injection-like text is flagged,
-and common credential/PII patterns are masked. The module performs no network calls,
-subprocess execution, or target-system writes. `--output` writes only the local report.
-
-**Important limitation:** this is a generic evidence-correlation fallback, not a universal
-causal reasoner. A probable candidate requires pre-alert evidence across at least two
-evidence types, multiple records and separation from competing components. Correlation
-does not prove causality; the report says this explicitly. Missing logs, metrics, changes
-or topology are listed. The generic investigator is separately callable and is not yet
-wired into the legacy scenario dashboard's three-scenario deterministic verifier. For a
-live environment, implement and validate source-specific read-only adapters and supply
-evidence with trustworthy timestamps and provenance before claiming live integration.
-
-Run its tests with:
-
-```bash
-python -B -m unittest test_generic_investigator -v
-```
-
-## Optional LLM-assisted planner
-
-The app works offline by default. To enable optional model-assisted evidence ordering, configure a supported provider in the environment before starting the server. The model cannot access the telemetry platform, invoke tools, modify evidence, or determine the final diagnosis.
-
-Example for Gemini-compatible endpoint:
+**Requirements:** Windows/Linux/macOS with **Python 3.10+** (verified on CPython 3.13.12) and SQLite support. **No pip packages, API keys, or cloud services are required.**
 
 ```powershell
-$env:TRACEPILOT_REASONING_MODE="gemini"
-$env:GEMINI_API_KEY="YOUR_KEY"
-$env:TRACEPILOT_MODEL="YOUR_SUPPORTED_MODEL_ID"
-py ops_center.py
+# Windows PowerShell (from repository root)
+py -3.13 -B service.py
 ```
 
-For an OpenAI-compatible HTTPS endpoint, set `TRACEPILOT_REASONING_MODE=openai`, `TRACEPILOT_BASE_URL`, `TRACEPILOT_API_KEY`, and `TRACEPILOT_MODEL`. For an authorised loopback gateway, use `TRACEPILOT_REASONING_MODE=local`, `TRACEPILOT_LOCAL_PORT`, `TRACEPILOT_LOCAL_KEY`, and `TRACEPILOT_MODEL`.
+*(On Linux/macOS or non-Windows Python: `python -B service.py`)*  
+Open **[http://127.0.0.1:8766/](http://127.0.0.1:8766/)** in your browser. Press `Ctrl+C` to stop.
 
-If the provider is unavailable, misconfigured or returns an invalid plan, TracePilot falls back to deterministic evidence prioritisation. The dashboard readiness panel distinguishes offline, missing credentials, invalid configuration and locally configured-but-not-yet-tested states. The verifier remains independent of the model.
+## Dashboard Modes (5-Minute Walkthrough)
 
-## Live telemetry integrations
+1. **Live monitoring** — 11-component simulated shipment platform (`seed 17`, `5×` clock). Inject a fault or let automatic scheduling trigger a sustained breach, inspect the autonomous report, withdraw *Operation counters*, and restore.
+2. **Recorded demonstration** — Select **Joint contributors → Replay lab**. Inspect the `120 / 35 / 85 / 0` matrix, then withdraw *Change history* to observe honest abstention.
+3. **New investigation** — Run **Changing root causes** (3, 4, or 5-read budget) to inspect initiating vs. sustaining factors and export JSON or standalone HTML.
+4. **External telemetry** — Run **Synthetic profile lab → Inventory sync → Lookalike** to verify `UNKNOWN` abstention. Also accepts OTLP/HTTP JSON (`--otlp-port 4318`) and query-only Prometheus (`TRACEPILOT_PROMETHEUS_URL`).
+5. **Generic JSON** — Click **Load example → Investigate bundle** to analyze unfamiliar systems (`orders-loader` → `PROBABLE_RCA`), inspect citations, masking, and export the review package.
 
-### OpenTelemetry
+## Input & Output Formats
 
-The built-in OTLP/HTTP receiver accepts metrics at `/v1/metrics`. Configure a token before binding beyond loopback. The receiver stores a bounded in-memory metric snapshot; the diagnosis path consumes only mapped, validated metric names and units. It does not write back to the sending collector.
+| Path | Input Format | Output Format |
+|---|---|---|
+| **Shipment platform** | Live simulator, lab runs, or normalized JSON snapshot (≤256 KiB) | Schema-validated JSON ([`web/report.schema.json`](web/report.schema.json)) + standalone offline HTML |
+| **Service profiles** | OTLP/HTTP JSON (`gauge`/`sum`), query-only Prometheus, or synthetic fixtures | Unified v1 JSON envelope + HTML review report (`VERIFIED`, `PROBABLE`, `UNKNOWN`, `INCONCLUSIVE`) |
+| **Generic bundles** | Local JSON bundle (≤1 MB): `logs`, `metrics`, `changes`, `commits`, `tickets`, `health`, `traces`, `dependencies` | `PROBABLE_RCA` / `INCONCLUSIVE` JSON + Markdown review package |
 
-See [TELEMETRY_SETUP.md](TELEMETRY_SETUP.md), [SECURITY.md](SECURITY.md), and `send_sample_otlp.py`.
+*See [`examples/generic_sql_incident.json`](examples/generic_sql_incident.json) and [`prometheus_queries.example.json`](prometheus_queries.example.json).*
 
-### Prometheus
+## Sample Investigation & Reproduction
 
-The Prometheus adapter issues read-only query requests to an operator-configured, allowlisted endpoint. See [CONFIGURATION.md](CONFIGURATION.md) and `prometheus_queries.example.json`. Do not expose credentials in screenshots, source control or demo logs.
+```powershell
+# Reproduce recorded Joint contributors replay (offline, seed 17)
+py -3.13 -B -m tracepilot.demo --case joint --at 2026-12-17T12:00:00Z --seed 17 --tool-budget 5
 
-**Integration limitation:** the supplied demo scenarios and service topology are illustrative. A live end-to-end deployment should be tested against the hackathon's target platform and real trace/log/change sources before claiming production integration.
+# Analyze a generic JSON incident bundle
+py -3.13 -B generic_investigator.py examples/generic_sql_incident.json
 
-## Read-only safety boundary
+# Run all 363 distinct automated tests + both original regression suites
+py -3.13 -B -S -m unittest discover
+py -3.13 -B -m tests.regression profiles
+py -3.13 -B -m tests.regression shipment
 
-- No remediation, restart, rollback, deploy, configuration-write or database-write tool exists in the investigation pipeline.
-- Prometheus access is query-only; OTLP is an inbound metrics receiver, not a write-back path.
-- The optional LLM receives a minimised evidence index and can return only an ordering of existing evidence IDs.
-- Model output is schema-validated and cannot change the final verifier verdict.
-- Dashboard mutation methods are rejected; evidence withdrawal changes only the local demo investigation snapshot.
+# Reproduce autonomous monitoring benchmark (72 trials, 288 windows)
+py -3.13 -B -m evaluation.evaluate_monitor
+```
 
-See [THREAT_MODEL.md](THREAT_MODEL.md), [SECURITY_AUDIT_REPORT.md](SECURITY_AUDIT_REPORT.md) and [PRODUCTION_READINESS_CHECKLIST.md](PRODUCTION_READINESS_CHECKLIST.md).
+## Optional AI & Environment Configuration
 
-## Evaluation
+TracePilot defaults to **100% offline deterministic rules** (`0` AI calls, `0` tokens). Optional configuration variables (keep secrets outside Git):
 
-`holdout_benchmark.py` runs reproducible synthetic stress cases over clean, moderate-noise, severe-noise and unknown-cause conditions. Unknown-cause cases are out-of-vocabulary observations with no valid mapping to the current candidate set; they are not randomly relabelled as support for known causes.
+- `TRACEPILOT_API_TOKEN` — optional Bearer/Basic auth token (≥16 chars) for the local server.
+- `TRACEPILOT_OTLP_TOKEN` — optional auth token for the local OTLP receiver (`--otlp-port 4318`).
+- `TRACEPILOT_PROMETHEUS_URL`, `TRACEPILOT_PROMETHEUS_QUERIES`, `TRACEPILOT_PROMETHEUS_ALLOWED_HOSTS` — optional query-only Prometheus connection (HTTPS required for remote hosts).
+- `GEMINI_API_KEY`, `TRACEPILOT_MODEL`, `--authorize-gemini-attempts 1|2` — optional, **synthetic-only** model planning (`compose-4` / `profile-order-1`), verified with mocks only; **not executed during offline demonstrations**. See [`docs/Usage.md`](docs/Usage.md).
 
-See [BENCHMARK.md](BENCHMARK.md) and [HOLDOUT_RESULTS.json](HOLDOUT_RESULTS.json). These are synthetic engineering checks, not independent real-world validation or a claim of production accuracy. Confidence remains a heuristic until calibrated on an independently labelled dataset.
+## Controlled Evaluation Results
 
-## Project structure
-
-| File | Responsibility |
+| Evaluation | Observed Result |
 |---|---|
-| `ops_center.py` | HTTP API and dashboard server |
-| `ops_center.html` | Animated operations command center |
-| `telemetry_runtime.py` | Streaming demo telemetry and detector |
-| `otel_adapter.py` | Bounded OTLP/HTTP metrics receiver |
-| `prometheus.py` | Read-only Prometheus query adapter |
-| `agentic.py` | Observer, investigator, hypothesis and verifier workflow |
-| `reasoning_planner.py` | Optional constrained LLM evidence-prioritisation planner |
-| `preflight.py` | Safe configuration/readiness summary (no secrets) |
-| `signature.py` | Evidence validation and causal-signature assessment |
-| `agents.py` | Supporting investigation checks |
-| `runs.py` | Unified run snapshots and history |
-| `report.py` | Investigation report rendering |
-| `holdout_benchmark.py` | Reproducible synthetic stress benchmark |
+| Unified test suite & regressions | **363/363** distinct tests passed (**225/225** profile + **206/206** shipment) |
+| Shipment replay (dev & robustness) | **9/9** dev & **44/44** robustness exact verdict/cause/proof (vs 6/9 & 32/44 without replay) |
+| Autonomous monitor (72 trials / 288 windows) | **60/60** incident windows detected (100% recall), **60/63** precision (3 stale alerts dismissed), **54/54** exact root-cause sets, **6/6** abstentions, **63/63** recoveries, **0** duplicates |
+| Runtime efficiency (offline) | **2.65 ms** mean diagnosis time, **252** total reads (mean 4.0), **0** AI calls, **0** target writes |
 
-## Submission/demo materials
+*These are controlled development and synthetic evaluation results—not hidden-test accuracy or production performance.*
 
-- [Judge demonstration script](JUDGE_DEMO.md)
-- [Judge Q&A](JUDGE_QA.md)
-- [Architecture](ARCHITECTURE.md)
-- [Configuration](CONFIGURATION.md)
-- [Limitations](KNOWN_LIMITATIONS.md)
+## Known Limitations
 
-## Team note
+- Rules cover documented shipment counters, 3 metric profiles, and keyword-based generic domains; unfamiliar mechanisms trigger abstention.
+- Generic bundle correlation is capped at `PROBABLE_RCA` (never `VERIFIED`). Confidence scores are documented heuristics, not calibrated probabilities.
+- OTLP receiver supports uncompressed OTLP/HTTP JSON `gauge` and `sum` points only.
+- Regex-based masking reduces secret/PII leakage risk but cannot guarantee complete removal; review exports before sharing.
+- Optional Gemini integration is tested with mock transports only (live model performance untested).
+- Level 1 stops at diagnosis and human review packaging—no automatic remediation is implemented.
 
-TracePilot is designed to support incident responders, not replace them. It reports what the available evidence supports, shows what is missing, and abstains when the evidence does not justify a root-cause claim.
+## Team Contributions
 
-## Unified generic investigator in the dashboard (integration update)
+- **Vinitha Giri** (`vinitha-giri/TracePilot-Level1@b6987d8`): OTLP/HTTP & Prometheus adapters, metric-profile verification, generic JSON bundle investigator, secret masking/injection checks, and review package.
+- **Vishwanath Venugopal** (`Gopal1909/Tracepilot@da163f0`): 11-component shipment simulator, autonomous monitoring, valid-time lineage, counterfactual replay & Shapley attribution, withdrawal explorer, and unified console.
 
-The generic bundle investigator is now exposed inside the Operations Center under
-**Generic incident investigation · Unseen incident lab**. The UI loads the included
-example bundle or accepts a pasted JSON bundle and sends it to the local
-`POST /api/generic-investigation` analysis endpoint. The endpoint calls the same
-`investigate_bundle()` implementation as the CLI. It has a 1 MB request limit,
-returns a structured JSON result, does not persist the submitted bundle, does not
-open target-system connections, and does not perform target writes. `GET
-/api/generic-example` serves the bundled synthetic example. Other POST routes remain
-rejected; PUT/PATCH/DELETE remain rejected.
+## Documentation
 
-Run the integrated dashboard with `py ops_center.py`, then use the generic lab near
-the bottom of the page. This is local JSON-bundle analysis, not an automatic live
-connector to arbitrary platforms. Live sources still require explicit, separately
-configured and validated read-only adapters. Do not claim live integrations unless
-you have configured and demonstrated them against an authorised environment.
-
-Run the dashboard integration tests with:
-
-```powershell
-py -B -m unittest test_generic_dashboard -v
-```
-
-## Generic incident investigator
-Analyses a local JSON evidence bundle (not a live integration): `py generic_investigator.py examples\generic_sql_incident.json`, or use the dashboard section. Rules and limits: `DESIGN_DOCUMENT_LEVEL1.md` section 7. Changes: `RELEASE_NOTES.md`.
-Test: `py -B -m unittest discover -v`. No third-party packages are required.
-
-Unfamiliar incident wording often returns INCONCLUSIVE: see `GENERALISATION_RESULTS.md`.
-
-## Quick start
-`py ops_center.py`, then open http://127.0.0.1:8787.
-Approval package: `py approval_package.py examples\generic_sql_incident.json package`
-Generic analysis reads local JSON bundles only. The Operations Center has optional OTLP and Prometheus inputs, not demonstrated against a real platform.
-Results and limits: `GENERALISATION_RESULTS.md` (supersedes earlier 1-of-7 figures).
+- [Technical Design Document (4 pages)](docs/TracePilot-Design.pdf)
+- [Presentation Deck](docs/TracePilot-Presentation.pdf)
+- [Verification & Evaluation Details](docs/Verification.md)
+- [Usage Declaration](docs/Usage.md)
