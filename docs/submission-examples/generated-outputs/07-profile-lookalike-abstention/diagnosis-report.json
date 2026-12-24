@@ -1,0 +1,960 @@
+{
+  "observations": [
+    {
+      "name": "api_latency_p95",
+      "value": 4820,
+      "unit": "ms",
+      "time": 1798090251.3051531,
+      "source": "synthetic",
+      "id": "OBS-api_latency_p95",
+      "withdrawn": false,
+      "excluded": null,
+      "age_seconds": 0,
+      "baseline": 320
+    },
+    {
+      "name": "pool_utilization",
+      "value": 100,
+      "unit": "%",
+      "time": 1798090251.3051531,
+      "source": "synthetic",
+      "id": "OBS-pool_utilization",
+      "withdrawn": false,
+      "excluded": null,
+      "age_seconds": 0,
+      "baseline": 42
+    },
+    {
+      "name": "http_5xx_rate",
+      "value": 8.7,
+      "unit": "%",
+      "time": 1798090251.3051531,
+      "source": "synthetic",
+      "id": "OBS-http_5xx_rate",
+      "withdrawn": false,
+      "excluded": null,
+      "age_seconds": 0,
+      "baseline": 0.2
+    },
+    {
+      "name": "db_query_p95",
+      "value": 41,
+      "unit": "ms",
+      "time": 1798090251.3051531,
+      "source": "synthetic",
+      "id": "OBS-db_query_p95",
+      "withdrawn": false,
+      "excluded": null,
+      "age_seconds": 0,
+      "baseline": 38
+    },
+    {
+      "name": "fraud_latency_p95",
+      "value": 90,
+      "unit": "ms",
+      "time": 1798090251.3051531,
+      "source": "synthetic",
+      "id": "OBS-fraud_latency_p95",
+      "withdrawn": false,
+      "excluded": null,
+      "age_seconds": 0,
+      "baseline": null
+    },
+    {
+      "name": "loader_failures",
+      "value": 0,
+      "unit": "count",
+      "time": 1798090251.3051531,
+      "source": "synthetic",
+      "id": "OBS-loader_failures",
+      "withdrawn": false,
+      "excluded": null,
+      "age_seconds": 0,
+      "baseline": null
+    },
+    {
+      "name": "pool_acquire_trace_share",
+      "value": 5,
+      "unit": "%",
+      "time": 1798090251.3051531,
+      "source": "synthetic",
+      "id": "OBS-pool_acquire_trace_share",
+      "withdrawn": false,
+      "excluded": null,
+      "age_seconds": 0,
+      "baseline": null
+    },
+    {
+      "name": "db_query_trace_share",
+      "value": 4,
+      "unit": "%",
+      "time": 1798090251.3051531,
+      "source": "synthetic",
+      "id": "OBS-db_query_trace_share",
+      "withdrawn": false,
+      "excluded": null,
+      "age_seconds": 0,
+      "baseline": null
+    },
+    {
+      "name": "fraud_trace_share",
+      "value": 3,
+      "unit": "%",
+      "time": 1798090251.3051531,
+      "source": "synthetic",
+      "id": "OBS-fraud_trace_share",
+      "withdrawn": false,
+      "excluded": null,
+      "age_seconds": 0,
+      "baseline": null
+    }
+  ],
+  "incident": "RUN-54f983dbb342",
+  "observation": {
+    "agent": "Observer",
+    "status": "ANOMALY_DETECTED",
+    "scenario": "payment",
+    "signal": "api_latency_p95",
+    "observed": 4820,
+    "threshold": "> 1000",
+    "severity": "critical",
+    "affected_service": "payment-api",
+    "source": "synthetic",
+    "read_only": true
+  },
+  "status": "ABSTAIN",
+  "outcome": "UNKNOWN",
+  "causes": [],
+  "diagnosis": null,
+  "confidence": null,
+  "confidence_type": "evidence-weighted heuristic; not statistically calibrated",
+  "planner": {
+    "cache_hit": false,
+    "mode": "deterministic_fallback",
+    "ordered_ids": [
+      "OBS-db_query_p95",
+      "OBS-fraud_latency_p95",
+      "OBS-pool_utilization",
+      "OBS-pool_acquire_trace_share",
+      "OBS-fraud_trace_share",
+      "OBS-db_query_trace_share",
+      "OBS-loader_failures",
+      "OBS-http_5xx_rate",
+      "OBS-api_latency_p95"
+    ],
+    "rationale": "Offline policy prioritised direct and independent evidence; no external model was called.",
+    "model_calls": 0,
+    "usage": {
+      "mode": "offline",
+      "execution": "offline_rules",
+      "requested_model": null,
+      "seed": null,
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "simulated_calls": 0,
+      "accepted_choices": 0,
+      "failed_attempts": [],
+      "request_budget": 0,
+      "service": "none",
+      "timeout_seconds": null,
+      "model_config": {},
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "estimated_usd": 0,
+      "calls": [],
+      "prompt_revision": "profile-order-1"
+    }
+  },
+  "verification": {
+    "status": "ABSTAIN",
+    "reason": "The symptom is present but every listed cause is refuted.",
+    "confidence": null,
+    "winning_hypothesis": null,
+    "policy": "metric_signature"
+  },
+  "hypotheses": [
+    {
+      "key": "pool",
+      "title": "Connection pool exhaustion",
+      "explanation": "Requires pool_utilization > 85, db_query_p95 < 250, pool_acquire_trace_share > 25.",
+      "support_weight": 2.0,
+      "contradiction_weight": 1.0,
+      "evidence_score": 0.5,
+      "independent_signals": 2,
+      "supporting_evidence": [
+        "OBS-db_query_p95",
+        "OBS-pool_utilization"
+      ],
+      "contradicting_evidence": [
+        "OBS-pool_acquire_trace_share"
+      ],
+      "status": "REFUTED"
+    },
+    {
+      "key": "query",
+      "title": "Slow database queries",
+      "explanation": "Requires db_query_p95 > 250, db_query_trace_share > 25.",
+      "support_weight": 0,
+      "contradiction_weight": 2.0,
+      "evidence_score": 0.0,
+      "independent_signals": 0,
+      "supporting_evidence": [],
+      "contradicting_evidence": [
+        "OBS-db_query_p95",
+        "OBS-db_query_trace_share"
+      ],
+      "status": "REFUTED"
+    },
+    {
+      "key": "fraud",
+      "title": "Fraud provider degradation",
+      "explanation": "Requires fraud_latency_p95 > 500, fraud_trace_share > 25.",
+      "support_weight": 0,
+      "contradiction_weight": 2.0,
+      "evidence_score": 0.0,
+      "independent_signals": 0,
+      "supporting_evidence": [],
+      "contradicting_evidence": [
+        "OBS-fraud_latency_p95",
+        "OBS-fraud_trace_share"
+      ],
+      "status": "REFUTED"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "OBS-db_query_p95",
+      "kind": "metric",
+      "observation": "db_query_p95=41ms from synthetic",
+      "interpretation": "Observation from metrics.",
+      "supports": [
+        "pool"
+      ],
+      "contradicts": [
+        "query"
+      ],
+      "weight": 1.0,
+      "signal": "db_query_p95",
+      "source": "synthetic",
+      "observed_at": "2026-12-24T05:30:51+00:00"
+    },
+    {
+      "id": "OBS-fraud_latency_p95",
+      "kind": "metric",
+      "observation": "fraud_latency_p95=90ms from synthetic",
+      "interpretation": "Observation from metrics.",
+      "supports": [],
+      "contradicts": [
+        "fraud"
+      ],
+      "weight": 1.0,
+      "signal": "fraud_latency_p95",
+      "source": "synthetic",
+      "observed_at": "2026-12-24T05:30:51+00:00"
+    },
+    {
+      "id": "OBS-pool_utilization",
+      "kind": "metric",
+      "observation": "pool_utilization=100% from synthetic",
+      "interpretation": "Observation from metrics.",
+      "supports": [
+        "pool"
+      ],
+      "contradicts": [],
+      "weight": 1.0,
+      "signal": "pool_utilization",
+      "source": "synthetic",
+      "observed_at": "2026-12-24T05:30:51+00:00"
+    },
+    {
+      "id": "OBS-pool_acquire_trace_share",
+      "kind": "trace",
+      "observation": "pool_acquire_trace_share=5% from synthetic",
+      "interpretation": "Observation from request traces.",
+      "supports": [],
+      "contradicts": [
+        "pool"
+      ],
+      "weight": 1.0,
+      "signal": "pool_acquire_trace_share",
+      "source": "synthetic",
+      "observed_at": "2026-12-24T05:30:51+00:00"
+    },
+    {
+      "id": "OBS-fraud_trace_share",
+      "kind": "trace",
+      "observation": "fraud_trace_share=3% from synthetic",
+      "interpretation": "Observation from request traces.",
+      "supports": [],
+      "contradicts": [
+        "fraud"
+      ],
+      "weight": 1.0,
+      "signal": "fraud_trace_share",
+      "source": "synthetic",
+      "observed_at": "2026-12-24T05:30:51+00:00"
+    },
+    {
+      "id": "OBS-db_query_trace_share",
+      "kind": "trace",
+      "observation": "db_query_trace_share=4% from synthetic",
+      "interpretation": "Observation from request traces.",
+      "supports": [],
+      "contradicts": [
+        "query"
+      ],
+      "weight": 1.0,
+      "signal": "db_query_trace_share",
+      "source": "synthetic",
+      "observed_at": "2026-12-24T05:30:51+00:00"
+    },
+    {
+      "id": "OBS-loader_failures",
+      "kind": "metric",
+      "observation": "loader_failures=0count from synthetic",
+      "interpretation": "Observation from metrics.",
+      "supports": [],
+      "contradicts": [],
+      "weight": 1.0,
+      "signal": "loader_failures",
+      "source": "synthetic",
+      "observed_at": "2026-12-24T05:30:51+00:00"
+    },
+    {
+      "id": "OBS-http_5xx_rate",
+      "kind": "metric",
+      "observation": "http_5xx_rate=8.7% from synthetic",
+      "interpretation": "Observation from metrics.",
+      "supports": [],
+      "contradicts": [],
+      "weight": 1.0,
+      "signal": "http_5xx_rate",
+      "source": "synthetic",
+      "observed_at": "2026-12-24T05:30:51+00:00"
+    },
+    {
+      "id": "OBS-api_latency_p95",
+      "kind": "metric",
+      "observation": "api_latency_p95=4820ms from synthetic",
+      "interpretation": "Observation from metrics.",
+      "supports": [],
+      "contradicts": [],
+      "weight": 1.0,
+      "signal": "api_latency_p95",
+      "source": "synthetic",
+      "observed_at": "2026-12-24T05:30:51+00:00"
+    }
+  ],
+  "assessment": {
+    "scenario": "payment",
+    "outcome": "UNKNOWN",
+    "causes": [],
+    "reason": "The symptom is present but every listed cause is refuted.",
+    "symptom": {
+      "condition": "api_latency_p95 > 1000",
+      "state": "met",
+      "evidence": [
+        "synthetic api_latency_p95=4820ms age=0s"
+      ]
+    },
+    "hypotheses": [
+      {
+        "cause": "Connection pool exhaustion",
+        "status": "REFUTED",
+        "explanation": "Rejected: the request traces do not show this mechanism (pool_acquire_trace_share > 25 failed), although other signals may resemble it.",
+        "conditions": [
+          {
+            "condition": "pool_utilization > 85",
+            "state": "met",
+            "evidence": [
+              "synthetic pool_utilization=100% age=0s"
+            ]
+          },
+          {
+            "condition": "db_query_p95 < 250",
+            "state": "met",
+            "evidence": [
+              "synthetic db_query_p95=41ms age=0s"
+            ]
+          },
+          {
+            "condition": "pool_acquire_trace_share > 25",
+            "state": "failed",
+            "evidence": [
+              "synthetic pool_acquire_trace_share=5% age=0s"
+            ],
+            "family": "request traces"
+          }
+        ]
+      },
+      {
+        "cause": "Slow database queries",
+        "status": "REFUTED",
+        "explanation": "Rejected: db_query_p95 > 250 was not observed.",
+        "conditions": [
+          {
+            "condition": "db_query_p95 > 250",
+            "state": "failed",
+            "evidence": [
+              "synthetic db_query_p95=41ms age=0s"
+            ]
+          },
+          {
+            "condition": "db_query_trace_share > 25",
+            "state": "failed",
+            "evidence": [
+              "synthetic db_query_trace_share=4% age=0s"
+            ],
+            "family": "request traces"
+          }
+        ]
+      },
+      {
+        "cause": "Fraud provider degradation",
+        "status": "REFUTED",
+        "explanation": "Rejected: fraud_latency_p95 > 500 was not observed.",
+        "conditions": [
+          {
+            "condition": "fraud_latency_p95 > 500",
+            "state": "failed",
+            "evidence": [
+              "synthetic fraud_latency_p95=90ms age=0s"
+            ]
+          },
+          {
+            "condition": "fraud_trace_share > 25",
+            "state": "failed",
+            "evidence": [
+              "synthetic fraud_trace_share=3% age=0s"
+            ],
+            "family": "request traces"
+          }
+        ]
+      }
+    ],
+    "data_issues": [],
+    "data_quality": {
+      "required_conditions": 8,
+      "judgeable": 8,
+      "excluded_readings": 0
+    },
+    "missing_evidence": [],
+    "data": [
+      "synthetic"
+    ],
+    "confidence": "not scored; outcome reflects rule conditions, not a probability",
+    "next_step": "Investigate causes outside the listed set."
+  },
+  "agents": [
+    {
+      "agent": "Signal Detection",
+      "status": "COMPLETED",
+      "observations": "Symptom api_latency_p95 > 1000: met",
+      "evidence_refs": [],
+      "contradicting_refs": [],
+      "reasoning_summary": "Symptom condition evaluated on observations.",
+      "decision": null,
+      "next_step": "Investigate causes outside the listed set.",
+      "started_at": "2026-12-24T05:30:51.305242+00:00",
+      "duration_ms": 0.491,
+      "received": "9 observations",
+      "rejected": []
+    },
+    {
+      "agent": "Evidence Collection",
+      "status": "COMPLETED",
+      "observations": "9 records read, 0 withdrawn",
+      "evidence_refs": [
+        "OBS-db_query_p95",
+        "OBS-fraud_latency_p95",
+        "OBS-pool_utilization",
+        "OBS-pool_acquire_trace_share",
+        "OBS-fraud_trace_share",
+        "OBS-db_query_trace_share",
+        "OBS-loader_failures",
+        "OBS-http_5xx_rate",
+        "OBS-api_latency_p95"
+      ],
+      "contradicting_refs": [],
+      "reasoning_summary": "All available records are read.",
+      "decision": null,
+      "next_step": "Investigate causes outside the listed set.",
+      "started_at": "2026-12-24T05:30:51.305734+00:00",
+      "duration_ms": 0.618,
+      "received": "9 retained observations, 9 records including aliases",
+      "rejected": []
+    },
+    {
+      "agent": "Correlation",
+      "status": "COMPLETED",
+      "observations": "Connection pool exhaustion: REFUTED, Slow database queries: REFUTED, Fraud provider degradation: REFUTED",
+      "evidence_refs": [
+        "OBS-db_query_p95",
+        "OBS-fraud_latency_p95",
+        "OBS-pool_utilization",
+        "OBS-pool_acquire_trace_share",
+        "OBS-fraud_trace_share",
+        "OBS-db_query_trace_share",
+        "OBS-loader_failures",
+        "OBS-http_5xx_rate",
+        "OBS-api_latency_p95"
+      ],
+      "contradicting_refs": [
+        "OBS-db_query_p95",
+        "OBS-db_query_trace_share",
+        "OBS-fraud_latency_p95",
+        "OBS-fraud_trace_share",
+        "OBS-pool_acquire_trace_share"
+      ],
+      "reasoning_summary": "Each hypothesis checked for support and contradiction.",
+      "decision": null,
+      "next_step": "Investigate causes outside the listed set.",
+      "started_at": "2026-12-24T05:30:51.306352+00:00",
+      "duration_ms": 0.104,
+      "received": "9 evidence records",
+      "rejected": []
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "COMPLETED",
+      "observations": "No supported candidate",
+      "evidence_refs": [
+        "OBS-db_query_p95",
+        "OBS-fraud_latency_p95",
+        "OBS-pool_utilization",
+        "OBS-pool_acquire_trace_share",
+        "OBS-fraud_trace_share",
+        "OBS-db_query_trace_share",
+        "OBS-loader_failures",
+        "OBS-http_5xx_rate",
+        "OBS-api_latency_p95"
+      ],
+      "contradicting_refs": [],
+      "reasoning_summary": "Candidates are causes whose conditions are observed.",
+      "decision": null,
+      "next_step": "Investigate causes outside the listed set.",
+      "started_at": "2026-12-24T05:30:51.306454+00:00",
+      "duration_ms": 0.46,
+      "received": "9 observations, 3 hypotheses",
+      "rejected": [
+        "Connection pool exhaustion (condition failed)",
+        "Slow database queries (condition failed)",
+        "Fraud provider degradation (condition failed)"
+      ]
+    },
+    {
+      "agent": "Verification",
+      "status": "COMPLETED",
+      "observations": "UNKNOWN",
+      "evidence_refs": [
+        "OBS-db_query_p95",
+        "OBS-fraud_latency_p95",
+        "OBS-pool_utilization",
+        "OBS-pool_acquire_trace_share",
+        "OBS-fraud_trace_share",
+        "OBS-db_query_trace_share",
+        "OBS-loader_failures",
+        "OBS-http_5xx_rate",
+        "OBS-api_latency_p95"
+      ],
+      "contradicting_refs": [
+        "OBS-db_query_p95",
+        "OBS-db_query_trace_share",
+        "OBS-fraud_latency_p95",
+        "OBS-fraud_trace_share",
+        "OBS-pool_acquire_trace_share"
+      ],
+      "reasoning_summary": "The symptom is present but every listed cause is refuted.",
+      "decision": "UNKNOWN",
+      "next_step": "Investigate causes outside the listed set.",
+      "started_at": "2026-12-24T05:30:51.306914+00:00",
+      "duration_ms": 0.074,
+      "received": "assessment and ranked hypotheses",
+      "rejected": [
+        "Connection pool exhaustion (condition failed)",
+        "Slow database queries (condition failed)",
+        "Fraud provider degradation (condition failed)"
+      ]
+    }
+  ],
+  "agent_trace": [
+    {
+      "step": 1,
+      "agent": "Investigator",
+      "action": "READ_EVIDENCE",
+      "source_type": "metric",
+      "evidence_id": "OBS-db_query_p95",
+      "considered": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "without_prior_evidence": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "bears_on": [
+        "pool",
+        "query"
+      ],
+      "reason": "Read metric evidence bearing on pool, query. All 3 hypotheses remain under consideration; no earlier record bore on pool, query, fraud. Planner mode: deterministic_fallback. Offline policy prioritised direct and independent evidence; no external model was called."
+    },
+    {
+      "step": 2,
+      "agent": "Investigator",
+      "action": "READ_EVIDENCE",
+      "source_type": "metric",
+      "evidence_id": "OBS-fraud_latency_p95",
+      "considered": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "without_prior_evidence": [
+        "fraud"
+      ],
+      "bears_on": [
+        "fraud"
+      ],
+      "reason": "Read metric evidence bearing on fraud. All 3 hypotheses remain under consideration; no earlier record bore on fraud."
+    },
+    {
+      "step": 3,
+      "agent": "Investigator",
+      "action": "READ_EVIDENCE",
+      "source_type": "metric",
+      "evidence_id": "OBS-pool_utilization",
+      "considered": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "without_prior_evidence": [],
+      "bears_on": [
+        "pool"
+      ],
+      "reason": "Read metric evidence bearing on pool. All 3 hypotheses remain under consideration; each already had earlier evidence."
+    },
+    {
+      "step": 4,
+      "agent": "Investigator",
+      "action": "READ_EVIDENCE",
+      "source_type": "trace",
+      "evidence_id": "OBS-pool_acquire_trace_share",
+      "considered": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "without_prior_evidence": [],
+      "bears_on": [
+        "pool"
+      ],
+      "reason": "Read trace evidence bearing on pool. All 3 hypotheses remain under consideration; each already had earlier evidence."
+    },
+    {
+      "step": 5,
+      "agent": "Investigator",
+      "action": "READ_EVIDENCE",
+      "source_type": "trace",
+      "evidence_id": "OBS-fraud_trace_share",
+      "considered": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "without_prior_evidence": [],
+      "bears_on": [
+        "fraud"
+      ],
+      "reason": "Read trace evidence bearing on fraud. All 3 hypotheses remain under consideration; each already had earlier evidence."
+    },
+    {
+      "step": 6,
+      "agent": "Investigator",
+      "action": "READ_EVIDENCE",
+      "source_type": "trace",
+      "evidence_id": "OBS-db_query_trace_share",
+      "considered": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "without_prior_evidence": [],
+      "bears_on": [
+        "query"
+      ],
+      "reason": "Read trace evidence bearing on query. All 3 hypotheses remain under consideration; each already had earlier evidence."
+    },
+    {
+      "step": 7,
+      "agent": "Investigator",
+      "action": "READ_EVIDENCE",
+      "source_type": "metric",
+      "evidence_id": "OBS-loader_failures",
+      "considered": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "without_prior_evidence": [],
+      "bears_on": [],
+      "reason": "Read metric evidence bearing on no hypothesis. All 3 hypotheses remain under consideration; each already had earlier evidence."
+    },
+    {
+      "step": 8,
+      "agent": "Investigator",
+      "action": "READ_EVIDENCE",
+      "source_type": "metric",
+      "evidence_id": "OBS-http_5xx_rate",
+      "considered": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "without_prior_evidence": [],
+      "bears_on": [],
+      "reason": "Read metric evidence bearing on no hypothesis. All 3 hypotheses remain under consideration; each already had earlier evidence."
+    },
+    {
+      "step": 9,
+      "agent": "Investigator",
+      "action": "READ_EVIDENCE",
+      "source_type": "metric",
+      "evidence_id": "OBS-api_latency_p95",
+      "considered": [
+        "pool",
+        "query",
+        "fraud"
+      ],
+      "without_prior_evidence": [],
+      "bears_on": [],
+      "reason": "Read metric evidence bearing on no hypothesis. All 3 hypotheses remain under consideration; each already had earlier evidence."
+    },
+    {
+      "step": 10,
+      "agent": "Hypothesis",
+      "action": "RANK_HYPOTHESES",
+      "reason": "Compared 3 explanations against 9 evidence records."
+    },
+    {
+      "step": 11,
+      "agent": "Verifier",
+      "action": "UNKNOWN",
+      "reason": "The symptom is present but every listed cause is refuted."
+    }
+  ],
+  "next_step": "Investigate causes outside the listed set.",
+  "withdrawn_evidence": [],
+  "leading_hypothesis": null,
+  "causality_note": "Deployment and configuration records show timing and correlation. A verdict means the listed conditions hold; it does not establish that a change caused the incident.",
+  "time_basis": "Observation, change-event and agent times are this run's clock (UTC).",
+  "uncertainty": "Rule outcome on the listed causes. Any score is a heuristic, not a probability.",
+  "safety": {
+    "mode": "READ_ONLY",
+    "target_writes": 0,
+    "write_capable_tools": 0,
+    "external_connections": 0,
+    "note": "No target-system mutation path.",
+    "prometheus_requests": 0,
+    "connection_count_basis": "Request attempts, including failures"
+  },
+  "run_id": "RUN-54f983dbb342",
+  "as_of": 1798090251.3051531,
+  "adapter_issues": [],
+  "snapshot_of": null,
+  "created_at": "2026-12-24T05:30:51.307671+00:00",
+  "change_events": [
+    {
+      "service": "payment-api",
+      "type": "deployment",
+      "description": "synthetic later release",
+      "time": 1798090251.3051531,
+      "source": "synthetic"
+    }
+  ],
+  "agent_reports": [
+    {
+      "agent": "Alert Analysis",
+      "status": "COMPLETED",
+      "inputs": [
+        "api_latency_p95 > 1000"
+      ],
+      "evidence": [
+        "synthetic api_latency_p95=4820ms age=0s"
+      ],
+      "findings": [
+        "symptom met"
+      ],
+      "rejected": [],
+      "contradictions": [],
+      "missing": [],
+      "next_action": "Test the candidate causes.",
+      "started_at": "2026-12-24T05:30:51.307769+00:00",
+      "completed_at": "2026-12-24T05:30:51.307782+00:00",
+      "duration_ms": 0.015,
+      "summary": "COMPLETED: symptom met"
+    },
+    {
+      "agent": "Metrics Investigation",
+      "status": "COMPLETED",
+      "inputs": [
+        "pool_utilization > 85",
+        "db_query_p95 < 250",
+        "db_query_p95 > 250",
+        "fraud_latency_p95 > 500"
+      ],
+      "evidence": [
+        "synthetic pool_utilization=100% age=0s",
+        "synthetic db_query_p95=41ms age=0s",
+        "synthetic db_query_p95=41ms age=0s",
+        "synthetic fraud_latency_p95=90ms age=0s"
+      ],
+      "findings": [
+        "pool_utilization > 85: met",
+        "db_query_p95 < 250: met",
+        "db_query_p95 > 250: failed",
+        "fraud_latency_p95 > 500: failed"
+      ],
+      "rejected": [],
+      "contradictions": [],
+      "missing": [],
+      "next_action": "Investigate causes outside the listed set.",
+      "started_at": "2026-12-24T05:30:51.307797+00:00",
+      "completed_at": "2026-12-24T05:30:51.307840+00:00",
+      "duration_ms": 0.043,
+      "summary": "COMPLETED: pool_utilization > 85: met; db_query_p95 < 250: met"
+    },
+    {
+      "agent": "Service Dependency",
+      "status": "COMPLETED",
+      "inputs": [
+        "pool_acquire_trace_share > 25",
+        "db_query_trace_share > 25",
+        "fraud_trace_share > 25"
+      ],
+      "evidence": [
+        "synthetic pool_acquire_trace_share=5% age=0s",
+        "synthetic db_query_trace_share=4% age=0s",
+        "synthetic fraud_trace_share=3% age=0s"
+      ],
+      "findings": [
+        "pool_acquire_trace_share > 25: failed",
+        "db_query_trace_share > 25: failed",
+        "fraud_trace_share > 25: failed",
+        "configured (not measured) edge: web-checkout -> payment-api",
+        "configured (not measured) edge: payment-api -> orders-db",
+        "configured (not measured) edge: payment-api -> fraud-engine",
+        "configured (not measured) edge: orders-db -> notification-worker"
+      ],
+      "rejected": [],
+      "contradictions": [],
+      "missing": [],
+      "next_action": "Investigate causes outside the listed set.",
+      "started_at": "2026-12-24T05:30:51.307853+00:00",
+      "completed_at": "2026-12-24T05:30:51.307895+00:00",
+      "duration_ms": 0.042,
+      "summary": "COMPLETED: pool_acquire_trace_share > 25: failed; db_query_trace_share > 25: failed"
+    },
+    {
+      "agent": "Data Lineage",
+      "status": "UNAVAILABLE",
+      "inputs": [],
+      "evidence": [],
+      "findings": [],
+      "rejected": [],
+      "contradictions": [],
+      "missing": [],
+      "next_action": "Investigate causes outside the listed set.",
+      "started_at": "2026-12-24T05:30:51.307907+00:00",
+      "completed_at": "2026-12-24T05:30:51.307928+00:00",
+      "duration_ms": 0.023,
+      "summary": "UNAVAILABLE: no usable evidence"
+    },
+    {
+      "agent": "Deployment and Configuration",
+      "status": "COMPLETED",
+      "inputs": [
+        "1 change events"
+      ],
+      "evidence": [
+        "deployment from synthetic: synthetic later release"
+      ],
+      "findings": [],
+      "rejected": [
+        "deployment from synthetic: synthetic later release as trigger: not before the first breaching sample"
+      ],
+      "contradictions": [],
+      "missing": [],
+      "next_action": "Investigate causes outside the listed set.",
+      "timeline": [
+        {
+          "time": 1798090251.3051531,
+          "event": "deployment from synthetic: synthetic later release",
+          "relation": "not before the first breaching sample"
+        },
+        {
+          "time": 1798090251.3051531,
+          "event": "first breaching sample",
+          "relation": "true onset may be earlier"
+        }
+      ],
+      "started_at": "2026-12-24T05:30:51.307940+00:00",
+      "completed_at": "2026-12-24T05:30:51.307982+00:00",
+      "duration_ms": 0.044,
+      "summary": "COMPLETED: no usable evidence"
+    },
+    {
+      "agent": "Root Cause Verification",
+      "status": "COMPLETED",
+      "inputs": [
+        "Connection pool exhaustion",
+        "Slow database queries",
+        "Fraud provider degradation"
+      ],
+      "evidence": [],
+      "findings": [
+        "Connection pool exhaustion: REFUTED. Rejected: the request traces do not show this mechanism (pool_acquire_trace_share > 25 failed), although other signals may resemble it.",
+        "Slow database queries: REFUTED. Rejected: db_query_p95 > 250 was not observed.",
+        "Fraud provider degradation: REFUTED. Rejected: fraud_latency_p95 > 500 was not observed."
+      ],
+      "rejected": [
+        "Connection pool exhaustion",
+        "Slow database queries",
+        "Fraud provider degradation"
+      ],
+      "contradictions": [],
+      "missing": [],
+      "next_action": "Investigate causes outside the listed set.",
+      "data_issues": [],
+      "started_at": "2026-12-24T05:30:51.307994+00:00",
+      "completed_at": "2026-12-24T05:30:51.308027+00:00",
+      "duration_ms": 0.034,
+      "summary": "COMPLETED: Connection pool exhaustion: REFUTED. Rejected: the request traces do not show this mechanism (pool_acquire_trace_share > 25 failed), although other signals may resemble it.; Slow database queries: REFUTED. Rejected: db_query_p95 > 250 was not observed."
+    },
+    {
+      "agent": "Investigation Summary",
+      "status": "COMPLETED",
+      "inputs": [
+        "6 agent reports"
+      ],
+      "evidence": [],
+      "findings": [
+        "UNKNOWN: The symptom is present but every listed cause is refuted.",
+        "Not completed: Data Lineage"
+      ],
+      "rejected": [],
+      "contradictions": [],
+      "missing": [],
+      "next_action": "Investigate causes outside the listed set.",
+      "started_at": "2026-12-24T05:30:51.308038+00:00",
+      "completed_at": "2026-12-24T05:30:51.308055+00:00",
+      "duration_ms": 0.018,
+      "summary": "COMPLETED: UNKNOWN: The symptom is present but every listed cause is refuted.; Not completed: Data Lineage"
+    }
+  ],
+  "investigation_complete": false,
+  "evidence_sha256": "ffe0b37749e21e42ccb205461d9ab7b00005ff7edb8d6fe92078aeeb686252c4"
+}

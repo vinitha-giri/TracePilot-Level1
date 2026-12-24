@@ -1,0 +1,26 @@
+[
+  {
+    "time": "2026-12-23T10:01:00+00:00",
+    "component": "orders-loader",
+    "kind": "change",
+    "evidence_id": "EV-c791f2fa17dd4f"
+  },
+  {
+    "time": "2026-12-23T10:04:00+00:00",
+    "component": "orders-loader",
+    "kind": "metric",
+    "evidence_id": "EV-a8903188a223c5"
+  },
+  {
+    "time": "2026-12-23T10:05:00+00:00",
+    "component": "orders-loader",
+    "kind": "log",
+    "evidence_id": "EV-483bc5cce9b64a"
+  },
+  {
+    "time": "2026-12-23T10:06:00+00:00",
+    "component": "orders-loader",
+    "kind": "log",
+    "evidence_id": "EV-42b6ae7d47d2c0"
+  }
+]

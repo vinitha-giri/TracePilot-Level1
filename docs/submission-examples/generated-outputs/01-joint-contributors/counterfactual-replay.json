@@ -1,0 +1,80 @@
+{
+  "mode": "joint",
+  "matrix": [
+    [
+      120,
+      35
+    ],
+    [
+      85,
+      0
+    ]
+  ],
+  "attribution": {
+    "kind": "multiple",
+    "loss": 120,
+    "loss_shapley": {
+      "input": 35.0,
+      "filter": 85.0
+    },
+    "interaction_loss": 0,
+    "interaction": "additive",
+    "marginal_losses": {
+      "input": [
+        35,
+        35
+      ],
+      "filter": [
+        85,
+        85
+      ]
+    },
+    "order_ranges": {
+      "input": [
+        35,
+        35
+      ],
+      "filter": [
+        85,
+        85
+      ]
+    },
+    "contributors": [
+      "input",
+      "filter"
+    ],
+    "protective": [],
+    "reversing": [],
+    "uncertainty": "order_invariant",
+    "statistical_interval": null,
+    "scope": "conditional_filter_replay"
+  },
+  "field": "region",
+  "counts": {
+    "IN": 85,
+    "SGP": 35
+  },
+  "previous_counts": {
+    "IN": 85,
+    "SG": 35
+  },
+  "previous_rows": 120,
+  "rows": 120,
+  "previous": [
+    "IN",
+    "SG"
+  ],
+  "current": [
+    "SG",
+    "IND"
+  ],
+  "before": 85,
+  "after": 0,
+  "at": "2026-12-17T11:46:00Z",
+  "evidence_ids": [
+    "E-4e05daf00d4b",
+    "E-2bb19a4161cd",
+    "E-4b60db0cd5c4",
+    "E-1e92e4b6ab29"
+  ]
+}

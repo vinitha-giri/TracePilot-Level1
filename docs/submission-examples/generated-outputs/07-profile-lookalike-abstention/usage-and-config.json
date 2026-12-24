@@ -1,0 +1,21 @@
+{
+  "mode": "offline_rules",
+  "execution": "offline_rules",
+  "tool_calls": 0,
+  "evidence_records": 9,
+  "model_calls": 0,
+  "provider_attempts": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "external_connections": 0,
+  "target_writes": 0,
+  "measured_runtime": {
+    "wall_ms": 3.185,
+    "cpu_ms": 0.0,
+    "cpu_pct_single_core": 0.0,
+    "peak_python_kib": 39.1,
+    "rss_before_mib": 32.92,
+    "rss_after_mib": 32.93
+  }
+}

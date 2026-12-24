@@ -1,0 +1,12 @@
+{
+  "scenario_generator": "tracepilot.lab.Lab (separate producer process/object)",
+  "case": "joint",
+  "seed": 17,
+  "alert_time_utc": "2026-12-17T12:00:00Z",
+  "vary_identifiers_and_values": false,
+  "tool_budget": 5,
+  "planner_mode": "offline",
+  "provider_attempts_authorized": 0,
+  "replay_enabled": true,
+  "note": "Fault/case label is stored ONLY in this reproduction config; the investigator receives only public_input."
+}

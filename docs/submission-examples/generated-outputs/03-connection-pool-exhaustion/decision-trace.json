@@ -1,0 +1,110 @@
+[
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 1,
+    "stage": "alert",
+    "detail": "analytics \u00b7 delivery delay seconds 20.00",
+    "at": "2026-12-24T05:30:51.233967+00:00",
+    "elapsed_ms": 0.1
+  },
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 2,
+    "stage": "read",
+    "detail": "metrics \u00b7 8 retained observations",
+    "at": "2026-12-24T05:30:51.234761+00:00",
+    "elapsed_ms": 0.89,
+    "source": "metrics",
+    "reads": 1
+  },
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 3,
+    "stage": "signal",
+    "detail": "Direct target measurement \u00b7 20.00",
+    "at": "2026-12-24T05:30:51.234903+00:00",
+    "elapsed_ms": 1.028
+  },
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 4,
+    "stage": "dependencies",
+    "detail": "lineage \u00b7 8 retained observations",
+    "at": "2026-12-24T05:30:51.235321+00:00",
+    "elapsed_ms": 1.449,
+    "source": "lineage",
+    "reads": 2
+  },
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 5,
+    "stage": "hypotheses",
+    "detail": "Trace the target batch backwards through observed waits and outcomes.",
+    "at": "2026-12-24T05:30:51.235383+00:00",
+    "elapsed_ms": 1.507,
+    "ranking": [
+      "dependency",
+      "capacity",
+      "configuration",
+      "contract"
+    ],
+    "selection": "policy",
+    "source": "runs"
+  },
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 6,
+    "stage": "read",
+    "detail": "runs \u00b7 72 retained observations",
+    "at": "2026-12-24T05:30:51.239441+00:00",
+    "elapsed_ms": 5.574,
+    "source": "runs",
+    "reads": 3
+  },
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 7,
+    "stage": "revision",
+    "detail": "Check the failing operation against its capacity, request or write counters.",
+    "at": "2026-12-24T05:30:51.240047+00:00",
+    "elapsed_ms": 6.173,
+    "ranking": [
+      "capacity",
+      "contract",
+      "cpu_saturation",
+      "pool_exhaustion",
+      "connection_failure"
+    ],
+    "selection": "policy",
+    "source": "resources"
+  },
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 8,
+    "stage": "read",
+    "detail": "resources \u00b7 1 retained observations",
+    "at": "2026-12-24T05:30:51.242112+00:00",
+    "elapsed_ms": 8.24,
+    "source": "resources",
+    "reads": 4
+  },
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 9,
+    "stage": "verification",
+    "detail": "incident \u00b7 single",
+    "at": "2026-12-24T05:30:51.244235+00:00",
+    "elapsed_ms": 10.364
+  },
+  {
+    "run_id": "1db6842ee62936d6",
+    "sequence": 10,
+    "stage": "diagnosis",
+    "detail": "warehouse \u00b7 all 16 leases held past the 1,500 ms checkout deadline.",
+    "at": "2026-12-24T05:30:51.248040+00:00",
+    "elapsed_ms": 14.171,
+    "reads": 4,
+    "execution": "offline_rules",
+    "provider_attempts": 0
+  }
+]

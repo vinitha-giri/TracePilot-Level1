@@ -1,0 +1,3767 @@
+{
+  "runs": {
+    "report": {
+      "alert": {
+        "target": "analytics",
+        "at": "2027-01-05T09:01:20Z",
+        "window_start": "2027-01-05T09:01:10Z",
+        "metric": "delivery_delay_seconds",
+        "observed": 20,
+        "threshold": 10,
+        "comparator": ">="
+      },
+      "verdict": "incident",
+      "domain": "Monitoring",
+      "severity": "high",
+      "finding": {
+        "statement": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10\u201309:01:20 UTC.",
+        "evidence_ids": [
+          "alert",
+          "E-6fe414b89b8b"
+        ]
+      },
+      "diagnosis": {
+        "kind": "insufficient",
+        "causes": [],
+        "evidence_ids": []
+      },
+      "confidence": "unresolved",
+      "root_cause": null,
+      "chain": [
+        {
+          "statement": "2 earlier direct readings in the signal window also breached the objective.",
+          "evidence_ids": [
+            "E-fb6e212faabd",
+            "E-8c3d86157b93"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "missing": [
+        "Get an unbroken batch trace with matching IDs, counts and time-valid links."
+      ],
+      "actions": [
+        {
+          "tool": "metrics",
+          "purpose": "Compare the alert with independently recorded target counters.",
+          "result": "8 retained records"
+        },
+        {
+          "tool": "lineage",
+          "purpose": "Establish dependency links valid during the affected batch.",
+          "result": "8 retained records"
+        },
+        {
+          "tool": "resources",
+          "purpose": "Check the failing operation against its capacity, request or write counters.",
+          "result": "1 retained records"
+        }
+      ],
+      "episodes": [],
+      "throughput": [],
+      "hypotheses": [
+        {
+          "hypothesis_id": "dependency",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "capacity",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "configuration",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "contract",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        }
+      ],
+      "safety": {
+        "mode": "read_only",
+        "remediation": "disabled",
+        "human_approval_required": true
+      },
+      "confidence_detail": {
+        "incident": {
+          "level": "high",
+          "reason": "Direct target measurement compared with the service objective.",
+          "evidence_ids": [
+            "alert",
+            "E-6fe414b89b8b"
+          ],
+          "needed": []
+        },
+        "root_cause": {
+          "level": "unresolved",
+          "reason": "A unique cause has not been established.",
+          "evidence_ids": [],
+          "needed": [
+            "Get an unbroken batch trace with matching IDs, counts and time-valid links."
+          ]
+        },
+        "factors": []
+      },
+      "evidence": [
+        {
+          "source": "alert",
+          "record": {
+            "target": "analytics",
+            "at": "2027-01-05T09:01:20Z",
+            "window_start": "2027-01-05T09:01:10Z",
+            "metric": "delivery_delay_seconds",
+            "observed": 20,
+            "threshold": 10,
+            "comparator": ">=",
+            "id": "alert",
+            "component": "analytics"
+          }
+        },
+        {
+          "source": "metrics",
+          "record": {
+            "id": "E-fb6e212faabd",
+            "at": "2027-01-05T09:01:10Z",
+            "component": "analytics",
+            "last_write_utc": "2027-01-05T09:01:00Z",
+            "batch": "B-2db958ae6827",
+            "delivered": 0,
+            "expected": 108
+          }
+        },
+        {
+          "source": "metrics",
+          "record": {
+            "id": "E-8c3d86157b93",
+            "at": "2027-01-05T09:01:15Z",
+            "component": "analytics",
+            "last_write_utc": "2027-01-05T09:01:00Z",
+            "batch": "B-d32c58bbadcc",
+            "delivered": 0,
+            "expected": 108
+          }
+        },
+        {
+          "source": "metrics",
+          "record": {
+            "id": "E-6fe414b89b8b",
+            "at": "2027-01-05T09:01:20Z",
+            "component": "analytics",
+            "last_write_utc": "2027-01-05T09:01:00Z",
+            "batch": "B-dedf0440a100",
+            "delivered": 0,
+            "expected": 108
+          }
+        }
+      ]
+    },
+    "usage": {
+      "mode": "withdrawal",
+      "execution": "reverification",
+      "decisions": [],
+      "proposal_review": null,
+      "tool_calls": 0,
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "accepted_choices": 0,
+      "total_tokens": 0,
+      "replay_enabled": true
+    },
+    "experiment": null,
+    "verdict": "incident",
+    "domain": "Monitoring",
+    "confidence": "unresolved",
+    "cause": null,
+    "missing": [
+      "Get an unbroken batch trace with matching IDs, counts and time-valid links."
+    ],
+    "finding": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10\u201309:01:20 UTC.",
+    "replay": null,
+    "diagnosis": {
+      "kind": "insufficient",
+      "causes": [],
+      "evidence_ids": []
+    },
+    "observations": {
+      "metrics": [
+        {
+          "id": "E-a4a53020b95d",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:00:45Z",
+          "batch": "B-f86b1f0b0c2b",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-8f0151c1121f",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:00:50Z",
+          "batch": "B-4cd8b056a8f8",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-143f7d4de6e3",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:00:55Z",
+          "batch": "B-e39fb4948ad5",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-6dcb82c9e599",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-9706055429ce",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-0b912d9101ce",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-c4b0343f9cfe",
+          "delivered": 0,
+          "expected": 108
+        },
+        {
+          "id": "E-fb6e212faabd",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-2db958ae6827",
+          "delivered": 0,
+          "expected": 108
+        },
+        {
+          "id": "E-8c3d86157b93",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-d32c58bbadcc",
+          "delivered": 0,
+          "expected": 108
+        },
+        {
+          "id": "E-6fe414b89b8b",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-dedf0440a100",
+          "delivered": 0,
+          "expected": 108
+        }
+      ],
+      "lineage": [
+        {
+          "id": "E-061816a3e976",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "warehouse",
+          "downstream": "analytics"
+        },
+        {
+          "id": "E-1a933bfbc338",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "ingestion",
+          "downstream": "transform"
+        },
+        {
+          "id": "E-58be8ecb18a4",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "uplink",
+          "downstream": "ingestion"
+        },
+        {
+          "id": "E-73cea08d13ee",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "carrier_api",
+          "downstream": "ingestion"
+        },
+        {
+          "id": "E-9101e8359307",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "identity",
+          "downstream": "ingestion"
+        },
+        {
+          "id": "E-b4edcf49656e",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "transform",
+          "downstream": "workers"
+        },
+        {
+          "id": "E-e475dc054cb6",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "workers",
+          "downstream": "warehouse"
+        },
+        {
+          "id": "E-fcdc30d7ec43",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "registry",
+          "downstream": "ingestion"
+        }
+      ],
+      "resources": [
+        {
+          "id": "E-890df4009615",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "warehouse",
+          "batch": "B-dedf0440a100",
+          "committed": 0,
+          "connect_errors": 0,
+          "deadline_ms": 1500,
+          "leased": 16,
+          "pool_size": 16,
+          "rejected": 0,
+          "requested": 108,
+          "sessions_free": 29,
+          "wait_ms": 2000
+        }
+      ]
+    }
+  },
+  "lineage": {
+    "report": {
+      "alert": {
+        "target": "analytics",
+        "at": "2027-01-05T09:01:20Z",
+        "window_start": "2027-01-05T09:01:10Z",
+        "metric": "delivery_delay_seconds",
+        "observed": 20,
+        "threshold": 10,
+        "comparator": ">="
+      },
+      "verdict": "incident",
+      "domain": "Monitoring",
+      "severity": "high",
+      "finding": {
+        "statement": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10\u201309:01:20 UTC.",
+        "evidence_ids": [
+          "alert",
+          "E-6fe414b89b8b"
+        ]
+      },
+      "diagnosis": {
+        "kind": "insufficient",
+        "causes": [],
+        "evidence_ids": []
+      },
+      "confidence": "unresolved",
+      "root_cause": null,
+      "chain": [
+        {
+          "statement": "2 earlier direct readings in the signal window also breached the objective.",
+          "evidence_ids": [
+            "E-fb6e212faabd",
+            "E-8c3d86157b93"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "missing": [
+        "Get an unbroken batch trace with matching IDs, counts and time-valid links."
+      ],
+      "actions": [
+        {
+          "tool": "metrics",
+          "purpose": "Compare the alert with independently recorded target counters.",
+          "result": "8 retained records"
+        },
+        {
+          "tool": "runs",
+          "purpose": "Trace the target batch backwards through observed waits and outcomes.",
+          "result": "72 retained records"
+        },
+        {
+          "tool": "resources",
+          "purpose": "Check the failing operation against its capacity, request or write counters.",
+          "result": "1 retained records"
+        }
+      ],
+      "episodes": [],
+      "throughput": [],
+      "hypotheses": [
+        {
+          "hypothesis_id": "dependency",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "capacity",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "configuration",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "contract",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        }
+      ],
+      "safety": {
+        "mode": "read_only",
+        "remediation": "disabled",
+        "human_approval_required": true
+      },
+      "confidence_detail": {
+        "incident": {
+          "level": "high",
+          "reason": "Direct target measurement compared with the service objective.",
+          "evidence_ids": [
+            "alert",
+            "E-6fe414b89b8b"
+          ],
+          "needed": []
+        },
+        "root_cause": {
+          "level": "unresolved",
+          "reason": "A unique cause has not been established.",
+          "evidence_ids": [],
+          "needed": [
+            "Get an unbroken batch trace with matching IDs, counts and time-valid links."
+          ]
+        },
+        "factors": []
+      },
+      "evidence": [
+        {
+          "source": "alert",
+          "record": {
+            "target": "analytics",
+            "at": "2027-01-05T09:01:20Z",
+            "window_start": "2027-01-05T09:01:10Z",
+            "metric": "delivery_delay_seconds",
+            "observed": 20,
+            "threshold": 10,
+            "comparator": ">=",
+            "id": "alert",
+            "component": "analytics"
+          }
+        },
+        {
+          "source": "metrics",
+          "record": {
+            "id": "E-fb6e212faabd",
+            "at": "2027-01-05T09:01:10Z",
+            "component": "analytics",
+            "last_write_utc": "2027-01-05T09:01:00Z",
+            "batch": "B-2db958ae6827",
+            "delivered": 0,
+            "expected": 108
+          }
+        },
+        {
+          "source": "metrics",
+          "record": {
+            "id": "E-8c3d86157b93",
+            "at": "2027-01-05T09:01:15Z",
+            "component": "analytics",
+            "last_write_utc": "2027-01-05T09:01:00Z",
+            "batch": "B-d32c58bbadcc",
+            "delivered": 0,
+            "expected": 108
+          }
+        },
+        {
+          "source": "metrics",
+          "record": {
+            "id": "E-6fe414b89b8b",
+            "at": "2027-01-05T09:01:20Z",
+            "component": "analytics",
+            "last_write_utc": "2027-01-05T09:01:00Z",
+            "batch": "B-dedf0440a100",
+            "delivered": 0,
+            "expected": 108
+          }
+        }
+      ]
+    },
+    "usage": {
+      "mode": "withdrawal",
+      "execution": "reverification",
+      "decisions": [],
+      "proposal_review": null,
+      "tool_calls": 0,
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "accepted_choices": 0,
+      "total_tokens": 0,
+      "replay_enabled": true
+    },
+    "experiment": null,
+    "verdict": "incident",
+    "domain": "Monitoring",
+    "confidence": "unresolved",
+    "cause": null,
+    "missing": [
+      "Get an unbroken batch trace with matching IDs, counts and time-valid links."
+    ],
+    "finding": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10\u201309:01:20 UTC.",
+    "replay": null,
+    "diagnosis": {
+      "kind": "insufficient",
+      "causes": [],
+      "evidence_ids": []
+    },
+    "observations": {
+      "metrics": [
+        {
+          "id": "E-a4a53020b95d",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:00:45Z",
+          "batch": "B-f86b1f0b0c2b",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-8f0151c1121f",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:00:50Z",
+          "batch": "B-4cd8b056a8f8",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-143f7d4de6e3",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:00:55Z",
+          "batch": "B-e39fb4948ad5",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-6dcb82c9e599",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-9706055429ce",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-0b912d9101ce",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-c4b0343f9cfe",
+          "delivered": 0,
+          "expected": 108
+        },
+        {
+          "id": "E-fb6e212faabd",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-2db958ae6827",
+          "delivered": 0,
+          "expected": 108
+        },
+        {
+          "id": "E-8c3d86157b93",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-d32c58bbadcc",
+          "delivered": 0,
+          "expected": 108
+        },
+        {
+          "id": "E-6fe414b89b8b",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-dedf0440a100",
+          "delivered": 0,
+          "expected": 108
+        }
+      ],
+      "runs": [
+        {
+          "id": "E-193742e27fd9",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "identity",
+          "rows_in": 182,
+          "rows_out": 182,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-366b2648d80f",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3b8ea4a2f656",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "uplink",
+          "rows_in": 182,
+          "rows_out": 182,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-48aa928e45e7",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-875e59b54e5c",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b1e0b3409eb4",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 45,
+              "SG": 63
+            }
+          },
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b1ff9107a27d",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-c3df2532f61b",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "carrier_api",
+          "rows_in": 182,
+          "rows_out": 182,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-e4a203f64db9",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-42719a624a06",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "uplink",
+          "rows_in": 176,
+          "rows_out": 176,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7e94fefc266c",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "identity",
+          "rows_in": 176,
+          "rows_out": 176,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-9cc44bc0c208",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a5d0152916a1",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-aa6d4dad5a8f",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-bf5f5133ff53",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d49207e80150",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "carrier_api",
+          "rows_in": 176,
+          "rows_out": 176,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-e370d0df75b4",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 71,
+              "SG": 37
+            }
+          },
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-fd7d316be2dc",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-4d16a89516b1",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-5488f865cb55",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "uplink",
+          "rows_in": 199,
+          "rows_out": 199,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-6d59375997ae",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "identity",
+          "rows_in": 199,
+          "rows_out": 199,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-8c31f0db0638",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a0eadf2e763f",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a604b0725435",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-c8b56b6d888a",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 26,
+              "SG": 82
+            }
+          },
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-ef1e722cd7a8",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-fb2b13e6548c",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "carrier_api",
+          "rows_in": 199,
+          "rows_out": 199,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-030d741e2420",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 71,
+              "SG": 37
+            }
+          },
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-25850ce7c44d",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-2ec5716afd3a",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "identity",
+          "rows_in": 180,
+          "rows_out": 180,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-5a0732d57817",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-655ee45b3492",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "carrier_api",
+          "rows_in": 180,
+          "rows_out": 180,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-66969221f96a",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-66b1eddb58d7",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-6d907c3e4859",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-f7e32c4a5a92",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "uplink",
+          "rows_in": 180,
+          "rows_out": 180,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-4881a8aa67b7",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-546a786b062e",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "carrier_api",
+          "rows_in": 195,
+          "rows_out": 195,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-73796b9d1a78",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-78997aa6901c",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "identity",
+          "rows_in": 195,
+          "rows_out": 195,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7a2cbfa7c03c",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 57,
+              "SG": 51
+            }
+          },
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7f41764318ca",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "uplink",
+          "rows_in": 195,
+          "rows_out": 195,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d380fea396d1",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d9a8ee0c5a86",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-f233c621c1c2",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-00c63c325a6e",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "uplink",
+          "rows_in": 204,
+          "rows_out": 204,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-2f07583d8058",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "identity",
+          "rows_in": 204,
+          "rows_out": 204,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-431537a1e5f6",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-2db958ae6827",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-6acd09b2880a",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-750760108439",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "carrier_api",
+          "rows_in": 204,
+          "rows_out": 204,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-9395cf4e72e7",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 90,
+              "SG": 18
+            }
+          },
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-94880218573d",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d71d45f101a3",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-fab5b672c55d",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-30bde48666d8",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3ca69adcc2d8",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-4325d16813f7",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "uplink",
+          "rows_in": 178,
+          "rows_out": 178,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-6e01b59620af",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "identity",
+          "rows_in": 178,
+          "rows_out": 178,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7ea2ea3c3bd1",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-840a9108c1c5",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "carrier_api",
+          "rows_in": 178,
+          "rows_out": 178,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-aa0b77b42ee4",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 81,
+              "SG": 27
+            }
+          },
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-c0a1447859f1",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d61ef2bf8394",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-06e7bfa6de2b",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-1c530239261c",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3542c508a567",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "carrier_api",
+          "rows_in": 174,
+          "rows_out": 174,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3fa1397e30f9",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "uplink",
+          "rows_in": 174,
+          "rows_out": 174,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-80177c992779",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-dedf0440a100",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-91aa8417e9da",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 26,
+              "SG": 82
+            }
+          },
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a00aa78461ad",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b204bc6e5421",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b9e237858b9c",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "identity",
+          "rows_in": 174,
+          "rows_out": 174,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        }
+      ],
+      "resources": [
+        {
+          "id": "E-890df4009615",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "warehouse",
+          "batch": "B-dedf0440a100",
+          "committed": 0,
+          "connect_errors": 0,
+          "deadline_ms": 1500,
+          "leased": 16,
+          "pool_size": 16,
+          "rejected": 0,
+          "requested": 108,
+          "sessions_free": 29,
+          "wait_ms": 2000
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "report": {
+      "alert": {
+        "target": "analytics",
+        "at": "2027-01-05T09:01:20Z",
+        "window_start": "2027-01-05T09:01:10Z",
+        "metric": "delivery_delay_seconds",
+        "observed": 20,
+        "threshold": 10,
+        "comparator": ">="
+      },
+      "verdict": "undetermined",
+      "domain": "Monitoring",
+      "severity": "unknown",
+      "finding": {
+        "statement": "Reported delivery delay seconds was 20 s.",
+        "evidence_ids": [
+          "alert"
+        ]
+      },
+      "diagnosis": {
+        "kind": "insufficient",
+        "causes": [],
+        "evidence_ids": []
+      },
+      "confidence": "unresolved",
+      "root_cause": null,
+      "chain": [],
+      "alternatives": [],
+      "missing": [
+        "Obtain a unique direct target measurement for the exact alert time."
+      ],
+      "actions": [
+        {
+          "tool": "lineage",
+          "purpose": "Establish dependency links valid during the affected batch.",
+          "result": "8 retained records"
+        },
+        {
+          "tool": "runs",
+          "purpose": "Trace the target batch backwards through observed waits and outcomes.",
+          "result": "72 retained records"
+        },
+        {
+          "tool": "resources",
+          "purpose": "Check the failing operation against its capacity, request or write counters.",
+          "result": "1 retained records"
+        }
+      ],
+      "episodes": [],
+      "throughput": [],
+      "hypotheses": [],
+      "safety": {
+        "mode": "read_only",
+        "remediation": "disabled",
+        "human_approval_required": true
+      },
+      "confidence_detail": {
+        "incident": {
+          "level": "unresolved",
+          "reason": "The available readings cannot resolve this signal.",
+          "evidence_ids": [
+            "alert"
+          ],
+          "needed": [
+            "Obtain a unique direct target measurement for the exact alert time."
+          ]
+        },
+        "root_cause": {
+          "level": "unresolved",
+          "reason": "A unique cause has not been established.",
+          "evidence_ids": [],
+          "needed": [
+            "Obtain a unique direct target measurement for the exact alert time."
+          ]
+        },
+        "factors": []
+      },
+      "evidence": [
+        {
+          "source": "alert",
+          "record": {
+            "target": "analytics",
+            "at": "2027-01-05T09:01:20Z",
+            "window_start": "2027-01-05T09:01:10Z",
+            "metric": "delivery_delay_seconds",
+            "observed": 20,
+            "threshold": 10,
+            "comparator": ">=",
+            "id": "alert",
+            "component": "analytics"
+          }
+        }
+      ]
+    },
+    "usage": {
+      "mode": "withdrawal",
+      "execution": "reverification",
+      "decisions": [],
+      "proposal_review": null,
+      "tool_calls": 0,
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "accepted_choices": 0,
+      "total_tokens": 0,
+      "replay_enabled": true
+    },
+    "experiment": null,
+    "verdict": "undetermined",
+    "domain": "Monitoring",
+    "confidence": "unresolved",
+    "cause": null,
+    "missing": [
+      "Obtain a unique direct target measurement for the exact alert time."
+    ],
+    "finding": "Reported delivery delay seconds was 20 s.",
+    "replay": null,
+    "diagnosis": {
+      "kind": "insufficient",
+      "causes": [],
+      "evidence_ids": []
+    },
+    "observations": {
+      "lineage": [
+        {
+          "id": "E-061816a3e976",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "warehouse",
+          "downstream": "analytics"
+        },
+        {
+          "id": "E-1a933bfbc338",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "ingestion",
+          "downstream": "transform"
+        },
+        {
+          "id": "E-58be8ecb18a4",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "uplink",
+          "downstream": "ingestion"
+        },
+        {
+          "id": "E-73cea08d13ee",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "carrier_api",
+          "downstream": "ingestion"
+        },
+        {
+          "id": "E-9101e8359307",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "identity",
+          "downstream": "ingestion"
+        },
+        {
+          "id": "E-b4edcf49656e",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "transform",
+          "downstream": "workers"
+        },
+        {
+          "id": "E-e475dc054cb6",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "workers",
+          "downstream": "warehouse"
+        },
+        {
+          "id": "E-fcdc30d7ec43",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "registry",
+          "downstream": "ingestion"
+        }
+      ],
+      "runs": [
+        {
+          "id": "E-193742e27fd9",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "identity",
+          "rows_in": 182,
+          "rows_out": 182,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-366b2648d80f",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3b8ea4a2f656",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "uplink",
+          "rows_in": 182,
+          "rows_out": 182,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-48aa928e45e7",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-875e59b54e5c",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b1e0b3409eb4",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 45,
+              "SG": 63
+            }
+          },
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b1ff9107a27d",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-c3df2532f61b",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "carrier_api",
+          "rows_in": 182,
+          "rows_out": 182,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-e4a203f64db9",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-42719a624a06",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "uplink",
+          "rows_in": 176,
+          "rows_out": 176,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7e94fefc266c",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "identity",
+          "rows_in": 176,
+          "rows_out": 176,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-9cc44bc0c208",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a5d0152916a1",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-aa6d4dad5a8f",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-bf5f5133ff53",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d49207e80150",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "carrier_api",
+          "rows_in": 176,
+          "rows_out": 176,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-e370d0df75b4",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 71,
+              "SG": 37
+            }
+          },
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-fd7d316be2dc",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-4d16a89516b1",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-5488f865cb55",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "uplink",
+          "rows_in": 199,
+          "rows_out": 199,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-6d59375997ae",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "identity",
+          "rows_in": 199,
+          "rows_out": 199,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-8c31f0db0638",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a0eadf2e763f",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a604b0725435",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-c8b56b6d888a",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 26,
+              "SG": 82
+            }
+          },
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-ef1e722cd7a8",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-fb2b13e6548c",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "carrier_api",
+          "rows_in": 199,
+          "rows_out": 199,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-030d741e2420",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 71,
+              "SG": 37
+            }
+          },
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-25850ce7c44d",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-2ec5716afd3a",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "identity",
+          "rows_in": 180,
+          "rows_out": 180,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-5a0732d57817",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-655ee45b3492",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "carrier_api",
+          "rows_in": 180,
+          "rows_out": 180,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-66969221f96a",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-66b1eddb58d7",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-6d907c3e4859",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-f7e32c4a5a92",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "uplink",
+          "rows_in": 180,
+          "rows_out": 180,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-4881a8aa67b7",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-546a786b062e",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "carrier_api",
+          "rows_in": 195,
+          "rows_out": 195,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-73796b9d1a78",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-78997aa6901c",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "identity",
+          "rows_in": 195,
+          "rows_out": 195,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7a2cbfa7c03c",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 57,
+              "SG": 51
+            }
+          },
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7f41764318ca",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "uplink",
+          "rows_in": 195,
+          "rows_out": 195,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d380fea396d1",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d9a8ee0c5a86",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-f233c621c1c2",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-00c63c325a6e",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "uplink",
+          "rows_in": 204,
+          "rows_out": 204,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-2f07583d8058",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "identity",
+          "rows_in": 204,
+          "rows_out": 204,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-431537a1e5f6",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-2db958ae6827",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-6acd09b2880a",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-750760108439",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "carrier_api",
+          "rows_in": 204,
+          "rows_out": 204,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-9395cf4e72e7",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 90,
+              "SG": 18
+            }
+          },
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-94880218573d",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d71d45f101a3",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-fab5b672c55d",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-30bde48666d8",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3ca69adcc2d8",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-4325d16813f7",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "uplink",
+          "rows_in": 178,
+          "rows_out": 178,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-6e01b59620af",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "identity",
+          "rows_in": 178,
+          "rows_out": 178,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7ea2ea3c3bd1",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-840a9108c1c5",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "carrier_api",
+          "rows_in": 178,
+          "rows_out": 178,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-aa0b77b42ee4",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 81,
+              "SG": 27
+            }
+          },
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-c0a1447859f1",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d61ef2bf8394",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-06e7bfa6de2b",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-1c530239261c",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3542c508a567",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "carrier_api",
+          "rows_in": 174,
+          "rows_out": 174,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3fa1397e30f9",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "uplink",
+          "rows_in": 174,
+          "rows_out": 174,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-80177c992779",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-dedf0440a100",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-91aa8417e9da",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 26,
+              "SG": 82
+            }
+          },
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a00aa78461ad",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b204bc6e5421",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b9e237858b9c",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "identity",
+          "rows_in": 174,
+          "rows_out": 174,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        }
+      ],
+      "resources": [
+        {
+          "id": "E-890df4009615",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "warehouse",
+          "batch": "B-dedf0440a100",
+          "committed": 0,
+          "connect_errors": 0,
+          "deadline_ms": 1500,
+          "leased": 16,
+          "pool_size": 16,
+          "rejected": 0,
+          "requested": 108,
+          "sessions_free": 29,
+          "wait_ms": 2000
+        }
+      ]
+    }
+  },
+  "resources": {
+    "report": {
+      "alert": {
+        "target": "analytics",
+        "at": "2027-01-05T09:01:20Z",
+        "window_start": "2027-01-05T09:01:10Z",
+        "metric": "delivery_delay_seconds",
+        "observed": 20,
+        "threshold": 10,
+        "comparator": ">="
+      },
+      "verdict": "incident",
+      "domain": "Monitoring",
+      "severity": "high",
+      "finding": {
+        "statement": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10\u201309:01:20 UTC.",
+        "evidence_ids": [
+          "alert",
+          "E-6fe414b89b8b"
+        ]
+      },
+      "diagnosis": {
+        "kind": "insufficient",
+        "causes": [],
+        "evidence_ids": []
+      },
+      "confidence": "unresolved",
+      "root_cause": null,
+      "chain": [
+        {
+          "statement": "2 earlier direct readings in the signal window also breached the objective.",
+          "evidence_ids": [
+            "E-fb6e212faabd",
+            "E-8c3d86157b93"
+          ]
+        },
+        {
+          "statement": "Observed operation path \u00b7 warehouse \u2192 analytics.",
+          "evidence_ids": [
+            "E-06e7bfa6de2b",
+            "E-061816a3e976",
+            "E-80177c992779"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "hypothesis": "Only a monitor error",
+          "assessment": "weakened",
+          "evidence_ids": [
+            "E-6fe414b89b8b"
+          ]
+        }
+      ],
+      "missing": [
+        "Recover operation counters or versioned contracts and applied rules for warehouse. The trace alone cannot identify the mechanism."
+      ],
+      "actions": [
+        {
+          "tool": "metrics",
+          "purpose": "Compare the alert with independently recorded target counters.",
+          "result": "8 retained records"
+        },
+        {
+          "tool": "lineage",
+          "purpose": "Establish dependency links valid during the affected batch.",
+          "result": "8 retained records"
+        },
+        {
+          "tool": "runs",
+          "purpose": "Trace the target batch backwards through observed waits and outcomes.",
+          "result": "72 retained records"
+        }
+      ],
+      "episodes": [],
+      "throughput": [],
+      "hypotheses": [
+        {
+          "hypothesis_id": "capacity",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "contract",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "cpu_saturation",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "pool_exhaustion",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "connection_failure",
+          "assessment": "open",
+          "support": [],
+          "counterevidence": []
+        }
+      ],
+      "safety": {
+        "mode": "read_only",
+        "remediation": "disabled",
+        "human_approval_required": true
+      },
+      "confidence_detail": {
+        "incident": {
+          "level": "high",
+          "reason": "Direct target measurement compared with the service objective.",
+          "evidence_ids": [
+            "alert",
+            "E-6fe414b89b8b"
+          ],
+          "needed": []
+        },
+        "root_cause": {
+          "level": "unresolved",
+          "reason": "A unique cause has not been established.",
+          "evidence_ids": [],
+          "needed": [
+            "Recover operation counters or versioned contracts and applied rules for warehouse. The trace alone cannot identify the mechanism."
+          ]
+        },
+        "factors": []
+      },
+      "evidence": [
+        {
+          "source": "alert",
+          "record": {
+            "target": "analytics",
+            "at": "2027-01-05T09:01:20Z",
+            "window_start": "2027-01-05T09:01:10Z",
+            "metric": "delivery_delay_seconds",
+            "observed": 20,
+            "threshold": 10,
+            "comparator": ">=",
+            "id": "alert",
+            "component": "analytics"
+          }
+        },
+        {
+          "source": "metrics",
+          "record": {
+            "id": "E-fb6e212faabd",
+            "at": "2027-01-05T09:01:10Z",
+            "component": "analytics",
+            "last_write_utc": "2027-01-05T09:01:00Z",
+            "batch": "B-2db958ae6827",
+            "delivered": 0,
+            "expected": 108
+          }
+        },
+        {
+          "source": "metrics",
+          "record": {
+            "id": "E-8c3d86157b93",
+            "at": "2027-01-05T09:01:15Z",
+            "component": "analytics",
+            "last_write_utc": "2027-01-05T09:01:00Z",
+            "batch": "B-d32c58bbadcc",
+            "delivered": 0,
+            "expected": 108
+          }
+        },
+        {
+          "source": "metrics",
+          "record": {
+            "id": "E-6fe414b89b8b",
+            "at": "2027-01-05T09:01:20Z",
+            "component": "analytics",
+            "last_write_utc": "2027-01-05T09:01:00Z",
+            "batch": "B-dedf0440a100",
+            "delivered": 0,
+            "expected": 108
+          }
+        },
+        {
+          "source": "lineage",
+          "record": {
+            "id": "E-061816a3e976",
+            "at": "2027-01-05T09:00:00Z",
+            "component": "warehouse",
+            "downstream": "analytics"
+          }
+        },
+        {
+          "source": "runs",
+          "record": {
+            "id": "E-06e7bfa6de2b",
+            "at": "2027-01-05T09:01:20Z",
+            "component": "warehouse",
+            "rows_in": 108,
+            "rows_out": 0,
+            "expected_rows_out": 108,
+            "outcome": "failed",
+            "batch": "B-dedf0440a100",
+            "waiting_for": []
+          }
+        },
+        {
+          "source": "runs",
+          "record": {
+            "id": "E-80177c992779",
+            "at": "2027-01-05T09:01:20Z",
+            "component": "analytics",
+            "rows_in": 108,
+            "rows_out": 0,
+            "expected_rows_out": 108,
+            "outcome": "blocked",
+            "batch": "B-dedf0440a100",
+            "waiting_for": [
+              "warehouse"
+            ]
+          }
+        }
+      ]
+    },
+    "usage": {
+      "mode": "withdrawal",
+      "execution": "reverification",
+      "decisions": [],
+      "proposal_review": null,
+      "tool_calls": 0,
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "accepted_choices": 0,
+      "total_tokens": 0,
+      "replay_enabled": true
+    },
+    "experiment": null,
+    "verdict": "incident",
+    "domain": "Monitoring",
+    "confidence": "unresolved",
+    "cause": null,
+    "missing": [
+      "Recover operation counters or versioned contracts and applied rules for warehouse. The trace alone cannot identify the mechanism."
+    ],
+    "finding": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10\u201309:01:20 UTC.",
+    "replay": null,
+    "diagnosis": {
+      "kind": "insufficient",
+      "causes": [],
+      "evidence_ids": []
+    },
+    "observations": {
+      "metrics": [
+        {
+          "id": "E-a4a53020b95d",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:00:45Z",
+          "batch": "B-f86b1f0b0c2b",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-8f0151c1121f",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:00:50Z",
+          "batch": "B-4cd8b056a8f8",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-143f7d4de6e3",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:00:55Z",
+          "batch": "B-e39fb4948ad5",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-6dcb82c9e599",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-9706055429ce",
+          "delivered": 108,
+          "expected": 108
+        },
+        {
+          "id": "E-0b912d9101ce",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-c4b0343f9cfe",
+          "delivered": 0,
+          "expected": 108
+        },
+        {
+          "id": "E-fb6e212faabd",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-2db958ae6827",
+          "delivered": 0,
+          "expected": 108
+        },
+        {
+          "id": "E-8c3d86157b93",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-d32c58bbadcc",
+          "delivered": 0,
+          "expected": 108
+        },
+        {
+          "id": "E-6fe414b89b8b",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "analytics",
+          "last_write_utc": "2027-01-05T09:01:00Z",
+          "batch": "B-dedf0440a100",
+          "delivered": 0,
+          "expected": 108
+        }
+      ],
+      "lineage": [
+        {
+          "id": "E-061816a3e976",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "warehouse",
+          "downstream": "analytics"
+        },
+        {
+          "id": "E-1a933bfbc338",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "ingestion",
+          "downstream": "transform"
+        },
+        {
+          "id": "E-58be8ecb18a4",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "uplink",
+          "downstream": "ingestion"
+        },
+        {
+          "id": "E-73cea08d13ee",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "carrier_api",
+          "downstream": "ingestion"
+        },
+        {
+          "id": "E-9101e8359307",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "identity",
+          "downstream": "ingestion"
+        },
+        {
+          "id": "E-b4edcf49656e",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "transform",
+          "downstream": "workers"
+        },
+        {
+          "id": "E-e475dc054cb6",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "workers",
+          "downstream": "warehouse"
+        },
+        {
+          "id": "E-fcdc30d7ec43",
+          "at": "2027-01-05T09:00:00Z",
+          "component": "registry",
+          "downstream": "ingestion"
+        }
+      ],
+      "runs": [
+        {
+          "id": "E-193742e27fd9",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "identity",
+          "rows_in": 182,
+          "rows_out": 182,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-366b2648d80f",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3b8ea4a2f656",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "uplink",
+          "rows_in": 182,
+          "rows_out": 182,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-48aa928e45e7",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-875e59b54e5c",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b1e0b3409eb4",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 45,
+              "SG": 63
+            }
+          },
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b1ff9107a27d",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-c3df2532f61b",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "carrier_api",
+          "rows_in": 182,
+          "rows_out": 182,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-e4a203f64db9",
+          "at": "2027-01-05T09:00:45Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-f86b1f0b0c2b",
+          "waiting_for": []
+        },
+        {
+          "id": "E-42719a624a06",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "uplink",
+          "rows_in": 176,
+          "rows_out": 176,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7e94fefc266c",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "identity",
+          "rows_in": 176,
+          "rows_out": 176,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-9cc44bc0c208",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a5d0152916a1",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-aa6d4dad5a8f",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-bf5f5133ff53",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d49207e80150",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "carrier_api",
+          "rows_in": 176,
+          "rows_out": 176,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-e370d0df75b4",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 71,
+              "SG": 37
+            }
+          },
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-fd7d316be2dc",
+          "at": "2027-01-05T09:00:50Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-4cd8b056a8f8",
+          "waiting_for": []
+        },
+        {
+          "id": "E-4d16a89516b1",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-5488f865cb55",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "uplink",
+          "rows_in": 199,
+          "rows_out": 199,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-6d59375997ae",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "identity",
+          "rows_in": 199,
+          "rows_out": 199,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-8c31f0db0638",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a0eadf2e763f",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a604b0725435",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-c8b56b6d888a",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 26,
+              "SG": 82
+            }
+          },
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-ef1e722cd7a8",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-fb2b13e6548c",
+          "at": "2027-01-05T09:00:55Z",
+          "component": "carrier_api",
+          "rows_in": 199,
+          "rows_out": 199,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-e39fb4948ad5",
+          "waiting_for": []
+        },
+        {
+          "id": "E-030d741e2420",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 71,
+              "SG": 37
+            }
+          },
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-25850ce7c44d",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-2ec5716afd3a",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "identity",
+          "rows_in": 180,
+          "rows_out": 180,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-5a0732d57817",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-655ee45b3492",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "carrier_api",
+          "rows_in": 180,
+          "rows_out": 180,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-66969221f96a",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 108,
+          "expected_rows_out": 108,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-66b1eddb58d7",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-6d907c3e4859",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-f7e32c4a5a92",
+          "at": "2027-01-05T09:01:00Z",
+          "component": "uplink",
+          "rows_in": 180,
+          "rows_out": 180,
+          "outcome": "success",
+          "batch": "B-9706055429ce",
+          "waiting_for": []
+        },
+        {
+          "id": "E-4881a8aa67b7",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-546a786b062e",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "carrier_api",
+          "rows_in": 195,
+          "rows_out": 195,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-73796b9d1a78",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-78997aa6901c",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "identity",
+          "rows_in": 195,
+          "rows_out": 195,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7a2cbfa7c03c",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 57,
+              "SG": 51
+            }
+          },
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7f41764318ca",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "uplink",
+          "rows_in": 195,
+          "rows_out": 195,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d380fea396d1",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d9a8ee0c5a86",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-f233c621c1c2",
+          "at": "2027-01-05T09:01:05Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-c4b0343f9cfe",
+          "waiting_for": []
+        },
+        {
+          "id": "E-00c63c325a6e",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "uplink",
+          "rows_in": 204,
+          "rows_out": 204,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-2f07583d8058",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "identity",
+          "rows_in": 204,
+          "rows_out": 204,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-431537a1e5f6",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-2db958ae6827",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-6acd09b2880a",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-750760108439",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "carrier_api",
+          "rows_in": 204,
+          "rows_out": 204,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-9395cf4e72e7",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 90,
+              "SG": 18
+            }
+          },
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-94880218573d",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d71d45f101a3",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-fab5b672c55d",
+          "at": "2027-01-05T09:01:10Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-2db958ae6827",
+          "waiting_for": []
+        },
+        {
+          "id": "E-30bde48666d8",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3ca69adcc2d8",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-4325d16813f7",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "uplink",
+          "rows_in": 178,
+          "rows_out": 178,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-6e01b59620af",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "identity",
+          "rows_in": 178,
+          "rows_out": 178,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-7ea2ea3c3bd1",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-840a9108c1c5",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "carrier_api",
+          "rows_in": 178,
+          "rows_out": 178,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-aa0b77b42ee4",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 81,
+              "SG": 27
+            }
+          },
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-c0a1447859f1",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": []
+        },
+        {
+          "id": "E-d61ef2bf8394",
+          "at": "2027-01-05T09:01:15Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-d32c58bbadcc",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-06e7bfa6de2b",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "warehouse",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "failed",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-1c530239261c",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "workers",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3542c508a567",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "carrier_api",
+          "rows_in": 174,
+          "rows_out": 174,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-3fa1397e30f9",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "uplink",
+          "rows_in": 174,
+          "rows_out": 174,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-80177c992779",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "analytics",
+          "rows_in": 108,
+          "rows_out": 0,
+          "expected_rows_out": 108,
+          "outcome": "blocked",
+          "batch": "B-dedf0440a100",
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        {
+          "id": "E-91aa8417e9da",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "transform",
+          "rows_in": 108,
+          "rows_out": 108,
+          "outcome": "success",
+          "applied_filter": "261e98f0d2a8",
+          "dimensions": {
+            "region": {
+              "IN": 26,
+              "SG": 82
+            }
+          },
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-a00aa78461ad",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "ingestion",
+          "rows_in": 108,
+          "rows_out": 108,
+          "http_status": 200,
+          "outcome": "success",
+          "received_fields": [
+            "shipment_id",
+            "region"
+          ],
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b204bc6e5421",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "registry",
+          "rows_in": 1,
+          "rows_out": 1,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        },
+        {
+          "id": "E-b9e237858b9c",
+          "at": "2027-01-05T09:01:20Z",
+          "component": "identity",
+          "rows_in": 174,
+          "rows_out": 174,
+          "http_status": 200,
+          "outcome": "success",
+          "batch": "B-dedf0440a100",
+          "waiting_for": []
+        }
+      ]
+    }
+  }
+}

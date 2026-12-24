@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "origin": "Synthetic shipment lab (changing, offline)",
+  "alert": {
+    "at": "2026-12-17T12:00:00Z",
+    "target": "cargo_5970",
+    "metric": "reported_lag_minutes",
+    "observed": 15,
+    "threshold": 15,
+    "comparator": ">="
+  },
+  "verdict": "incident",
+  "domain": "Pipeline",
+  "severity": "medium",
+  "diagnosis": {
+    "statement": "Direct lag is 15 min. The last write was at 11:45 UTC. Supported factors: configuration, input_shift.",
+    "evidence_ids": [
+      "E-1c3f479906c7",
+      "alert",
+      "E-24d85280350f",
+      "E-8e99b00ef717",
+      "E-802c2c09fd2a",
+      "E-ebd239c94a5b",
+      "E-c1562d37c595",
+      "E-b27532d73cd2",
+      "E-780e4b6eab37"
+    ],
+    "verified": false
+  },
+  "confidence": {
+    "value": "unresolved",
+    "explanation": "Direct target watermark compared with the alert threshold. A unique cause has not been established."
+  },
+  "missing": [
+    "Confirm why the upstream values changed with the producer.",
+    "Link each period or concurrent component to target delivery before assigning one cause."
+  ],
+  "evidence": [
+    {
+      "id": "alert",
+      "source": "alert",
+      "kind": "alert",
+      "at": "2026-12-17T12:00:00Z",
+      "detail": "{\"at\": \"2026-12-17T12:00:00Z\", \"comparator\": \">=\", \"component\": \"cargo_5970\", \"id\": \"alert\", \"metric\": \"reported_lag_minutes\", \"observed\": 15, \"target\": \"cargo_5970\", \"threshold\": 15}"
+    },
+    {
+      "id": "E-1c3f479906c7",
+      "source": "metrics",
+      "kind": "metrics",
+      "at": "2026-12-17T12:00:00Z",
+      "detail": "{\"at\": \"2026-12-17T12:00:00Z\", \"component\": \"cargo_5970\", \"id\": \"E-1c3f479906c7\", \"last_write_utc\": \"2026-12-17T11:45:00Z\"}"
+    },
+    {
+      "id": "E-c1562d37c595",
+      "source": "lineage",
+      "kind": "lineage",
+      "at": "2026-12-17T11:45:00Z",
+      "detail": "{\"at\": \"2026-12-17T11:45:00Z\", \"component\": \"sort_5970\", \"downstream\": \"cargo_5970\", \"id\": \"E-c1562d37c595\"}"
+    },
+    {
+      "id": "E-24d85280350f",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2026-12-17T11:45:00Z",
+      "detail": "{\"applied_filter\": \"5c950e265daf\", \"at\": \"2026-12-17T11:45:00Z\", \"component\": \"sort_5970\", \"dimensions\": {\"region\": {\"AU\": 63, \"MY\": 163}}, \"id\": \"E-24d85280350f\", \"outcome\": \"success\", \"rows_in\": 226, \"rows_out\": 226}"
+    },
+    {
+      "id": "E-8e99b00ef717",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2026-12-17T11:46:00Z",
+      "detail": "{\"applied_filter\": \"dce4bbd39424\", \"at\": \"2026-12-17T11:46:00Z\", \"component\": \"sort_5970\", \"dimensions\": {\"region\": {\"AU\": 63, \"MY\": 163}}, \"id\": \"E-8e99b00ef717\", \"outcome\": \"success\", \"rows_in\": 226, \"rows_out\": 0}"
+    },
+    {
+      "id": "E-b27532d73cd2",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2026-12-17T11:53:00Z",
+      "detail": "{\"applied_filter\": \"5c950e265daf\", \"at\": \"2026-12-17T11:53:00Z\", \"component\": \"sort_5970\", \"dimensions\": {\"region\": {\"AUS\": 63, \"MYS\": 163}}, \"id\": \"E-b27532d73cd2\", \"outcome\": \"success\", \"rows_in\": 226, \"rows_out\": 0}"
+    },
+    {
+      "id": "E-802c2c09fd2a",
+      "source": "changes",
+      "kind": "changes",
+      "at": "2026-12-17T11:42:00Z",
+      "detail": "{\"allowed\": [\"MY\", \"AU\"], \"at\": \"2026-12-17T11:42:00Z\", \"component\": \"sort_5970\", \"field\": \"region\", \"id\": \"E-802c2c09fd2a\"}"
+    },
+    {
+      "id": "E-ebd239c94a5b",
+      "source": "changes",
+      "kind": "changes",
+      "at": "2026-12-17T11:45:45Z",
+      "detail": "{\"allowed\": [\"MYS\", \"AUS\"], \"at\": \"2026-12-17T11:45:45Z\", \"component\": \"sort_5970\", \"field\": \"region\", \"id\": \"E-ebd239c94a5b\"}"
+    },
+    {
+      "id": "E-780e4b6eab37",
+      "source": "changes",
+      "kind": "changes",
+      "at": "2026-12-17T11:52:45Z",
+      "detail": "{\"allowed\": [\"MY\", \"AU\"], \"at\": \"2026-12-17T11:52:45Z\", \"component\": \"sort_5970\", \"field\": \"region\", \"id\": \"E-780e4b6eab37\"}"
+    }
+  ],
+  "hypotheses": [
+    {
+      "title": "configuration",
+      "support": [
+        "E-24d85280350f",
+        "E-8e99b00ef717",
+        "E-802c2c09fd2a",
+        "E-ebd239c94a5b",
+        "E-c1562d37c595"
+      ],
+      "counterevidence": [],
+      "assessment": "supported"
+    },
+    {
+      "title": "input_shift",
+      "support": [
+        "E-24d85280350f",
+        "E-b27532d73cd2",
+        "E-802c2c09fd2a",
+        "E-780e4b6eab37",
+        "E-c1562d37c595"
+      ],
+      "counterevidence": [],
+      "assessment": "supported"
+    },
+    {
+      "title": "refusal",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "throughput",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "contract",
+      "support": [],
+      "counterevidence": [
+        "E-8e99b00ef717"
+      ],
+      "assessment": "weakened"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-24T05:30:51.191030+00:00",
+      "stage": "alert",
+      "detail": "cargo_5970 \u00b7 reported lag 15 min"
+    },
+    {
+      "at": "2026-12-24T05:30:51.191181+00:00",
+      "stage": "read",
+      "detail": "metrics \u00b7 2 records at or before the alert (policy)"
+    },
+    {
+      "at": "2026-12-24T05:30:51.191300+00:00",
+      "stage": "signal",
+      "detail": "Direct lag is 15 min. The last write was at 11:45 UTC."
+    },
+    {
+      "at": "2026-12-24T05:30:51.191441+00:00",
+      "stage": "dependencies",
+      "detail": "lineage \u00b7 3 records at or before the alert (policy)"
+    },
+    {
+      "at": "2026-12-24T05:30:51.191769+00:00",
+      "stage": "hypotheses",
+      "detail": "configuration \u00b7 Distinguish failure, blocking and reduced output on the path."
+    },
+    {
+      "at": "2026-12-24T05:30:51.193392+00:00",
+      "stage": "read",
+      "detail": "runs \u00b7 36 records at or before the alert (policy)"
+    },
+    {
+      "at": "2026-12-24T05:30:51.198131+00:00",
+      "stage": "revision",
+      "detail": "configuration \u2192 configuration (retained) \u00b7 Check the applicable rule against observed inputs and counts."
+    },
+    {
+      "at": "2026-12-24T05:30:51.198324+00:00",
+      "stage": "read",
+      "detail": "changes \u00b7 4 records at or before the alert (policy)"
+    },
+    {
+      "at": "2026-12-24T05:30:51.206857+00:00",
+      "stage": "replay",
+      "detail": "sort_5970 \u00b7 226 \u2192 0 rows observed. Changing only the filter gives 0, only the input gives 226."
+    },
+    {
+      "at": "2026-12-24T05:30:51.206893+00:00",
+      "stage": "replay",
+      "detail": "sort_5970 \u00b7 226 \u2192 0 rows observed. Changing only the filter gives 226, only the input gives 0."
+    },
+    {
+      "at": "2026-12-24T05:30:51.207885+00:00",
+      "stage": "verification",
+      "detail": "incident \u00b7 multiple"
+    },
+    {
+      "at": "2026-12-24T05:30:51.222581+00:00",
+      "stage": "diagnosis",
+      "detail": "incident \u00b7 configuration + input shift"
+    }
+  ],
+  "usage": {
+    "execution": "offline_rules",
+    "tool_calls": 4,
+    "provider_attempts": 0,
+    "total_tokens": 0,
+    "model": null,
+    "fallback": false,
+    "request_budget": 0
+  },
+  "safety": {
+    "read_only": true,
+    "target_writes": 0,
+    "human_approval_required": true
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "alert": {
+    "at": "2026-12-17T12:00:00Z",
+    "target": "cargo_5970",
+    "metric": "reported_lag_minutes",
+    "observed": 15,
+    "threshold": 15,
+    "comparator": ">="
+  },
+  "verdict": "incident",
+  "domain": "Pipeline",
+  "severity": "medium",
+  "finding": {
+    "statement": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+    "evidence_ids": [
+      "E-1c3f479906c7",
+      "alert"
+    ]
+  },
+  "root_cause": null,
+  "confidence": "unresolved",
+  "chain": [
+    {
+      "statement": "The allowed values changed at 11:45:45 UTC, after the last productive run.",
+      "evidence_ids": [
+        "E-802c2c09fd2a",
+        "E-ebd239c94a5b",
+        "E-24d85280350f"
+      ]
+    },
+    {
+      "statement": "sort_5970 reported success at 11:46:00 UTC, yet 226 input rows produced 0 output rows.",
+      "evidence_ids": [
+        "E-8e99b00ef717"
+      ]
+    },
+    {
+      "statement": "On the same batch the old filter admits 226 rows. The new filter admits 0.",
+      "evidence_ids": [
+        "E-802c2c09fd2a",
+        "E-ebd239c94a5b",
+        "E-8e99b00ef717"
+      ]
+    },
+    {
+      "statement": "The affected path is sort_5970 \u2192 cargo_5970.",
+      "evidence_ids": [
+        "E-c1562d37c595"
+      ]
+    },
+    {
+      "statement": "sort_5970 reported success at 11:53:00 UTC, yet 226 input rows produced 0 output rows.",
+      "evidence_ids": [
+        "E-b27532d73cd2"
+      ]
+    },
+    {
+      "statement": "Both allowlists reproduce the same loss when the input changes.",
+      "evidence_ids": [
+        "E-24d85280350f",
+        "E-b27532d73cd2",
+        "E-802c2c09fd2a",
+        "E-780e4b6eab37"
+      ]
+    },
+    {
+      "statement": "The affected path is sort_5970 \u2192 cargo_5970.",
+      "evidence_ids": [
+        "E-c1562d37c595"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "A stale monitor alone",
+      "assessment": "weakened",
+      "evidence_ids": [
+        "E-1c3f479906c7"
+      ]
+    },
+    {
+      "hypothesis": "An empty input batch",
+      "assessment": "weakened",
+      "evidence_ids": [
+        "E-8e99b00ef717"
+      ]
+    },
+    {
+      "hypothesis": "Filter effect",
+      "assessment": "weakened",
+      "evidence_ids": [
+        "E-24d85280350f",
+        "E-b27532d73cd2",
+        "E-802c2c09fd2a",
+        "E-780e4b6eab37"
+      ]
+    },
+    {
+      "hypothesis": "An empty input batch",
+      "assessment": "weakened",
+      "evidence_ids": [
+        "E-b27532d73cd2"
+      ]
+    }
+  ],
+  "missing": [
+    "Confirm why the upstream values changed with the producer.",
+    "Link each period or concurrent component to target delivery before assigning one cause."
+  ],
+  "actions": [
+    {
+      "tool": "metrics",
+      "purpose": "Compare the monitor with the latest database write.",
+      "result": "2 records at or before the alert (policy)"
+    },
+    {
+      "tool": "lineage",
+      "purpose": "Identify which components can affect this target.",
+      "result": "3 records at or before the alert (policy)"
+    },
+    {
+      "tool": "runs",
+      "purpose": "Locate the transition from normal flow to blocked or empty output.",
+      "result": "36 records at or before the alert (policy)"
+    },
+    {
+      "tool": "changes",
+      "purpose": "Test versioned settings against the affected batch.",
+      "result": "4 records at or before the alert (policy)"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "alert",
+      "record": {
+        "at": "2026-12-17T12:00:00Z",
+        "target": "cargo_5970",
+        "metric": "reported_lag_minutes",
+        "observed": 15,
+        "threshold": 15,
+        "comparator": ">=",
+        "component": "cargo_5970",
+        "id": "alert"
+      }
+    },
+    {
+      "source": "metrics",
+      "record": {
+        "id": "E-1c3f479906c7",
+        "at": "2026-12-17T12:00:00Z",
+        "component": "cargo_5970",
+        "last_write_utc": "2026-12-17T11:45:00Z"
+      }
+    },
+    {
+      "source": "lineage",
+      "record": {
+        "id": "E-c1562d37c595",
+        "at": "2026-12-17T11:45:00Z",
+        "component": "sort_5970",
+        "downstream": "cargo_5970"
+      }
+    },
+    {
+      "source": "runs",
+      "record": {
+        "id": "E-24d85280350f",
+        "at": "2026-12-17T11:45:00Z",
+        "component": "sort_5970",
+        "rows_in": 226,
+        "rows_out": 226,
+        "outcome": "success",
+        "applied_filter": "5c950e265daf",
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        }
+      }
+    },
+    {
+      "source": "runs",
+      "record": {
+        "id": "E-8e99b00ef717",
+        "at": "2026-12-17T11:46:00Z",
+        "component": "sort_5970",
+        "rows_in": 226,
+        "rows_out": 0,
+        "outcome": "success",
+        "applied_filter": "dce4bbd39424",
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        }
+      }
+    },
+    {
+      "source": "runs",
+      "record": {
+        "id": "E-b27532d73cd2",
+        "at": "2026-12-17T11:53:00Z",
+        "component": "sort_5970",
+        "rows_in": 226,
+        "rows_out": 0,
+        "outcome": "success",
+        "applied_filter": "5c950e265daf",
+        "dimensions": {
+          "region": {
+            "MYS": 163,
+            "AUS": 63
+          }
+        }
+      }
+    },
+    {
+      "source": "changes",
+      "record": {
+        "id": "E-802c2c09fd2a",
+        "at": "2026-12-17T11:42:00Z",
+        "component": "sort_5970",
+        "field": "region",
+        "allowed": [
+          "MY",
+          "AU"
+        ]
+      }
+    },
+    {
+      "source": "changes",
+      "record": {
+        "id": "E-ebd239c94a5b",
+        "at": "2026-12-17T11:45:45Z",
+        "component": "sort_5970",
+        "field": "region",
+        "allowed": [
+          "MYS",
+          "AUS"
+        ]
+      }
+    },
+    {
+      "source": "changes",
+      "record": {
+        "id": "E-780e4b6eab37",
+        "at": "2026-12-17T11:52:45Z",
+        "component": "sort_5970",
+        "field": "region",
+        "allowed": [
+          "MY",
+          "AU"
+        ]
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "at": "2026-12-17T11:46:00Z",
+      "component": "sort_5970",
+      "role": "initiating",
+      "causes": [
+        "configuration"
+      ],
+      "statement": "The region filter on sort_5970 reduced accepted rows from 226 to 0 on this batch.",
+      "evidence_ids": [
+        "E-24d85280350f",
+        "E-8e99b00ef717",
+        "E-802c2c09fd2a",
+        "E-ebd239c94a5b",
+        "E-c1562d37c595"
+      ],
+      "replay": {
+        "mode": "filters",
+        "matrix": [
+          [
+            226,
+            0
+          ],
+          [
+            226,
+            0
+          ]
+        ],
+        "attribution": {
+          "kind": "single",
+          "loss": 226,
+          "loss_shapley": {
+            "input": 0.0,
+            "filter": 226.0
+          },
+          "interaction_loss": 0,
+          "interaction": "additive",
+          "marginal_losses": {
+            "input": [
+              0,
+              0
+            ],
+            "filter": [
+              226,
+              226
+            ]
+          },
+          "order_ranges": {
+            "input": [
+              0,
+              0
+            ],
+            "filter": [
+              226,
+              226
+            ]
+          },
+          "contributors": [
+            "filter"
+          ],
+          "protective": [],
+          "reversing": [],
+          "uncertainty": "order_invariant",
+          "statistical_interval": null,
+          "scope": "conditional_filter_replay"
+        },
+        "field": "region",
+        "counts": {
+          "MY": 163,
+          "AU": 63
+        },
+        "previous_counts": {
+          "MY": 163,
+          "AU": 63
+        },
+        "previous_rows": 226,
+        "rows": 226,
+        "previous": [
+          "MY",
+          "AU"
+        ],
+        "current": [
+          "MYS",
+          "AUS"
+        ],
+        "before": 226,
+        "after": 0,
+        "at": "2026-12-17T11:46:00Z",
+        "evidence_ids": [
+          "E-24d85280350f",
+          "E-8e99b00ef717",
+          "E-802c2c09fd2a",
+          "E-ebd239c94a5b"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-17T11:53:00Z",
+      "component": "sort_5970",
+      "role": "sustaining",
+      "causes": [
+        "input_shift"
+      ],
+      "statement": "The incoming region distribution accounts for the replayed loss on sort_5970.",
+      "evidence_ids": [
+        "E-24d85280350f",
+        "E-b27532d73cd2",
+        "E-802c2c09fd2a",
+        "E-780e4b6eab37",
+        "E-c1562d37c595"
+      ],
+      "replay": {
+        "mode": "inputs",
+        "matrix": [
+          [
+            226,
+            226
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "attribution": {
+          "kind": "single",
+          "loss": 226,
+          "loss_shapley": {
+            "input": 226.0,
+            "filter": 0.0
+          },
+          "interaction_loss": 0,
+          "interaction": "additive",
+          "marginal_losses": {
+            "input": [
+              226,
+              226
+            ],
+            "filter": [
+              0,
+              0
+            ]
+          },
+          "order_ranges": {
+            "input": [
+              226,
+              226
+            ],
+            "filter": [
+              0,
+              0
+            ]
+          },
+          "contributors": [
+            "input"
+          ],
+          "protective": [],
+          "reversing": [],
+          "uncertainty": "order_invariant",
+          "statistical_interval": null,
+          "scope": "conditional_filter_replay"
+        },
+        "field": "region",
+        "counts": {
+          "MYS": 163,
+          "AUS": 63
+        },
+        "previous_counts": {
+          "MY": 163,
+          "AU": 63
+        },
+        "previous_rows": 226,
+        "rows": 226,
+        "previous": [
+          "MY",
+          "AU"
+        ],
+        "current": [
+          "MY",
+          "AU"
+        ],
+        "before": 226,
+        "after": 0,
+        "at": "2026-12-17T11:53:00Z",
+        "evidence_ids": [
+          "E-24d85280350f",
+          "E-b27532d73cd2",
+          "E-802c2c09fd2a",
+          "E-780e4b6eab37"
+        ]
+      }
+    }
+  ],
+  "throughput": [],
+  "safety": {
+    "mode": "read_only",
+    "remediation": "disabled",
+    "human_approval_required": true
+  },
+  "diagnosis": {
+    "kind": "multiple",
+    "causes": [
+      "configuration",
+      "input_shift"
+    ],
+    "evidence_ids": [
+      "E-24d85280350f",
+      "E-8e99b00ef717",
+      "E-802c2c09fd2a",
+      "E-ebd239c94a5b",
+      "E-c1562d37c595",
+      "E-b27532d73cd2",
+      "E-780e4b6eab37"
+    ]
+  },
+  "confidence_detail": {
+    "incident": {
+      "level": "high",
+      "reason": "Direct target watermark compared with the alert threshold.",
+      "evidence_ids": [
+        "E-1c3f479906c7",
+        "alert"
+      ],
+      "needed": []
+    },
+    "root_cause": {
+      "level": "unresolved",
+      "reason": "A unique cause has not been established.",
+      "evidence_ids": [
+        "E-24d85280350f",
+        "E-8e99b00ef717",
+        "E-802c2c09fd2a",
+        "E-ebd239c94a5b",
+        "E-c1562d37c595",
+        "E-b27532d73cd2",
+        "E-780e4b6eab37"
+      ],
+      "needed": [
+        "Confirm why the upstream values changed with the producer.",
+        "Link each period or concurrent component to target delivery before assigning one cause."
+      ]
+    },
+    "factors": [
+      {
+        "factor": "configuration",
+        "at": "2026-12-17T11:46:00Z",
+        "role": "initiating",
+        "level": "medium",
+        "reason": "Both observed counts match the versioned filter replay.",
+        "evidence_ids": [
+          "E-24d85280350f",
+          "E-8e99b00ef717",
+          "E-802c2c09fd2a",
+          "E-ebd239c94a5b",
+          "E-c1562d37c595"
+        ],
+        "needed": [
+          "Verify propagation and exclude other changes for this batch."
+        ]
+      },
+      {
+        "factor": "input_shift",
+        "at": "2026-12-17T11:53:00Z",
+        "role": "sustaining",
+        "level": "medium",
+        "reason": "Both observed counts match the versioned filter replay.",
+        "evidence_ids": [
+          "E-24d85280350f",
+          "E-b27532d73cd2",
+          "E-802c2c09fd2a",
+          "E-780e4b6eab37",
+          "E-c1562d37c595"
+        ],
+        "needed": [
+          "Verify propagation and exclude other changes for this batch."
+        ]
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "hypothesis_id": "configuration",
+      "support": [
+        "E-24d85280350f",
+        "E-8e99b00ef717",
+        "E-802c2c09fd2a",
+        "E-ebd239c94a5b",
+        "E-c1562d37c595"
+      ],
+      "counterevidence": [],
+      "assessment": "supported"
+    },
+    {
+      "hypothesis_id": "input_shift",
+      "support": [
+        "E-24d85280350f",
+        "E-b27532d73cd2",
+        "E-802c2c09fd2a",
+        "E-780e4b6eab37",
+        "E-c1562d37c595"
+      ],
+      "counterevidence": [],
+      "assessment": "supported"
+    },
+    {
+      "hypothesis_id": "refusal",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "hypothesis_id": "throughput",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "hypothesis_id": "contract",
+      "support": [],
+      "counterevidence": [
+        "E-8e99b00ef717"
+      ],
+      "assessment": "weakened"
+    }
+  ]
+}

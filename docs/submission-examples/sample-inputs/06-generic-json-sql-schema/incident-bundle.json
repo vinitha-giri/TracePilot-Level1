@@ -1,0 +1,58 @@
+{
+  "incident": {
+    "id": "demo-sql-001",
+    "signal": "orders transformation failures",
+    "observed": 42,
+    "threshold": 5,
+    "comparator": ">",
+    "severity": "high",
+    "affected_component": "orders-loader",
+    "detected_at": "2026-12-23T10:10:00Z"
+  },
+  "sources": {
+    "logs": [
+      {
+        "timestamp": "2026-12-23T10:05:00Z",
+        "component": "orders-loader",
+        "message": "SQL transformation failed: column customer_region not found",
+        "source": "demo-log-store"
+      },
+      {
+        "timestamp": "2026-12-23T10:06:00Z",
+        "component": "orders-loader",
+        "message": "Retry exhausted after relation lookup error",
+        "source": "demo-log-store"
+      }
+    ],
+    "metrics": [
+      {
+        "timestamp": "2026-12-23T10:04:00Z",
+        "component": "orders-loader",
+        "name": "failed_rows",
+        "value": 42,
+        "baseline": 1,
+        "unit": "rows"
+      }
+    ],
+    "changes": [
+      {
+        "timestamp": "2026-12-23T10:01:00Z",
+        "component": "orders-loader",
+        "description": "Deployment changed dbt model projection",
+        "source": "demo-git-history"
+      }
+    ],
+    "dependencies": [
+      {
+        "upstream": "crm-source",
+        "downstream": "orders-loader",
+        "source": "demo-lineage"
+      },
+      {
+        "upstream": "orders-loader",
+        "downstream": "orders-dashboard",
+        "source": "demo-lineage"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "sequence": 1,
+    "stage": "alert",
+    "detail": "shipment_view \u00b7 reported lag 15 min",
+    "at": "2026-12-24T05:30:51.146086+00:00",
+    "elapsed_ms": 1.454
+  },
+  {
+    "sequence": 2,
+    "stage": "read",
+    "detail": "metrics \u00b7 2 records at or before the alert (policy)",
+    "at": "2026-12-24T05:30:51.146451+00:00",
+    "elapsed_ms": 1.812,
+    "source": "metrics",
+    "reads": 1
+  },
+  {
+    "sequence": 3,
+    "stage": "signal",
+    "detail": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+    "at": "2026-12-24T05:30:51.146577+00:00",
+    "elapsed_ms": 1.937,
+    "verdict": "incident"
+  },
+  {
+    "sequence": 4,
+    "stage": "dependencies",
+    "detail": "lineage \u00b7 3 records at or before the alert (policy)",
+    "at": "2026-12-24T05:30:51.146740+00:00",
+    "elapsed_ms": 2.099,
+    "source": "lineage",
+    "reads": 2
+  },
+  {
+    "sequence": 5,
+    "stage": "hypotheses",
+    "detail": "configuration \u00b7 Distinguish failure, blocking and reduced output on the path.",
+    "at": "2026-12-24T05:30:51.147092+00:00",
+    "elapsed_ms": 2.451,
+    "source": "runs",
+    "selection": "policy",
+    "ranking": [
+      "configuration",
+      "input_shift",
+      "contract",
+      "refusal"
+    ]
+  },
+  {
+    "sequence": 6,
+    "stage": "read",
+    "detail": "runs \u00b7 36 records at or before the alert (policy)",
+    "at": "2026-12-24T05:30:51.148846+00:00",
+    "elapsed_ms": 4.207,
+    "source": "runs",
+    "reads": 3
+  },
+  {
+    "sequence": 7,
+    "stage": "revision",
+    "detail": "configuration \u2192 configuration (retained) \u00b7 Check the applicable rule against observed inputs and counts.",
+    "at": "2026-12-24T05:30:51.153826+00:00",
+    "elapsed_ms": 9.195,
+    "source": "changes",
+    "selection": "policy",
+    "ranking": [
+      "configuration",
+      "input_shift",
+      "configuration+input_shift",
+      "throughput"
+    ]
+  },
+  {
+    "sequence": 8,
+    "stage": "read",
+    "detail": "changes \u00b7 3 records at or before the alert (policy)",
+    "at": "2026-12-24T05:30:51.154002+00:00",
+    "elapsed_ms": 9.361,
+    "source": "changes",
+    "reads": 4
+  },
+  {
+    "sequence": 9,
+    "stage": "replay",
+    "detail": "normalize \u00b7 120 \u2192 0 rows observed. Changing only the filter gives 35, only the input gives 85.",
+    "at": "2026-12-24T05:30:51.162837+00:00",
+    "elapsed_ms": 18.204,
+    "evidence_ids": [
+      "E-4e05daf00d4b",
+      "E-2bb19a4161cd",
+      "E-4b60db0cd5c4",
+      "E-1e92e4b6ab29"
+    ]
+  },
+  {
+    "sequence": 10,
+    "stage": "verification",
+    "detail": "incident \u00b7 multiple",
+    "at": "2026-12-24T05:30:51.163952+00:00",
+    "elapsed_ms": 19.316
+  },
+  {
+    "sequence": 11,
+    "stage": "diagnosis",
+    "detail": "incident \u00b7 input shift + configuration",
+    "at": "2026-12-24T05:30:51.178453+00:00",
+    "elapsed_ms": 33.819,
+    "execution": "offline_rules",
+    "reads": 4,
+    "provider_attempts": 0
+  }
+]

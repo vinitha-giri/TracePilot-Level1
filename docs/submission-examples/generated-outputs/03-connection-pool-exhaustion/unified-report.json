@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "origin": "Autonomous synthetic monitoring",
+  "alert": {
+    "target": "analytics",
+    "at": "2027-01-05T09:01:20Z",
+    "window_start": "2027-01-05T09:01:10Z",
+    "metric": "delivery_delay_seconds",
+    "observed": 20,
+    "threshold": 10,
+    "comparator": ">="
+  },
+  "verdict": "incident",
+  "domain": "Database",
+  "severity": "high",
+  "diagnosis": {
+    "statement": "warehouse \u00b7 all 16 leases held past the 1,500 ms checkout deadline.",
+    "evidence_ids": [
+      "E-6fe414b89b8b",
+      "E-06e7bfa6de2b",
+      "E-061816a3e976",
+      "E-80177c992779",
+      "E-890df4009615"
+    ],
+    "verified": true
+  },
+  "confidence": {
+    "value": "medium",
+    "explanation": "Direct target measurement compared with the service objective. An operation-level constraint matches the affected trace at alert time."
+  },
+  "missing": [],
+  "evidence": [
+    {
+      "id": "alert",
+      "source": "alert",
+      "kind": "alert",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"comparator\": \">=\", \"component\": \"analytics\", \"id\": \"alert\", \"metric\": \"delivery_delay_seconds\", \"observed\": 20, \"target\": \"analytics\", \"threshold\": 10, \"window_start\": \"2027-01-05T09:01:10Z\"}"
+    },
+    {
+      "id": "E-fb6e212faabd",
+      "source": "metrics",
+      "kind": "metrics",
+      "at": "2027-01-05T09:01:10Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:10Z\", \"batch\": \"B-2db958ae6827\", \"component\": \"analytics\", \"delivered\": 0, \"expected\": 108, \"id\": \"E-fb6e212faabd\", \"last_write_utc\": \"2027-01-05T09:01:00Z\"}"
+    },
+    {
+      "id": "E-8c3d86157b93",
+      "source": "metrics",
+      "kind": "metrics",
+      "at": "2027-01-05T09:01:15Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:15Z\", \"batch\": \"B-d32c58bbadcc\", \"component\": \"analytics\", \"delivered\": 0, \"expected\": 108, \"id\": \"E-8c3d86157b93\", \"last_write_utc\": \"2027-01-05T09:01:00Z\"}"
+    },
+    {
+      "id": "E-6fe414b89b8b",
+      "source": "metrics",
+      "kind": "metrics",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"component\": \"analytics\", \"delivered\": 0, \"expected\": 108, \"id\": \"E-6fe414b89b8b\", \"last_write_utc\": \"2027-01-05T09:01:00Z\"}"
+    },
+    {
+      "id": "E-061816a3e976",
+      "source": "lineage",
+      "kind": "lineage",
+      "at": "2027-01-05T09:00:00Z",
+      "detail": "{\"at\": \"2027-01-05T09:00:00Z\", \"component\": \"warehouse\", \"downstream\": \"analytics\", \"id\": \"E-061816a3e976\"}"
+    },
+    {
+      "id": "E-06e7bfa6de2b",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"component\": \"warehouse\", \"expected_rows_out\": 108, \"id\": \"E-06e7bfa6de2b\", \"outcome\": \"failed\", \"rows_in\": 108, \"rows_out\": 0, \"waiting_for\": []}"
+    },
+    {
+      "id": "E-80177c992779",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"component\": \"analytics\", \"expected_rows_out\": 108, \"id\": \"E-80177c992779\", \"outcome\": \"blocked\", \"rows_in\": 108, \"rows_out\": 0, \"waiting_for\": [\"warehouse\"]}"
+    },
+    {
+      "id": "E-890df4009615",
+      "source": "resources",
+      "kind": "resources",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"committed\": 0, \"component\": \"warehouse\", \"connect_errors\": 0, \"deadline_ms\": 1500, \"id\": \"E-890df4009615\", \"leased\": 16, \"pool_size\": 16, \"rejected\": 0, \"requested\": 108, \"sessions_free\": 29, \"wait_ms\": 2000}"
+    }
+  ],
+  "hypotheses": [
+    {
+      "title": "pool_exhaustion",
+      "support": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615"
+      ],
+      "counterevidence": [],
+      "assessment": "supported"
+    },
+    {
+      "title": "capacity",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "contract",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "cpu_saturation",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "connection_failure",
+      "support": [],
+      "counterevidence": [
+        "E-06e7bfa6de2b",
+        "E-890df4009615"
+      ],
+      "assessment": "weakened"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-24T05:30:51.233967+00:00",
+      "stage": "alert",
+      "detail": "analytics \u00b7 delivery delay seconds 20.00"
+    },
+    {
+      "at": "2026-12-24T05:30:51.234761+00:00",
+      "stage": "read",
+      "detail": "metrics \u00b7 8 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.234903+00:00",
+      "stage": "signal",
+      "detail": "Direct target measurement \u00b7 20.00"
+    },
+    {
+      "at": "2026-12-24T05:30:51.235321+00:00",
+      "stage": "dependencies",
+      "detail": "lineage \u00b7 8 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.235383+00:00",
+      "stage": "hypotheses",
+      "detail": "Trace the target batch backwards through observed waits and outcomes."
+    },
+    {
+      "at": "2026-12-24T05:30:51.239441+00:00",
+      "stage": "read",
+      "detail": "runs \u00b7 72 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.240047+00:00",
+      "stage": "revision",
+      "detail": "Check the failing operation against its capacity, request or write counters."
+    },
+    {
+      "at": "2026-12-24T05:30:51.242112+00:00",
+      "stage": "read",
+      "detail": "resources \u00b7 1 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.244235+00:00",
+      "stage": "verification",
+      "detail": "incident \u00b7 single"
+    },
+    {
+      "at": "2026-12-24T05:30:51.248040+00:00",
+      "stage": "diagnosis",
+      "detail": "warehouse \u00b7 all 16 leases held past the 1,500 ms checkout deadline."
+    }
+  ],
+  "usage": {
+    "execution": "offline_rules",
+    "tool_calls": 4,
+    "provider_attempts": 0,
+    "total_tokens": 0,
+    "model": null,
+    "fallback": false,
+    "request_budget": 0
+  },
+  "safety": {
+    "read_only": true,
+    "target_writes": 0,
+    "human_approval_required": true
+  }
+}

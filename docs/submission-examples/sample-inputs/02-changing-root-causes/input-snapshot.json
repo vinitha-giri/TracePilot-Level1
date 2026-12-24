@@ -1,0 +1,599 @@
+{
+  "alert": {
+    "at": "2026-12-17T12:00:00Z",
+    "target": "cargo_5970",
+    "metric": "reported_lag_minutes",
+    "observed": 15,
+    "threshold": 15,
+    "comparator": ">="
+  },
+  "lineage": {
+    "as_of": "2026-12-17T12:00:00Z",
+    "source": "lineage",
+    "records": [
+      {
+        "at": "2026-12-17T11:45:00Z",
+        "component": "track_api_5970",
+        "downstream": "sort_5970",
+        "id": "E-c0b76164de8a"
+      },
+      {
+        "at": "2026-12-17T11:45:00Z",
+        "component": "sort_5970",
+        "downstream": "cargo_5970",
+        "id": "E-c1562d37c595"
+      },
+      {
+        "at": "2026-12-17T11:45:00Z",
+        "component": "cargo_5970",
+        "downstream": "watch_5970",
+        "id": "E-c8d9a28627a3"
+      }
+    ],
+    "unavailable_after": null
+  },
+  "metrics": {
+    "as_of": "2026-12-17T12:00:00Z",
+    "source": "metrics",
+    "records": [
+      {
+        "at": "2026-12-17T12:00:00Z",
+        "component": "cargo_5970",
+        "measured_by": "direct SQL",
+        "last_write_utc": "2026-12-17T11:45:00Z",
+        "expected_period_minutes": 1,
+        "id": "E-1c3f479906c7"
+      },
+      {
+        "at": "2026-12-17T12:00:00Z",
+        "component": "watch_5970",
+        "measured_by": "monitor cache",
+        "latest_observed_write_utc": "2026-12-17T11:45:00Z",
+        "id": "E-deb6a087219c"
+      }
+    ],
+    "unavailable_after": null
+  },
+  "runs": {
+    "as_of": "2026-12-17T12:00:00Z",
+    "source": "runs",
+    "records": [
+      {
+        "at": "2026-12-17T11:43:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-b5e71e07a07d"
+      },
+      {
+        "at": "2026-12-17T11:43:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 226,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-8312e138fa94"
+      },
+      {
+        "at": "2026-12-17T11:44:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-6b53965c1ea2"
+      },
+      {
+        "at": "2026-12-17T11:44:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 226,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-4bd66cd5ac15"
+      },
+      {
+        "at": "2026-12-17T11:45:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-9bb6f925f2ef"
+      },
+      {
+        "at": "2026-12-17T11:45:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 226,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-24d85280350f"
+      },
+      {
+        "at": "2026-12-17T11:46:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-c580b3dff557"
+      },
+      {
+        "at": "2026-12-17T11:46:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "dce4bbd39424",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-8e99b00ef717"
+      },
+      {
+        "at": "2026-12-17T11:47:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-efdadf44022d"
+      },
+      {
+        "at": "2026-12-17T11:47:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "dce4bbd39424",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-70b0298de5bb"
+      },
+      {
+        "at": "2026-12-17T11:48:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-74fdc9436704"
+      },
+      {
+        "at": "2026-12-17T11:48:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "dce4bbd39424",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-8ede3a4cfd71"
+      },
+      {
+        "at": "2026-12-17T11:49:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-cd7914cb2f98"
+      },
+      {
+        "at": "2026-12-17T11:49:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "dce4bbd39424",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-a774a0248a43"
+      },
+      {
+        "at": "2026-12-17T11:50:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-e7443774d68e"
+      },
+      {
+        "at": "2026-12-17T11:50:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "dce4bbd39424",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-88741e6ac538"
+      },
+      {
+        "at": "2026-12-17T11:51:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-26601f1634cb"
+      },
+      {
+        "at": "2026-12-17T11:51:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "dce4bbd39424",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-ea7ca4e3450c"
+      },
+      {
+        "at": "2026-12-17T11:52:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-0e29e34d74c5"
+      },
+      {
+        "at": "2026-12-17T11:52:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "dce4bbd39424",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MY": 163,
+            "AU": 63
+          }
+        },
+        "id": "E-abd60ac84af0"
+      },
+      {
+        "at": "2026-12-17T11:53:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-2279ecc2ec30"
+      },
+      {
+        "at": "2026-12-17T11:53:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MYS": 163,
+            "AUS": 63
+          }
+        },
+        "id": "E-b27532d73cd2"
+      },
+      {
+        "at": "2026-12-17T11:54:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-da46de70b87a"
+      },
+      {
+        "at": "2026-12-17T11:54:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MYS": 163,
+            "AUS": 63
+          }
+        },
+        "id": "E-b106e3f6d4a2"
+      },
+      {
+        "at": "2026-12-17T11:55:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-fa5c764011b5"
+      },
+      {
+        "at": "2026-12-17T11:55:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MYS": 163,
+            "AUS": 63
+          }
+        },
+        "id": "E-f1c8b85bdc15"
+      },
+      {
+        "at": "2026-12-17T11:56:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-12395f19b0b5"
+      },
+      {
+        "at": "2026-12-17T11:56:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MYS": 163,
+            "AUS": 63
+          }
+        },
+        "id": "E-e7d87f6f56e7"
+      },
+      {
+        "at": "2026-12-17T11:57:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-3710f15e6fa8"
+      },
+      {
+        "at": "2026-12-17T11:57:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MYS": 163,
+            "AUS": 63
+          }
+        },
+        "id": "E-9f4fc37fbc9d"
+      },
+      {
+        "at": "2026-12-17T11:58:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-5fe81033c7b3"
+      },
+      {
+        "at": "2026-12-17T11:58:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MYS": 163,
+            "AUS": 63
+          }
+        },
+        "id": "E-f4c3d29e570a"
+      },
+      {
+        "at": "2026-12-17T11:59:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-1ea33b296123"
+      },
+      {
+        "at": "2026-12-17T11:59:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MYS": 163,
+            "AUS": 63
+          }
+        },
+        "id": "E-1d848eff30c8"
+      },
+      {
+        "at": "2026-12-17T12:00:00Z",
+        "component": "track_api_5970",
+        "http_status": 200,
+        "received_fields": [
+          "region",
+          "shipment_id"
+        ],
+        "id": "E-1768b20049f8"
+      },
+      {
+        "at": "2026-12-17T12:00:00Z",
+        "component": "sort_5970",
+        "outcome": "success",
+        "error": null,
+        "applied_filter": "5c950e265daf",
+        "rows_in": 226,
+        "rows_out": 0,
+        "dimensions": {
+          "region": {
+            "MYS": 163,
+            "AUS": 63
+          }
+        },
+        "id": "E-e163d2501829"
+      }
+    ],
+    "unavailable_after": null
+  },
+  "contracts": {
+    "as_of": "2026-12-17T12:00:00Z",
+    "source": "contracts",
+    "records": [
+      {
+        "at": "2026-12-17T11:45:00Z",
+        "component": "track_api_5970",
+        "fields": [
+          "shipment_id",
+          "region"
+        ],
+        "id": "E-47bc0fe00b31"
+      },
+      {
+        "at": "2026-12-17T11:45:00Z",
+        "component": "sort_5970",
+        "required": [
+          "shipment_id"
+        ],
+        "id": "E-285f86313d67"
+      }
+    ],
+    "unavailable_after": null
+  },
+  "changes": {
+    "as_of": "2026-12-17T12:00:00Z",
+    "source": "changes",
+    "records": [
+      {
+        "at": "2026-12-17T11:42:00Z",
+        "component": "sort_5970",
+        "field": "region",
+        "allowed": [
+          "MY",
+          "AU"
+        ],
+        "id": "E-802c2c09fd2a"
+      },
+      {
+        "at": "2026-12-17T11:45:45Z",
+        "component": "sort_5970",
+        "field": "region",
+        "allowed": [
+          "MYS",
+          "AUS"
+        ],
+        "id": "E-ebd239c94a5b"
+      },
+      {
+        "at": "2026-12-17T11:52:45Z",
+        "component": "sort_5970",
+        "field": "region",
+        "allowed": [
+          "MY",
+          "AU"
+        ],
+        "id": "E-780e4b6eab37"
+      },
+      {
+        "at": "2026-12-17T11:57:00Z",
+        "component": "billing_5970",
+        "change": "CSV delimiter changed",
+        "id": "E-810a6b4d9ab3"
+      }
+    ],
+    "unavailable_after": null
+  }
+}

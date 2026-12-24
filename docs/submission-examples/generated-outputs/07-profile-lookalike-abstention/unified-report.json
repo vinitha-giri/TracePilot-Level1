@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "origin": "synthetic",
+  "alert": {
+    "target": "payment-api",
+    "metric": "api_latency_p95",
+    "at": "2026-12-24T05:30:51.305153+00:00",
+    "comparator": ">",
+    "threshold": 1000.0,
+    "observed": 4820
+  },
+  "verdict": "UNKNOWN",
+  "domain": "Service latency",
+  "severity": "critical",
+  "diagnosis": {
+    "statement": "The symptom is present but every listed cause is refuted.",
+    "evidence_ids": [],
+    "verified": false
+  },
+  "confidence": {
+    "value": null,
+    "explanation": "The symptom is present but every listed cause is refuted."
+  },
+  "missing": [
+    "Investigate causes outside the listed set."
+  ],
+  "evidence": [
+    {
+      "id": "OBS-db_query_p95",
+      "kind": "metric",
+      "source": "synthetic",
+      "at": "2026-12-24T05:30:51+00:00",
+      "detail": "db_query_p95=41ms from synthetic"
+    },
+    {
+      "id": "OBS-fraud_latency_p95",
+      "kind": "metric",
+      "source": "synthetic",
+      "at": "2026-12-24T05:30:51+00:00",
+      "detail": "fraud_latency_p95=90ms from synthetic"
+    },
+    {
+      "id": "OBS-pool_utilization",
+      "kind": "metric",
+      "source": "synthetic",
+      "at": "2026-12-24T05:30:51+00:00",
+      "detail": "pool_utilization=100% from synthetic"
+    },
+    {
+      "id": "OBS-pool_acquire_trace_share",
+      "kind": "trace",
+      "source": "synthetic",
+      "at": "2026-12-24T05:30:51+00:00",
+      "detail": "pool_acquire_trace_share=5% from synthetic"
+    },
+    {
+      "id": "OBS-fraud_trace_share",
+      "kind": "trace",
+      "source": "synthetic",
+      "at": "2026-12-24T05:30:51+00:00",
+      "detail": "fraud_trace_share=3% from synthetic"
+    },
+    {
+      "id": "OBS-db_query_trace_share",
+      "kind": "trace",
+      "source": "synthetic",
+      "at": "2026-12-24T05:30:51+00:00",
+      "detail": "db_query_trace_share=4% from synthetic"
+    },
+    {
+      "id": "OBS-loader_failures",
+      "kind": "metric",
+      "source": "synthetic",
+      "at": "2026-12-24T05:30:51+00:00",
+      "detail": "loader_failures=0count from synthetic"
+    },
+    {
+      "id": "OBS-http_5xx_rate",
+      "kind": "metric",
+      "source": "synthetic",
+      "at": "2026-12-24T05:30:51+00:00",
+      "detail": "http_5xx_rate=8.7% from synthetic"
+    },
+    {
+      "id": "OBS-api_latency_p95",
+      "kind": "metric",
+      "source": "synthetic",
+      "at": "2026-12-24T05:30:51+00:00",
+      "detail": "api_latency_p95=4820ms from synthetic"
+    }
+  ],
+  "hypotheses": [
+    {
+      "title": "Connection pool exhaustion",
+      "support": [
+        "OBS-db_query_p95",
+        "OBS-pool_utilization"
+      ],
+      "counterevidence": [
+        "OBS-pool_acquire_trace_share"
+      ],
+      "assessment": "REFUTED"
+    },
+    {
+      "title": "Slow database queries",
+      "support": [],
+      "counterevidence": [
+        "OBS-db_query_p95",
+        "OBS-db_query_trace_share"
+      ],
+      "assessment": "REFUTED"
+    },
+    {
+      "title": "Fraud provider degradation",
+      "support": [],
+      "counterevidence": [
+        "OBS-fraud_latency_p95",
+        "OBS-fraud_trace_share"
+      ],
+      "assessment": "REFUTED"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-24T05:30:51.305242+00:00",
+      "stage": "Signal Detection",
+      "detail": "Symptom api_latency_p95 > 1000: met"
+    },
+    {
+      "at": "2026-12-24T05:30:51.305734+00:00",
+      "stage": "Evidence Collection",
+      "detail": "9 records read, 0 withdrawn"
+    },
+    {
+      "at": "2026-12-24T05:30:51.306352+00:00",
+      "stage": "Correlation",
+      "detail": "Connection pool exhaustion: REFUTED, Slow database queries: REFUTED, Fraud provider degradation: REFUTED"
+    },
+    {
+      "at": "2026-12-24T05:30:51.306454+00:00",
+      "stage": "Root Cause Analysis",
+      "detail": "No supported candidate"
+    },
+    {
+      "at": "2026-12-24T05:30:51.306914+00:00",
+      "stage": "Verification",
+      "detail": "UNKNOWN"
+    }
+  ],
+  "usage": {
+    "execution": "offline_rules",
+    "tool_calls": 0,
+    "provider_attempts": 0,
+    "total_tokens": 0,
+    "model": null,
+    "fallback": false,
+    "request_budget": 0,
+    "prometheus_requests": 0
+  },
+  "safety": {
+    "read_only": true,
+    "target_writes": 0,
+    "human_approval_required": true
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "mode": "offline",
+  "execution": "offline_rules",
+  "requested_model": null,
+  "seed": null,
+  "model_calls": 0,
+  "provider_attempts": 0,
+  "simulated_calls": 0,
+  "accepted_choices": 0,
+  "failed_attempts": [],
+  "request_budget": 0,
+  "service": "none",
+  "timeout_seconds": null,
+  "model_config": {},
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "estimated_usd": 0,
+  "calls": [],
+  "prompt_revision": "compose-4",
+  "decisions": [
+    {
+      "by": "policy",
+      "tool": "runs",
+      "hypotheses": [
+        {
+          "hypothesis_id": "configuration",
+          "expected_observation": "changed_filter_empty",
+          "next_tool": "runs",
+          "cited_ids": [
+            "E-1c3f479906c7"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "input_shift",
+          "expected_observation": "changed_inputs_empty",
+          "next_tool": "runs",
+          "cited_ids": [
+            "E-1c3f479906c7"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "contract",
+          "expected_observation": "failed_update",
+          "next_tool": "runs",
+          "cited_ids": [
+            "E-1c3f479906c7"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "refusal",
+          "expected_observation": "refused_request",
+          "next_tool": "runs",
+          "cited_ids": [
+            "E-1c3f479906c7"
+          ],
+          "counterevidence": []
+        }
+      ],
+      "reason": "Distinguish failure, blocking and reduced output on the path.",
+      "revision": {
+        "previous": null,
+        "current": "configuration",
+        "counterevidence": [],
+        "change": "initial"
+      },
+      "observation": {
+        "source": "runs",
+        "result": "36 records at or before the alert (policy)",
+        "signals": {
+          "failed_runs": 0,
+          "refusals": 0,
+          "partial_loss": false,
+          "input_without_output": 1,
+          "filter_changed": true,
+          "distribution_changed": false
+        }
+      }
+    },
+    {
+      "by": "policy",
+      "tool": "changes",
+      "hypotheses": [
+        {
+          "hypothesis_id": "configuration",
+          "expected_observation": "revised_allowlist",
+          "next_tool": "changes",
+          "cited_ids": [
+            "E-1c3f479906c7",
+            "E-8e99b00ef717",
+            "E-24d85280350f"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "throughput",
+          "expected_observation": "test_eligibility",
+          "next_tool": "changes",
+          "cited_ids": [
+            "E-1c3f479906c7",
+            "E-8e99b00ef717",
+            "E-24d85280350f"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "unclassified",
+          "expected_observation": "check_rule_history",
+          "next_tool": "changes",
+          "cited_ids": [
+            "E-1c3f479906c7",
+            "E-8e99b00ef717",
+            "E-24d85280350f"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "input_shift",
+          "expected_observation": "stable_allowlist",
+          "next_tool": "changes",
+          "cited_ids": [
+            "E-1c3f479906c7",
+            "E-8e99b00ef717",
+            "E-24d85280350f"
+          ],
+          "counterevidence": [
+            "E-24d85280350f",
+            "E-8e99b00ef717"
+          ]
+        }
+      ],
+      "reason": "Check the applicable rule against observed inputs and counts.",
+      "revision": {
+        "previous": "configuration",
+        "current": "configuration",
+        "counterevidence": [],
+        "change": "retained"
+      },
+      "observation": {
+        "source": "changes",
+        "result": "4 records at or before the alert (policy)",
+        "signals": {
+          "failed_runs": 0,
+          "refusals": 0,
+          "partial_loss": false,
+          "input_without_output": 1,
+          "filter_changed": true,
+          "distribution_changed": false,
+          "changes_updates": 2
+        }
+      },
+      "verified_causes": [
+        "configuration",
+        "input_shift"
+      ]
+    }
+  ],
+  "fallback": false,
+  "proposal_review": null,
+  "read_calls_including_alert": 5,
+  "tool_budget": 5,
+  "replay_enabled": true,
+  "tool_calls": 4,
+  "signal_reads": 1,
+  "connector": "normalized freshness v4",
+  "duration_ms": 31.59,
+  "simulation_seed": 17,
+  "simulation_source": "Synthetic shipment lab (changing, offline)",
+  "measured_runtime": {
+    "wall_ms": 31.665,
+    "cpu_ms": 46.875,
+    "cpu_pct_single_core": 148.0,
+    "peak_python_kib": 92.8,
+    "rss_before_mib": 32.97,
+    "rss_after_mib": 33.09
+  }
+}

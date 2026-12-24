@@ -1,0 +1,110 @@
+{
+  "metrics": {
+    "report": {
+      "alert": {
+        "target": "analytics",
+        "at": "2027-01-05T09:01:20Z",
+        "window_start": "2027-01-05T09:01:10Z",
+        "metric": "delivery_delay_seconds",
+        "observed": 20,
+        "threshold": 10,
+        "comparator": ">="
+      },
+      "verdict": "undetermined",
+      "domain": "Monitoring",
+      "severity": "unknown",
+      "finding": {
+        "statement": "Reported delivery delay seconds was 20 s.",
+        "evidence_ids": [
+          "alert"
+        ]
+      },
+      "diagnosis": {
+        "kind": "insufficient",
+        "causes": [],
+        "evidence_ids": []
+      },
+      "confidence": "unresolved",
+      "root_cause": null,
+      "chain": [],
+      "alternatives": [],
+      "missing": [
+        "Obtain a unique direct target measurement for the exact alert time."
+      ],
+      "actions": [],
+      "episodes": [],
+      "throughput": [],
+      "hypotheses": [],
+      "safety": {
+        "mode": "read_only",
+        "remediation": "disabled",
+        "human_approval_required": true
+      },
+      "confidence_detail": {
+        "incident": {
+          "level": "unresolved",
+          "reason": "The available readings cannot resolve this signal.",
+          "evidence_ids": [
+            "alert"
+          ],
+          "needed": [
+            "Obtain a unique direct target measurement for the exact alert time."
+          ]
+        },
+        "root_cause": {
+          "level": "unresolved",
+          "reason": "A unique cause has not been established.",
+          "evidence_ids": [],
+          "needed": [
+            "Obtain a unique direct target measurement for the exact alert time."
+          ]
+        },
+        "factors": []
+      },
+      "evidence": [
+        {
+          "source": "alert",
+          "record": {
+            "target": "analytics",
+            "at": "2027-01-05T09:01:20Z",
+            "window_start": "2027-01-05T09:01:10Z",
+            "metric": "delivery_delay_seconds",
+            "observed": 20,
+            "threshold": 10,
+            "comparator": ">=",
+            "id": "alert",
+            "component": "analytics"
+          }
+        }
+      ]
+    },
+    "usage": {
+      "mode": "withdrawal",
+      "execution": "reverification",
+      "decisions": [],
+      "proposal_review": null,
+      "tool_calls": 0,
+      "model_calls": 0,
+      "provider_attempts": 0,
+      "accepted_choices": 0,
+      "total_tokens": 0,
+      "replay_enabled": true
+    },
+    "experiment": null,
+    "verdict": "undetermined",
+    "domain": "Monitoring",
+    "confidence": "unresolved",
+    "cause": null,
+    "missing": [
+      "Obtain a unique direct target measurement for the exact alert time."
+    ],
+    "finding": "Reported delivery delay seconds was 20 s.",
+    "replay": null,
+    "diagnosis": {
+      "kind": "insufficient",
+      "causes": [],
+      "evidence_ids": []
+    },
+    "observations": {}
+  }
+}

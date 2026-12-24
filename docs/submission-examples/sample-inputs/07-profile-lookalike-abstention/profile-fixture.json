@@ -1,0 +1,33 @@
+{
+  "title": "Payment authorization latency spike",
+  "incident": "INC-2026-1222-084",
+  "service": "payment-api",
+  "graph": [
+    [
+      "web-checkout",
+      "payment-api",
+      "request"
+    ],
+    [
+      "payment-api",
+      "orders-db",
+      "connection pool"
+    ],
+    [
+      "payment-api",
+      "fraud-engine",
+      "risk check"
+    ],
+    [
+      "orders-db",
+      "notification-worker",
+      "CDC"
+    ]
+  ],
+  "baseline": "320 ms",
+  "signal": "p95 latency",
+  "threshold": "1.0 s",
+  "domain": "Payments",
+  "value": null,
+  "severity": "unknown"
+}

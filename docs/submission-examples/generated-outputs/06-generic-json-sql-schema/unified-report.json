@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "origin": "Local JSON evidence bundle",
+  "alert": {
+    "target": "orders-loader",
+    "metric": "orders transformation failures",
+    "at": "2026-12-23T10:10:00+00:00",
+    "observed": 42,
+    "comparator": ">",
+    "threshold": 5
+  },
+  "verdict": "PROBABLE_RCA",
+  "domain": "schema_or_data_contract",
+  "severity": "high",
+  "diagnosis": {
+    "statement": "Probable schema or data contract at orders-loader. An engineer must confirm the causal mechanism.",
+    "evidence_ids": [
+      "EV-a8903188a223c5",
+      "EV-483bc5cce9b64a",
+      "EV-42b6ae7d47d2c0"
+    ],
+    "verified": false
+  },
+  "confidence": {
+    "value": 65,
+    "explanation": "Specific signal, two evidence types and separation from alternatives."
+  },
+  "missing": [],
+  "evidence": [
+    {
+      "id": "EV-483bc5cce9b64a",
+      "kind": "log",
+      "source": "logs",
+      "at": "2026-12-23T10:05:00+00:00",
+      "detail": "SQL transformation failed: column customer_region not found"
+    },
+    {
+      "id": "EV-42b6ae7d47d2c0",
+      "kind": "log",
+      "source": "logs",
+      "at": "2026-12-23T10:06:00+00:00",
+      "detail": "Retry exhausted after relation lookup error"
+    },
+    {
+      "id": "EV-a8903188a223c5",
+      "kind": "metric",
+      "source": "metrics",
+      "at": "2026-12-23T10:04:00+00:00",
+      "detail": "Metric failed_rows=42 rows; baseline=1"
+    },
+    {
+      "id": "EV-c791f2fa17dd4f",
+      "kind": "change",
+      "source": "changes",
+      "at": "2026-12-23T10:01:00+00:00",
+      "detail": "Deployment changed dbt model projection"
+    }
+  ],
+  "hypotheses": [
+    {
+      "title": "orders-loader",
+      "support": [
+        "EV-a8903188a223c5",
+        "EV-483bc5cce9b64a",
+        "EV-42b6ae7d47d2c0"
+      ],
+      "counterevidence": [],
+      "assessment": "probable_candidate"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-23T10:01:00+00:00",
+      "stage": "change",
+      "detail": "orders-loader \u00b7 EV-c791f2fa17dd4f"
+    },
+    {
+      "at": "2026-12-23T10:04:00+00:00",
+      "stage": "metric",
+      "detail": "orders-loader \u00b7 EV-a8903188a223c5"
+    },
+    {
+      "at": "2026-12-23T10:05:00+00:00",
+      "stage": "log",
+      "detail": "orders-loader \u00b7 EV-483bc5cce9b64a"
+    },
+    {
+      "at": "2026-12-23T10:06:00+00:00",
+      "stage": "log",
+      "detail": "orders-loader \u00b7 EV-42b6ae7d47d2c0"
+    }
+  ],
+  "usage": {
+    "execution": "offline_rules",
+    "tool_calls": 0,
+    "provider_attempts": 0,
+    "total_tokens": 0,
+    "model": null,
+    "fallback": false,
+    "request_budget": 0
+  },
+  "safety": {
+    "read_only": true,
+    "target_writes": 0,
+    "human_approval_required": true
+  }
+}

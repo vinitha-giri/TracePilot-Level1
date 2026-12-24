@@ -1,0 +1,76 @@
+{
+  "metrics": [
+    {
+      "id": "E-a4a53020b95d",
+      "at": "2027-01-05T09:00:45Z",
+      "component": "analytics",
+      "last_write_utc": "2027-01-05T09:00:45Z",
+      "batch": "B-f86b1f0b0c2b",
+      "delivered": 108,
+      "expected": 108
+    },
+    {
+      "id": "E-8f0151c1121f",
+      "at": "2027-01-05T09:00:50Z",
+      "component": "analytics",
+      "last_write_utc": "2027-01-05T09:00:50Z",
+      "batch": "B-4cd8b056a8f8",
+      "delivered": 108,
+      "expected": 108
+    },
+    {
+      "id": "E-143f7d4de6e3",
+      "at": "2027-01-05T09:00:55Z",
+      "component": "analytics",
+      "last_write_utc": "2027-01-05T09:00:55Z",
+      "batch": "B-e39fb4948ad5",
+      "delivered": 108,
+      "expected": 108
+    },
+    {
+      "id": "E-6dcb82c9e599",
+      "at": "2027-01-05T09:01:00Z",
+      "component": "analytics",
+      "last_write_utc": "2027-01-05T09:01:00Z",
+      "batch": "B-9706055429ce",
+      "delivered": 108,
+      "expected": 108
+    },
+    {
+      "id": "E-a2264d560168",
+      "at": "2027-01-05T09:01:05Z",
+      "component": "analytics",
+      "last_write_utc": "2027-01-05T09:01:05Z",
+      "batch": "B-c4b0343f9cfe",
+      "delivered": 108,
+      "expected": 108
+    },
+    {
+      "id": "E-b4384c82277f",
+      "at": "2027-01-05T09:01:10Z",
+      "component": "analytics",
+      "last_write_utc": "2027-01-05T09:01:10Z",
+      "batch": "B-2db958ae6827",
+      "delivered": 108,
+      "expected": 108
+    },
+    {
+      "id": "E-2f084d40d5ff",
+      "at": "2027-01-05T09:01:15Z",
+      "component": "analytics",
+      "last_write_utc": "2027-01-05T09:01:15Z",
+      "batch": "B-d32c58bbadcc",
+      "delivered": 108,
+      "expected": 108
+    },
+    {
+      "id": "E-6f187489d8e6",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "last_write_utc": "2027-01-05T09:01:20Z",
+      "batch": "B-dedf0440a100",
+      "delivered": 108,
+      "expected": 108
+    }
+  ]
+}

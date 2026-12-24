@@ -1,9 +1,9 @@
 # TracePilot Level 1 — Usage Declaration
 
 **Hackathon:** IIT Madras FedEx SMART Center Hackathon 2027 (SHAASTRA 2027)  
-**Project:** TracePilot (`Gopal1909/TracePilot-Level1`, branch `tracepilot-unified`)  
-**Team Members:** Vishwanath Venugopal & Vinitha Giri *(verify spelling & eligibility prior to submission)*  
-**Base Verified Commit:** `ddc4e9f2afcaba76a51be21265df99e46c12e281` *(update if a newer commit is submitted)*  
+**Project:** TracePilot (`vinitha-giri/TracePilot-Level1`, branch `main`)  
+**Team Members:** Vishwanath Venugopal & Vinitha Giri  
+**Merged Submission Commit:** `3f6fdabfbf35ec3cf8c3e3ad833d3fd5b556cc8f` (PR #1 merging `ddc4e9f` and `7634311`)  
 **Runtime Environment:** Windows 11, CPython 3.13.12, SQLite 3.50.4, pure Python standard library (zero third-party runtime packages)
 
 ---
@@ -65,7 +65,7 @@ AI coding assistants and local open-source tools were used during **development,
 | **Codex** (OpenAI) | Development assistance | Integration, refactoring, testing, review, and documentation for the unified branch. Historical session token counts and exact model snapshots are unavailable in repository records. |
 | **ChatGPT** (OpenAI) | Development assistance | Design discussion, architecture review, and documentation drafting assistance reported by the team. Exact historical token counts, dates, and prompt logs are unavailable in repository records. |
 | **Antigravity** (Google DeepMind) | Submission preparation | Final compliance audit, sample generation, demonstration video recording, presentation creation, design/usage document updates, and packaging on 24 December 2026. Session token counts are unavailable here. |
-| **Anthropic Claude** *(author confirmation required)* | Prior teammate branch | Teammate's earlier template (`vinitha-giri/TracePilot-Level1@b6987d8`) lists `Claude (claude-sonnet-5-6, Anthropic)` for writing code, tests, evaluation cases, and documentation. **Exact model ID, version, dates, and usage must be confirmed by Vinitha Giri.** |
+| **Anthropic Claude** | Prior teammate branch | Earlier declaration (`vinitha-giri/TracePilot-Level1@b6987d8`, `SUBMISSION_USAGE_DECLARATION_TEMPLATE.md`) records `Claude (claude-sonnet-5-6, Anthropic)` for writing code, tests, evaluation cases, and documentation. Token counts, prompts, and costs were not recorded in repository history. |
 | **Local QA & Packaging Tools** | Non-runtime tooling | Playwright for Python (Apache-2.0), Chromium, `jsonschema` (MIT), `psutil`, `python-pptx` (MIT), `Pillow` (HPND), `ReportLab` (BSD), `pypdfium2`, `ffmpeg`, Microsoft PowerPoint (for PDF rendering/QA). None are imported or required by `service.py`. |
 
 No private conversations, account IDs, API keys, subscription tiers, or billing details are disclosed in this document.
