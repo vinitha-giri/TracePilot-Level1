@@ -10,6 +10,7 @@ from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from threading import Lock
 from typing import Any
+from profile_fixtures import FAULT_VALUES, stream_confirmers
 import time
 
 @dataclass(frozen=True)
@@ -42,14 +43,6 @@ SCHEMAS: dict[str, tuple[MetricDefinition, ...]] = {
     ),
 }
 
-# Values are generated as an evolving stream, with a normal warm-up and an injected
-# incident phase. The detector sees values only; it does not receive the phase label.
-FAULT_VALUES = {
-    "payment": {"api_latency_p95": 4820, "pool_utilization": 100, "http_5xx_rate": 8.7, "db_query_p95": 41},
-    "freshness": {"freshness_lag": 47, "producer_heartbeat_age": 2820, "ingest_rate": 0, "consumer_cpu": 8},
-    "deploy": {"http_5xx_rate": 12.4, "tax_dependency_errors": 1842, "orders_db_p95": 32, "payment_dependency_p95": 110},
-}
-
 class SyntheticTelemetryStream:
     def __init__(self, history_size: int = 120):
         self._lock = Lock()
@@ -80,7 +73,8 @@ class SyntheticTelemetryStream:
             point = {"sequence": seq, "timestamp": datetime.now(timezone.utc).isoformat(),
                      "scenario": scenario, "values": values}
             self._history[scenario].append(point)
-            return {"point": point, "metrics": metrics, "history": list(self._history[scenario]),
+            return {"confirmers": stream_confirmers(scenario, incident_phase, time.time()),
+                    "point": point, "metrics": metrics, "history": list(self._history[scenario]),
                     "source": "TracePilot synthetic streaming telemetry", "mode": "SYNTHETIC_READ_ONLY"}
 
 class MultiSignalAnomalyDetector:
@@ -115,30 +109,12 @@ def next_observation(scenario: str) -> dict[str, Any]:
 
 
 def evidence_for(scenario: str, payload: dict[str, Any]):
-    """Translate observed stream metrics into typed evidence for the verifier."""
+    """Attach stream provenance only. The verifier derives support from actual values."""
     from agentic import Evidence
-    mapping = {
-      "payment": {
-        "api_latency_p95": (("pool",), ()), "pool_utilization": (("pool",), ()),
-        "http_5xx_rate": (("pool",), ()), "db_query_p95": ((), ("query",)),
-      },
-      "freshness": {
-        "freshness_lag": (("producer",), ()), "producer_heartbeat_age": (("producer",), ()),
-        "ingest_rate": (("producer",), ()), "consumer_cpu": ((), ("consumer",)),
-      },
-      "deploy": {
-        "http_5xx_rate": (("config",), ()), "tax_dependency_errors": (("config",), ()),
-        "orders_db_p95": ((), ("database",)), "payment_dependency_p95": ((), ("payment",)),
-      },
-    }
-    result=[]
-    for metric in payload.get("metrics", []):
-        supports, contradicts=mapping[scenario][metric["name"]]
-        result.append(Evidence(
-          id=f"LIVE-{payload['point']['sequence']:04d}-{metric['name']}", kind="stream_metric",
-          observation=f"{metric['name']} observed {metric['value']} {metric['unit']} (baseline {metric['baseline']}; threshold {metric['threshold']}).",
-          interpretation=("Threshold breach supports the mapped fault hypothesis." if metric["anomalous"] else "Normal-range observation weakens the mapped alternative."),
-          supports=supports if metric["anomalous"] else (),
-          contradicts=contradicts if not metric["anomalous"] else (),
-          weight=2.2 if metric["anomalous"] else .85))
-    return result
+    return [Evidence(
+        id=f"LIVE-{payload['point']['sequence']:04d}-{m['name']}",
+        kind="stream_metric", signal=m["name"], source="synthetic-stream",
+        observed_at=payload["point"]["timestamp"],
+        observation=f"{m['name']} observed {m['value']} {m['unit']}.",
+        interpretation="See the measured value and threshold in the assessment.")
+        for m in payload["metrics"]]

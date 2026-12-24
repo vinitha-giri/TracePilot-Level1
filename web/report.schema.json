@@ -1,0 +1,672 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TracePilot Level 1 report v0.3",
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statement",
+        "evidence_ids"
+      ],
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "grade": {
+      "type": "object",
+      "required": [
+        "level",
+        "reason",
+        "evidence_ids",
+        "needed"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unresolved",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "needed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "level": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "factor": {
+      "enum": [
+        "configuration",
+        "input_shift",
+        "contract",
+        "dependency",
+        "authorization",
+        "authentication",
+        "permission",
+        "rate_limiting",
+        "api_failure",
+        "cpu_saturation",
+        "pool_exhaustion",
+        "connection_failure",
+        "network_timeout",
+        "network_latency",
+        "discovery_failure",
+        "write_rejection"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "alert",
+    "verdict",
+    "domain",
+    "severity",
+    "finding",
+    "root_cause",
+    "confidence",
+    "chain",
+    "alternatives",
+    "missing",
+    "evidence",
+    "actions",
+    "diagnosis",
+    "episodes",
+    "throughput",
+    "safety",
+    "confidence_detail",
+    "hypotheses"
+  ],
+  "properties": {
+    "alert": {
+      "type": "object"
+    },
+    "verdict": {
+      "enum": [
+        "incident",
+        "false_alarm",
+        "undetermined"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "none",
+        "unknown"
+      ]
+    },
+    "finding": {
+      "$ref": "#/$defs/claim"
+    },
+    "root_cause": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/claim"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unresolved"
+      ]
+    },
+    "chain": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      },
+      "minItems": 0
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hypothesis",
+          "assessment",
+          "evidence_ids"
+        ],
+        "properties": {
+          "hypothesis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment": {
+            "enum": [
+              "supported",
+              "weakened",
+              "open"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "record"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "record": {
+            "type": "object",
+            "required": [
+              "id",
+              "at",
+              "component"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "component": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool",
+          "purpose",
+          "result"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "diagnosis": {
+      "type": "object",
+      "required": [
+        "kind",
+        "causes",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "single",
+            "multiple",
+            "interacting",
+            "ambiguous",
+            "insufficient",
+            "false_alarm"
+          ]
+        },
+        "causes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/factor"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "component",
+          "role",
+          "causes",
+          "statement",
+          "evidence_ids"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "initiating",
+              "sustaining",
+              "recovered",
+              "contributing"
+            ]
+          },
+          "causes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/factor"
+            }
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "replay": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "throughput": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "basis",
+          "at",
+          "component",
+          "rows_in",
+          "rows_out",
+          "expected",
+          "evidence_ids"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "partial_loss",
+              "lower_input",
+              "uncertain"
+            ]
+          },
+          "basis": {
+            "enum": [
+              "historical_yield",
+              "declared",
+              "missing_baseline"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rows_in": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rows_out": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expected": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "safety": {
+      "type": "object",
+      "required": [
+        "mode",
+        "remediation",
+        "human_approval_required"
+      ],
+      "properties": {
+        "mode": {
+          "const": "read_only"
+        },
+        "remediation": {
+          "const": "disabled"
+        },
+        "human_approval_required": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "confidence_detail": {
+      "type": "object",
+      "required": [
+        "incident",
+        "root_cause",
+        "factors"
+      ],
+      "properties": {
+        "incident": {
+          "$ref": "#/$defs/grade"
+        },
+        "root_cause": {
+          "$ref": "#/$defs/grade"
+        },
+        "factors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "factor",
+              "at",
+              "role",
+              "level",
+              "reason",
+              "evidence_ids",
+              "needed"
+            ],
+            "properties": {
+              "factor": {
+                "$ref": "#/$defs/factor"
+              },
+              "at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "initiating",
+                  "sustaining",
+                  "recovered",
+                  "contributing"
+                ]
+              },
+              "level": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low",
+                  "unresolved",
+                  "not_applicable"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "needed": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hypothesis_id",
+          "assessment",
+          "support",
+          "counterevidence"
+        ],
+        "properties": {
+          "hypothesis_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment": {
+            "enum": [
+              "supported",
+              "weakened",
+              "open"
+            ]
+          },
+          "support": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "counterevidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "enum": [
+              "false_alarm",
+              "undetermined"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "root_cause": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "undetermined"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "missing": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "incident"
+          },
+          "root_cause": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "missing": {
+            "minItems": 1
+          },
+          "confidence": {
+            "const": "unresolved"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "root_cause": {
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "const": "incident"
+          },
+          "chain": {
+            "minItems": 1
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

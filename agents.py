@@ -1,21 +1,39 @@
 """Seven investigation agents over one run's evidence. They explain and time-order the
 deterministic assessment (signature.py); they never upgrade a verdict."""
-import json, math, os, time
+import math, os, time
 from datetime import datetime, timezone
 import signature
+from generic_investigator import _clean
+from providers import strict_json
 
-def load_events(service, synthetic, now):
+def load_events(service, synthetic, now, observations=()):
     """Change events: a labelled fixture for synthetic runs, else TRACEPILOT_CHANGE_EVENTS (JSON list)."""
     if synthetic:
-        first = {"payment-api": ("deployment", "synthetic payment-api v2.8.4 release"),
-                 "checkout-api": ("configuration", "synthetic config revision 7 (tax_endpoint)")}.get(service)
-        before = [{"service": service, "type": first[0], "description": first[1], "time": now - 120, "source": "synthetic"}] if first else []
-        return before + [{"service": service, "type": "deployment", "description": "synthetic later release", "time": now, "source": "synthetic"}]
+        from profile_fixtures import change_events
+        return change_events(service, now, observations)
     path = os.environ.get("TRACEPILOT_CHANGE_EVENTS")
     if not path:
         return None
-    with open(path, encoding="utf-8") as handle:
-        return [dict(e, source="change-file") for e in json.load(handle) if e.get("service") == service]
+    with open(path, "rb") as handle:
+        raw = handle.read(1_000_001)
+    if len(raw) > 1_000_000:
+        raise ValueError("Oversized change file")
+    events = strict_json(raw)
+    if not isinstance(events, list) or len(events) > 2000:
+        raise ValueError("Expected a bounded list of change events")
+    rows = []
+    for event in events:
+        if not isinstance(event, dict) or event.get("service") != service:
+            continue
+        when = event.get("time")
+        text = event.get("description")
+        description, injection, _ = _clean(text if isinstance(text, str) else "")
+        kind = event.get("type")
+        rows.append({"service": service, "source": "change-file",
+                     "type": kind if kind in ("configuration", "deployment", "release", "commit") else "change",
+                     "time": when if type(when) in (int, float) and 0 <= when < 1e12 else None,
+                     "description": "[untrusted instruction omitted]" if injection else description[:300]})
+    return rows
 
 def _condition_statuses(hypotheses):
     """Return separate lists for genuinely missing and conflicting readings."""
@@ -27,7 +45,7 @@ def _condition_statuses(hypotheses):
 
 def investigate(key, result, graph, events_loader, now):
     a, obs = result["assessment"], result["observations"]
-    usable = [o for o in obs if not signature.problem(o, now) and "OBS-" + o["name"] not in result["withdrawn_evidence"]]
+    usable = [o for o in obs if not signature.problem(o, now) and not o.get("withdrawn")]
     checks = {c["condition"]: c for h in a["hypotheses"] for c in h["conditions"]}
 
     def look(conditions):
@@ -126,14 +144,30 @@ def investigate(key, result, graph, events_loader, now):
         reports.append(report)
     return reports
 
-def apply(key, result, graph, synthetic, now):
+def apply(key, result, graph, synthetic, now, *, replay=None):
     service = signature.SERVICES[key]
-    reports = investigate(key, result, graph, lambda: load_events(service, synthetic, now), now)
+    def captured_events():
+        if replay is None:
+            events = load_events(service, synthetic, now, result["observations"])
+        elif "change_events" not in replay:
+            raise ValueError("Change events were unavailable during capture")
+        else:
+            events = replay["change_events"]
+        result["change_events"] = events
+        return events
+
+    reports = investigate(key, result, graph, captured_events, now)
     failed = [r["agent"] for r in reports if r["status"] == "FAILED"]
     result.update(agent_reports=reports, investigation_complete=all(r["status"] == "COMPLETED" for r in reports))
     if failed and result["outcome"] == "VERIFIED":
         reason = "Investigation incomplete; failed: " + ", ".join(failed)
-        result.update(outcome="INCONCLUSIVE", status="ABSTAIN", diagnosis=None, causes=[], confidence=None)
+        result.update(outcome="INCONCLUSIVE", status="ABSTAIN", diagnosis=None, causes=[], confidence=None,
+                      leading_hypothesis=None, next_step="Resolve the failed evidence collection and investigate again.")
+        result["agent_trace"][-1].update(action="INCONCLUSIVE", reason=reason)
+        result["agents"][-1].update(observations="INCONCLUSIVE", decision="INCONCLUSIVE", reasoning_summary=reason)
+        reports[-1].update(findings=[reason], summary=reason)
+        reports[-2].update(findings=[reason], summary=reason)
+        result["assessment"]["next_step"] = result["next_step"]
         result["assessment"].update(outcome="INCONCLUSIVE", causes=[], reason=reason)
         result["verification"].update(status="ABSTAIN", reason=reason, confidence=None, winning_hypothesis=None)
         for h in result["assessment"]["hypotheses"] + result["hypotheses"]:

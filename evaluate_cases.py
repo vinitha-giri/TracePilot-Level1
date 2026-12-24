@@ -1,4 +1,4 @@
-"""Score the authoritative investigation on externally written cases (authoring rules: EVALUATION_SPEC.md).
+"""Score the authoritative investigation on externally written cases (see docs/Verification.md).
 
 This tool cannot tell whether a case file is independent. That depends on who wrote it.
 """

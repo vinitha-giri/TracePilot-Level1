@@ -20,7 +20,7 @@ _C = {
      r"blank|empty|twice|duplicat|garbled|negative|impossible|out of range|malformed|corrupt|nulls?\b", None),
  "data_pipeline": (r"\bdag\b|job|task|schedule|workflow|sensor|batch|run\b|pipeline",
      r"never (started|ran)|still waiting|did not (start|run)|stuck|hung|missed|skipped|not triggered|stall|blocked behind", None),
- "framework_or_application_code": (r"\w*error\b|exception|function|method|release|build|process|service",
+ "framework_or_application_code": (r"\b\w*error\b|exception|function|method|release|build|process|service",
      r"unhandled|traceback|stack trace|assertion|core dump|segfault", r"(type|key|attribute|index|value)error\b|nonetype|null ?pointer|nullreference"),
  "gcp_service": (r"bigquery|pub/?sub|cloud (storage|run|sql|functions)|dataflow|gcp|google cloud",
      r"internal error|unavailable|outage|degraded|backend error", None),
@@ -51,6 +51,6 @@ def adverse_text(text: str) -> str:
     return ". ".join(c for c in re.split(r"[.;!?\n]+", text) if not ROUTINE.search(c))
 
 # A mechanism word is not a failure. A diagnosis also needs a log stating an adverse effect.
-FAILED = re.compile(r"(?i)fail|\berror\b|\w+error\b|exception|reject|refus|denied|forbidden|unable|could not|cannot|timed? ?out|timeout|"
+FAILED = re.compile(r"(?i)fail|\b\w*error\b|exception|reject|refus|denied|forbidden|unable|could not|cannot|timed? ?out|timeout|"
                     r"throttl|too many|unavailable|unhandled|expired|ran out|out of (memory|space)|exceed|stuck|stall|crash|never|no longer|"
                     r"\blacks?\b|not found|missing|mismatch|slow down|back(ing)? off|\b(401|403|429|5\d\d)\b|blank|negative|twice|syntax|divides? by|missed")

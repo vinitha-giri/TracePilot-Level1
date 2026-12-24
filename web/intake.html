@@ -1,0 +1,576 @@
+<style>
+#intake{padding-block:22px 36px}
+#intake p.lede{font-size:15px;margin:7px 0 20px}
+#intake .fields{display:grid;grid-template-columns:minmax(0,1fr);gap:17px}
+#intake .fields label{display:block;font-size:13px;font-weight:600;color:var(--body)}
+#intake .fields .select,#intake .fields select{width:100%}
+#intake .fields .select{margin-top:6px}
+#intake .fields select{min-height:43px;font-size:14px}
+#intake .fields .primary{width:100%;font-size:14px;min-height:44px}
+#intake .fields small{display:block;margin-top:6px}
+#intake .fields input[type=checkbox]{min-height:0;accent-color:var(--teal)}
+#intake .safeguard{font-size:13px;color:var(--body)}
+#intake .safeguard .icon{color:var(--teal);flex:none}
+#intake .metric-value{font-size:17px;line-height:1.4}
+#intake .metric-value code{font-size:15px}
+#intake .metric+.metric{min-width:0}
+#intake .rule h3{margin-bottom:6px}
+#intake .intro{padding-top:15px}
+#intake .intro p{margin-top:9px}
+#intake .scroll{max-height:500px;overflow:auto}
+#intake .cites button{max-width:100%;text-align:left}
+#intake .details dt{font-size:13px}
+#intake .details dd{font-weight:500}
+#intake .details{padding:3px 18px 7px}
+#intake .impact-bar{margin:5px 0 11px}
+#intake .event{cursor:default}
+#intake .event:hover{background:none}
+#intake .event:last-child{padding-bottom:14px}
+#intake .warning{color:var(--amber)}
+#intake .input-log{margin:16px 0}
+#intake .input-log:empty{display:none}
+#intake-status.error{color:var(--red)}
+#intake #generic-input{font:13px/1.6 var(--mono);min-height:310px;resize:vertical;padding:16px;background:#090f16;color:#c3e5f7;max-width:100%;width:100%;border:1px solid #334050;border-radius:9px}
+#generic-file{display:block;width:100%;font-size:13px;margin-top:6px}
+#telemetry-layout{display:grid;grid-template-columns:minmax(315px,1fr) minmax(0,1.7fr);gap:var(--gap);align-items:start}
+#profile-history .link{font:12px var(--mono)}
+#intake-tabs{margin-bottom:18px}
+#intake #intake-note{margin-top:12px}
+#intake #intake-actions{gap:10px}
+#intake #intake-actions button{min-height:36px}
+#intake-list .record{padding-inline:17px}
+#intake-list .record .grow{overflow-wrap:anywhere}
+#intake .mini{font:12px var(--mono)}
+#intake .edge-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+#intake .edge-row .icon{color:var(--teal)}
+#intake .edge-row code:last-child{text-align:right}
+#intake .impact-bar div{min-width:0}
+#intake-status:empty{display:none}
+#intake-status{margin:16px 0 0;padding:14px;border:1px solid var(--edge);background:var(--panel);border-radius:8px}
+@media(max-width:850px){
+ #telemetry-layout{grid-template-columns:minmax(0,1fr)}
+ #intake .fields{gap:13px}
+ #intake #generic-input{min-height:220px}
+ #intake #intake-actions button{font-size:12px;min-height:39px;padding-inline:9px}
+ #intake .metrics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #intake .metric-value{font-size:15px}
+ #intake .metric-value code{font-size:13px}
+ #intake .metric-label{gap:5px}
+ #intake-list .record{padding-inline:12px}
+ #intake .rule{padding:14px}
+}
+</style>
+<section id="intake" hidden>
+  <div id="generic-panel" hidden>
+    <h1>Investigate a JSON bundle</h1>
+    <p class="lede">Compare logs, metrics, changes, tickets and traces across components. A probable finding still needs human review.</p>
+    <div class="grid">
+      <section class="panel">
+        <div class="heading">
+          <h2><label for="generic-input">Incident bundle</label></h2>
+          <div class="line"><button id="generic-load">Load example</button><button class="link" id="generic-clear">Clear</button></div>
+        </div>
+        <div class="fields pad">
+          <textarea id="generic-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="generic-hint" placeholder='Paste JSON here or load the synthetic example.'></textarea>
+          <div>
+            <label for="generic-file">Or choose a JSON file</label>
+            <input type="file" id="generic-file" accept=".json,application/json">
+            <small id="generic-hint">Up to 1 MB. Remove secrets and personal details before loading any file.</small>
+          </div>
+          <div class="line safeguard" id="generic-note"></div>
+          <button id="generic-run" class="primary">Investigate bundle</button>
+        </div>
+      </section>
+      <aside class="panel">
+        <div id="format-heading"></div>
+        <article class="rule"><h3>1. Describe the alert</h3><p>Include a signal, its observed value, a threshold and the detection time with a time zone.</p></article>
+        <article class="rule"><h3>2. Supply the sources</h3><p>Combine timestamped evidence for each component. Include dependencies when you know which services rely on one another.</p></article>
+        <article class="rule"><h3>3. Check the result</h3><p>Follow the citations, compare competing explanations and export the review package.</p></article>
+        <article class="rule"><h3>Local analysis only</h3><p>The service processes the bundle in memory, uses offline rules and sends no data to a model. Clear the editor after reviewing sensitive material.</p></article>
+      </aside>
+    </div>
+  </div>
+  <div id="telemetry-panel" hidden>
+    <h1>Investigate telemetry</h1>
+    <p class="lede">Check a service against a metric profile. Each run captures one snapshot and checks it for gaps, stale readings and contradictions.</p>
+    <div id="telemetry-layout">
+      <section class="panel">
+        <div id="telemetry-heading"></div>
+        <div class="fields pad">
+          <div><label for="telemetry-source">Data source</label><div id="source-picker"></div><small id="source-help"></small></div>
+          <div><label for="telemetry-profile">Metric profile</label><div id="profile-picker"></div></div>
+          <div hidden id="case-config"><label for="telemetry-case">Synthetic case</label><div id="case-picker"></div></div>
+          <div hidden id="profile-opt">
+            <label><input type="checkbox" id="profile-gemini"> Use Gemini to rank synthetic evidence</label>
+            <small>One authorized request from the shared session budget. Charges may apply. Only the evidence index is sent.</small>
+          </div>
+          <div id="profile-policy" class="line safeguard"></div>
+          <button id="telemetry-run" class="primary">Investigate snapshot</button>
+        </div>
+      </section>
+      <aside class="stack">
+        <section class="panel">
+          <div id="preflight-heading"></div>
+          <div id="preflight"></div>
+        </section>
+        <section class="panel">
+          <div id="profile-history-heading"></div>
+          <div id="profile-history" class="scroll"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <div id="intake-status" role="status"></div>
+  <section id="intake-report" hidden>
+    <div class="spread" id="intake-actions">
+      <button id="intake-back">Back to source</button>
+      <div class="line">
+        <button id="intake-markdown">Review package</button>
+        <button id="intake-json">Export JSON</button>
+      </div>
+    </div>
+    <div id="intake-note"></div>
+    <div id="intake-summary"></div>
+    <nav class="tabs" id="intake-tabs" aria-label="Investigation sections"></nav>
+    <div id="intake-content"></div>
+  </section>
+  <footer class="spread"><span>Read only · Human approval required for any action</span><span>No remediation available</span></footer>
+</section>
+<script>
+{
+  const panel=$('intake')
+  $('monitoring').after(panel)
+  const generic=$('generic-input'), profile=()=>$('telemetry-profile').value
+  const source=()=>$('telemetry-source').value, fixture=()=>source()==='synthetic'
+  const profiles=[['payment','Payment API · latency'],['freshness','Inventory sync · freshness'],['deploy','Checkout API · errors']]
+  const testCases=[['fault','Fault'],['normal','Normal'],['unknown','Unknown mechanism'],['lookalike','Lookalike'],
+    ['conflict','Contradictory readings'],['missing','Missing evidence'],['multiple','Multiple faults']]
+  put('source-picker',select('telemetry-source','Data source',[['otlp','OpenTelemetry · OTLP/HTTP'],
+    ['prometheus','Prometheus · query only'],['synthetic','Synthetic profile lab']],'otlp','layers'))
+  put('profile-picker',select('telemetry-profile','Metric profile',profiles,'payment'))
+  put('case-picker',select('telemetry-case','Synthetic case',testCases,'fault'))
+  put('format-heading',heading('code','Bundle format'))
+  put('telemetry-heading',heading('change','Snapshot settings'))
+  put('preflight-heading',heading('pulse','Source readiness',html`<button class="link" id="preflight-refresh">${icon('restart')}Refresh</button>`))
+  put('profile-history-heading',heading('clock','Recent telemetry reports'))
+  for(const [id,symbol] of Object.entries({'generic-run':'search','telemetry-run':'search','intake-back':'back','intake-json':'file',
+    'intake-markdown':'read','generic-load':'flask'}))$(id).insertAdjacentHTML('afterbegin',icon(symbol).value)
+
+  let isGeneric=false, ready=null, response=null, original=null, withdrawn=[], example=false, busy=false, archived=false
+  const post=body=>({method:'POST',headers:{'Content-Type':'application/json','X-TracePilot':'investigate'},body})
+  async function request(path,options={}){
+    const reply=await fetch(path,{cache:'no-store',redirect:'error',...options})
+    const data=await reply.json()
+    if(!reply.ok)throw Error(data.error||'The service rejected this request.')
+    return data
+  }
+  function status(message='',failed=false){
+    $('intake-status').classList.toggle('error',failed)
+    put('intake-status',message)
+    if(failed)$('intake-status').scrollIntoView({block:'nearest'})
+  }
+  async function action(message,run){
+    if(busy)return
+    busy=true
+    const fields=document.querySelectorAll('#modebar button,#intake button,#intake select,#intake textarea,#intake input')
+    const enabled=[...fields].filter(f=>!f.disabled)
+    enabled.forEach(f=>f.disabled=true)
+    status(message)
+    try{
+      await run()
+      status()
+    }catch(error){
+      status(error instanceof SyntaxError||error instanceof TypeError?'Could not read the input or reach the local service. Check the format and connection.':error.message,true)
+    }finally{
+      enabled.forEach(f=>f.disabled=false)
+      busy=false
+    }
+  }
+  function settings(){
+    const multiple=$('telemetry-case').querySelector('[value=multiple]')
+    multiple.disabled=profile()!=='deploy'
+    if(multiple.disabled&&multiple.selected)$('telemetry-case').value='fault'
+    $('case-config').hidden=!fixture()
+    $('profile-opt').hidden=!fixture()||!(ready?.session_remaining>0)
+    if($('profile-opt').hidden)$('profile-gemini').checked=false
+    put('source-help',{
+      otlp:'Reads matching samples already received by the local OTLP listener. Upstream origin is unverified.',
+      prometheus:'Runs the configured read-only queries when you start. No queries run on page load.',
+      synthetic:'Uses reproducible synthetic readings. No production connection.'
+    }[source()])
+    put('profile-policy',html`${icon('read')}${$('profile-gemini').checked?'Gemini ranking · Local verification':'Offline rules · No model requests'}`)
+  }
+  for(const id of ['telemetry-source','telemetry-profile','telemetry-case'])$(id).onchange=()=>{
+    $('profile-gemini').checked=false
+    status()
+    settings()
+  }
+  $('profile-gemini').onchange=settings
+  async function readiness(){
+    try{
+      ready=await request('/api/preflight')
+      const {telemetry:t,context_sources:c,session_remaining:remaining}=ready
+      put('preflight',html`<dl class="details">
+        ${pair('OTLP receiver',t.otlp_port?'Listening · port '+t.otlp_port:nice(t.otlp_receiver))}
+        ${pair('Prometheus',nice(t.prometheus))}
+        ${pair('Change events',nice(c.change_events))}
+        ${pair('Synthetic model budget',remaining>0?remaining+' attempts left':'Offline')}
+      </dl><article class="rule"><p>${nice(c.lineage)}</p>
+        <small>Configuration check only. A source can be configured without supplying any readings.</small></article>`)
+      if(Number.isInteger(remaining))document.dispatchEvent(new CustomEvent('model-budget',{detail:remaining}))
+    }catch{
+      ready=null
+      put('preflight',empty('Could not read local configuration.'))
+    }
+    settings()
+  }
+  async function recentProfiles(){
+    try{
+      const {runs}=await request('/api/history')
+      put('profile-history',runs.length?html`${runs.slice(0,8).map(row=>html`<div class="rule spread">
+        <div class="line"><time>${time(row.created_at)} UTC</time>${pill(friendly(row.outcome))}</div>
+        <button class="link" data-report="${row.run_id}">${row.run_id} ${icon('arrow')}</button>
+      </div>`)}`:empty('Completed profile runs will appear here.'))
+    }catch{put('profile-history',empty('History unavailable.'))}
+  }
+  $('profile-history').onclick=event=>{
+    const run=event.target.closest('button')?.dataset.report
+    if(!run)return
+    action('Opening saved report…',async()=>{
+      const data=await request('/api/dashboard?run='+encodeURIComponent(run))
+      archived=true
+      renderReport(data)
+    })
+  }
+  $('preflight-refresh').onclick=()=>{readiness();recentProfiles()}
+  function edit(){
+    response=original=null
+    archived=false
+    withdrawn=[]
+    $('intake-report').hidden=true
+    for(const id of ['intake-summary','intake-content','intake-tabs','intake-note'])$(id).replaceChildren()
+    $('generic-panel').hidden=!isGeneric
+    $('telemetry-panel').hidden=isGeneric
+    $('profile-gemini').checked=false
+    status()
+    if(!panel.hidden&&!isGeneric){
+      settings()
+      readiness()
+      recentProfiles()
+    }
+    window.scrollTo(0,0)
+  }
+  document.addEventListener('intake-mode',event=>{
+    panel.hidden=!['generic-mode','telemetry-mode'].includes(event.detail)
+    isGeneric=event.detail==='generic-mode'
+    edit()
+  })
+  $('intake-back').onclick=edit
+  function updateInput(sample=false){
+    example=sample
+    $('generic-file').value=''
+    put('generic-note',html`${icon('read')}${sample?'Synthetic example · Offline rules':'Local JSON · No model requests'}`)
+    status()
+  }
+  updateInput()
+  generic.oninput=()=>updateInput()
+  $('generic-clear').onclick=()=>{generic.value='';updateInput();generic.focus()}
+  $('generic-load').onclick=()=>action('Loading the example…',async()=>{
+    generic.value=JSON.stringify(await request('/api/generic-example'),null,2)
+    updateInput(true)
+  })
+  const limit=1000000
+  $('generic-file').onchange=()=>action('Reading the file…',async()=>{
+    const file=$('generic-file').files[0]
+    generic.value=''
+    updateInput()
+    if(!file||!file.size||file.size>limit)throw Error('Choose a nonempty JSON file up to 1 MB.')
+    generic.value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+  })
+  $('generic-run').onclick=()=>action('Checking the bundle…',async()=>{
+    const raw=generic.value
+    if(!raw.trim()||new TextEncoder().encode(raw).length>limit)throw Error('Provide a nonempty JSON bundle up to 1 MB.')
+    // Send the original text so duplicate keys remain visible to the server validator.
+    renderReport(await request('/api/generic-investigation',post(raw)))
+  })
+  function runProfile(ids=[]){
+    return action('Investigating this snapshot…',async()=>{
+      const params={scenario:profile(),case:fixture()?$('telemetry-case').value:'fault'}
+      const model=fixture()&&!ids.length&&$('profile-gemini').checked
+      const query=new URLSearchParams({...params,source:source(),withdraw:ids.join(',')})
+      if(ids.length&&!fixture())query.set('snapshot',original.result.run_id)
+      try{
+        const data=model?await request('/api/profile-plan',post(JSON.stringify(params))):
+          await request('/api/dashboard?'+query)
+        if(!ids.length)original=data
+        withdrawn=ids
+        renderReport(data)
+      }finally{
+        if(model){
+          $('profile-gemini').checked=false
+          await readiness()
+        }
+      }
+    })
+  }
+  $('telemetry-run').onclick=()=>runProfile()
+
+
+  // Both investigators share the same report envelope. Specialist explanations
+  // remain available alongside it and downloaded reports retain both views.
+  const sectionNames={overview:['grid','Overview'],hypotheses:['rank','Hypotheses'],evidence:['search','Evidence'],
+    timeline:['timeline','Timeline'],safety:['read','Safety & usage']}
+  const title=word=>nice(String(word).toLowerCase())
+  const friendly=word=>word==='PROBABLE_RCA'?'Probable cause':title(word)
+  function clock(value){
+    const d=new Date(value)
+    return value&&Number.isFinite(d.valueOf())?d.toISOString().replace('T',' ').replace('Z',' UTC'):'No event time'
+  }
+  const listText=items=>items.map(s=>html`<p>${s}</p>`)
+  const citations=ids=>ids?.length?html`<div class="cites">${uniq(ids).map(id=>html`<button data-citation="${id}">${icon('file')}${id}</button>`)}</div>`:''
+  const measurement=(symbol,name,detail)=>html`<div class="metric"><div class="metric-label">${icon(symbol)}${name}</div><div class="metric-value">${detail}</div></div>`
+  const provenance=()=>isGeneric?(example?'Synthetic example · JSON bundle':response.unified.origin):
+    ({synthetic:'Synthetic profile lab',otlp:'OTLP · External input',prometheus:'Prometheus · External query'})[response.unified.origin]||response.unified.origin
+  const score=confidence=>Number.isFinite(confidence)?num(confidence)+' / 100':'Unscored'
+  const noAlert=()=>['NO_ANOMALY','NO_INCIDENT'].includes(response.unified.verdict)
+
+  function renderReport(data){
+    response=data
+    const {alert:a,verdict,diagnosis,domain,severity,usage,evidence}=data.unified
+    const recorded=data.result
+    const theme=diagnosis.verified||noAlert()?'teal':'amber'
+    const origin=provenance()
+    $('generic-panel').hidden=$('telemetry-panel').hidden=true
+    $('intake-report').hidden=false
+    $('intake-markdown').hidden=!data.approval_package_markdown
+    put('intake-note',archived?html`<div class="callout">Saved report · No new source requests
+      ${recorded.withdrawn_evidence.length?' · Withdrawn '+recorded.withdrawn_evidence.join(', '):''}</div>`:withdrawn.length?html`<div class="banner spread">
+      <span>Rechecked offline without ${recorded.withdrawn_evidence.join(', ')} · Original verdict ${friendly(original.unified.verdict)}</span>
+      <button id="restore-profile">${icon('restart')}Restore original</button></div>`:'')
+    put('intake-summary',html`<section class="intro">
+      <div class="line title"><h1>${a.target||'Unknown target'}</h1>${pill(friendly(verdict),theme)}
+      ${severity==='none'?'':pill(nice(severity)+' severity',severity==='high'||severity==='critical'?'red':'neutral')}</div>
+      <small class="compact">${icon('read')}${origin}</small>
+      <p id="intake-diagnosis">${diagnosis.statement}</p>
+      <div class="line meta" style="margin-top:9px">${icon('clock')}
+        ${isGeneric?'Alert at ':recorded.run_id+' · Snapshot captured '}${clock(a.at)}
+        <span>·</span>${nice(usage.execution)} · ${usage.provider_attempts} provider attempts
+      </div>
+    </section>
+    <section class="panel metrics" aria-label="Alert measurements">
+      ${measurement('pulse','Signal',a.metric)}
+      ${measurement('output','Observed',html`<span>${num(a.observed)} <small> · limit ${a.comparator} ${a.threshold}</small></span>`)}
+      ${measurement('layers','Failure domain',nice(domain))}
+      ${measurement('file','Evidence records',num(evidence.length))}
+    </section>`)
+    selectSection('overview')
+    window.scrollTo(0,0)
+  }
+  function selectSection(key){
+    put('intake-tabs',html`<div class="navlinks">${Object.entries(sectionNames).map(([name,[symbol,caption]])=>html`
+      <button data-section="${name}" ${name===key?'aria-current=page':''}>${icon(symbol)}${caption}</button>`)}</div>
+      <div class="mobile-nav">${select('intake-mobile-tab','Report section',Object.entries(sectionNames).map(([name,[,caption]])=>[name,caption]),key,sectionNames[key][0])}</div>`)
+    put('intake-content',({overview:findings,hypotheses:alternatives,evidence:recordsPanel,timeline:chronology,safety:usagePanel})[key]())
+    $('intake-mobile-tab').onchange=event=>selectSection(event.target.value)
+    if(key==='evidence')$('intake-search').oninput=filterEvidence
+  }
+  function findings(){
+    const {result:r,investigation:g,unified:v}=response
+    const x=g?.explanation
+    const leading=isGeneric?g.hypotheses[0]?.score:r.leading_hypothesis?.evidence_score
+    const chain=x?.causal_chain||[]
+    const assessment=isGeneric?(x?.why_leading||v.confidence.explanation):(r.diagnosis?.why||r.verification.reason)
+    const next=isGeneric?x?.verification_needed||[]:[r.next_step]
+    const verdictText=noAlert()?'Threshold check':v.diagnosis.verified?'Verified mechanism':isGeneric?'Evidence correlation':'Verifier findings'
+    const edges=isGeneric?(g.dependency_edges||[]).map(e=>[e.upstream,e.downstream,e.source]):response.topology.edges
+    const issues=g?.data_handling?.issues||[]
+    return html`<div class="grid">
+      <div class="stack">
+        <section class="panel">${heading('search',verdictText,html`<button class="link" data-section="evidence">Inspect evidence ${icon('arrow')}</button>`)}
+          <div class="rule"><p>${assessment}</p>${citations(v.diagnosis.evidence_ids)}
+          ${r?.causality_note?html`<small>${r.causality_note}</small>`:''}</div>
+          ${chain.map(s=>html`<div class="rule"><span class="eyebrow">Step ${s.step} · ${nice(s.relation)}</span>
+            <p>${s.claim}</p>${citations(s.evidence_ids)}</div>`)}
+          ${x?.contradicting_evidence_ids?.length?html`<div class="rule"><h3>Contradicting records</h3>${citations(x.contradicting_evidence_ids)}</div>`:''}
+          ${next.length?html`<div class="rule"><h3>Human review</h3>${listText(next)}</div>`:''}
+        </section>
+        ${edges.length?html`<section class="panel">${heading('map','Dependency paths')}
+          <div class="rule"><p>${isGeneric?'Links from the supplied bundle. A dependency alone cannot establish impact.':response.topology.label}</p></div>
+          <div class="scroll">${edges.map(([from,to,via])=>html`<div class="rule">
+            <div class="edge-row"><code>${from}</code>${icon('arrow')}<code>${to}</code></div><small>${via}</small>
+          </div>`)}</div>
+        </section>`:''}
+      </div>
+      <aside class="stack">
+        <section class="panel">${heading('rank','Confidence and ranking')}
+          <dl class="details">
+            <div class="pair"><dt>Investigation confidence</dt><dd>${noAlert()?'Not applicable':score(v.confidence.value)}</dd></div>
+            <div class="pair"><dt>Leading hypothesis score</dt><dd>${leading==null?'None':num(leading)}</dd></div>
+          </dl>
+          <div class="rule"><p>${v.confidence.explanation}</p>
+          <small>Confidence uses a heuristic. Hypothesis scores rank alternatives within this investigation. Neither score represents probability.</small>
+          <button class="link" data-section="hypotheses">Compare hypotheses ${icon('arrow')}</button></div>
+        </section>
+        <section class="panel">${heading('alert','Evidence gaps and limits')}
+          <div class="rule">${v.missing.length?listText(v.missing):html`<p>No missing evidence flagged.</p>`}
+          ${issues.length?html`<small class="warning">${uniq(issues.map(row=>nice(row.type))).join(' · ')}</small>`:''}
+          </div>
+        </section>
+      </aside>
+    </div>`
+  }
+  function alternatives(){
+    const {unified:v,investigation:g,result:r}=response
+    return html`<section class="panel">${heading('rank','Competing hypotheses',pill(v.hypotheses.length+' assessed'))}
+      ${v.hypotheses.length?v.hypotheses.map((h,i)=>{
+        const candidate=g?.hypotheses[i]
+        return html`<article class="rule">
+          <div class="spread"><h3>${h.title}</h3>${pill(nice(h.assessment),'blue')}</div>
+          <p>${candidate?'Ranking score '+num(candidate.score)+' · '+candidate.evidence_types.map(nice).join(', '):r.hypotheses[i].explanation}</p>
+          ${candidate?.failure_tags.length?html`<small>${candidate.failure_tags.map(nice).join(' · ')}</small>`:''}
+          <div class="columns">
+            <div><small>Supporting evidence · ${h.support.length}</small>${citations(h.support)}</div>
+            <div><small>Counterevidence · ${h.counterevidence.length}</small>${citations(h.counterevidence)}</div>
+          </div>
+        </article>`
+      }):empty('No hypotheses qualified for comparison.')}
+    </section>
+    ${r?html`<section class="panel input-log">${heading('read','Verification conditions')}
+      ${r.assessment.hypotheses.map(h=>html`<article class="rule"><div class="spread"><h3>${h.cause}</h3>${pill(friendly(h.status))}</div>
+        <p>${h.explanation}</p><small>${h.conditions.map(row=>row.condition+' · '+row.state).join(' / ')}</small></article>`)}
+    </section>`:''}`
+  }
+  function recordsPanel(){
+    const {unified:v}=response
+    return html`<section class="panel">${heading('search','Evidence records',html`
+      <input type="search" id="intake-search" aria-label="Search evidence" placeholder="Search evidence">`)}
+      ${!isGeneric&&!archived?html`<div class="rule"><p>Open a record to withdraw it and recheck the evidence offline. Linked readings are removed together.</p></div>`:''}
+      <div id="intake-list">${v.evidence.length?v.evidence.map(e=>html`<button class="record" data-citation="${e.id}">
+        ${pill(nice(e.kind),e.kind==='excluded'?'amber':'blue')}<span class="grow"><strong>${e.detail}</strong>
+        <small>${e.id} · ${e.source}</small></span><time>${clock(e.at)}</time>${icon('right')}
+      </button>`):empty('No evidence received for this run.')}</div>
+      <p class="pad muted" id="intake-none" hidden>No records match this search.</p>
+    </section>`
+  }
+  function filterEvidence(){
+    const q=$('intake-search').value.trim().toLowerCase()
+    const rows=[...$('intake-list').children]
+    for(const row of rows)row.hidden=!row.textContent.toLowerCase().includes(q)
+    $('intake-none').hidden=rows.some(row=>!row.hidden)
+  }
+  function showEvidence(id){
+    const v=response.unified
+    const row=v.evidence.find(e=>e.id===id)
+    if(!row)return
+    const detail=(response.investigation||response.result).evidence.find(e=>e.id===id)
+    const reason=response.investigation?.explanation?.rejected_evidence.find(e=>e.evidence_id===id)?.reason
+    openDialog('Evidence record',html`<div class="pad">
+      <div class="spread">${pill(nice(row.kind),'blue')}<time>${clock(row.at)}</time></div>
+      <div class="callout">${row.detail}</div>
+      ${reason?html`<p class="warning">Excluded from support · ${nice(reason)}</p>`:''}
+      <pre id="record">${JSON.stringify(detail,null,2)}</pre>
+      ${!isGeneric&&!archived?html`<button class="link" style="margin-top:12px" id="withdraw-profile">${icon('remove')}Withdraw this evidence</button>`:''}
+    </div>`)
+    if($('withdraw-profile'))$('withdraw-profile').onclick=()=>{
+      modal.close()
+      runProfile([...withdrawn,id])
+    }
+  }
+
+
+  function chronology(){
+    const {unified:v,result:r,investigation:g}=response
+    const rows=r?.agent_trace||g?.explanation?.causal_chain||[]
+    const observations=r?.observations||[]
+    const excluded=g?.explanation?.rejected_evidence||[]
+    const changes=r?.agent_reports?.find(a=>a.agent==='Deployment and Configuration')?.timeline||[]
+    return html`<div class="columns">
+      <section class="panel" id="timeline">${heading('timeline',isGeneric?'Evidence timeline':'Investigation timeline')}
+        <article class="rule"><p>${r?.time_basis||'Evidence times come from the supplied bundle. Check exclusions before interpreting the sequence.'}</p></article>
+        <div class="event-list scroll">${v.timeline.length?v.timeline.map((e,i)=>html`
+          <article class="event blue"><span class="stamp">${icon('clock')}</span><div class="grow">
+            <div class="spread"><strong>${nice(e.stage)}</strong><time>${clock(e.at)}</time></div>
+            <span class="sub">${e.detail}</span>
+            ${isGeneric?citations([g.explanation.timeline[i].evidence_id]):''}
+          </div></article>`):empty('No timed events available.')}</div>
+      </section>
+      <aside class="stack">
+        <section class="panel" id="trace">${heading('rank',isGeneric?'Investigation findings':'Decision trace')}
+          <div class="scroll">${rows.length?rows.map(e=>html`<article class="rule">
+            <h3>${e.step}. ${e.action?friendly(e.action):nice(e.relation)}</h3>
+            <p>${e.reason||e.claim}</p>${citations(e.evidence_ids||(e.evidence_id?[e.evidence_id]:[]))}
+          </article>`):empty('No further investigation recorded.')}</div>
+        </section>
+        <section class="panel" id="eventstream">${heading('pulse',isGeneric?'Excluded from support':'Observed readings')}
+          <div class="scroll">${isGeneric?excluded.length?excluded.map(e=>html`<div class="rule">
+            <p>${nice(e.reason)}</p>${citations([e.evidence_id])}</div>`):empty('No excluded records reported.'):
+            observations.length?observations.map(o=>html`<article class="rule">
+              <div class="spread"><strong>${o.name}</strong><code>${num(o.value)} ${o.unit}</code></div>
+              <small>${o.source} · ${clock(1000*o.time)} · Age ${o.age_seconds} s</small>
+              ${o.excluded||o.withdrawn?html`<small class="warning">${o.withdrawn?'Withdrawn':nice(o.excluded)}</small>`:''}
+            </article>`):empty('No observations received.')}</div>
+        </section>
+        ${changes.length?html`<section class="panel">${heading('change','Changes')}
+          ${changes.map(c=>html`<article class="rule"><time>${clock(1000*c.time)}</time><p>${c.event}</p><small>${c.relation}</small></article>`)}
+        </section>`:''}
+      </aside>
+    </div>`
+  }
+  function usagePanel(){
+    const {unified:v,result:r}=response
+    const {usage:u,safety:s}=v
+    return html`<div class="columns">
+      <section class="panel">${heading('read','Investigation safeguards')}
+        <dl class="details">
+          ${pair('Source',provenance())}${pair('Access',s.read_only?'Read only':'Unknown')}
+          ${pair('Target writes',s.target_writes)}${pair('Human approval',s.human_approval_required?'Required':'Unknown')}
+          ${pair('Remediation','Unavailable')}
+        </dl>
+        <article class="rule"><p>${isGeneric?'The local service processes untrusted text as data. Inspect exported files for any remaining sensitive details before sharing.':
+          'Only an explicitly authorized synthetic run can request model ranking. The verifier checks each claim against the recorded measurements.'}</p></article>
+      </section>
+      <section class="panel">${heading('pulse','Recorded usage')}
+        <dl class="details">
+          ${pair('Execution',nice(u.execution))}
+          ${pair('Evidence records',v.evidence.length)}
+          ${pair('Tool calls',u.tool_calls)}
+          ${r?pair('Prometheus requests',r.safety.prometheus_requests):''}
+          ${pair('Model',u.model||'None')}
+          ${pair('Provider attempts',u.provider_attempts+(u.request_budget?' / '+u.request_budget:''))}
+          ${pair('Tokens',u.total_tokens??'Unknown')}
+          ${pair('Fallback',u.fallback?'Used':'None')}
+        </dl>
+        ${r?html`<article class="rule"><h3>Planner</h3><p>${r.planner.rationale}</p></article>`:''}
+      </section>
+    </div>`
+  }
+  $('intake-report').addEventListener('click',event=>{
+    const b=event.target.closest('button')
+    if(!b||b.disabled)return
+    if(b.dataset.citation)showEvidence(b.dataset.citation)
+    if(b.dataset.section){
+      selectSection(b.dataset.section)
+      const tabs=$('intake-tabs')
+      const current=matchMedia('(max-width:800px)').matches?$('intake-mobile-tab'):tabs.querySelector('[aria-current]')
+      current.focus({preventScroll:true})
+      if(tabs.getBoundingClientRect().top<0)tabs.scrollIntoView()
+    }
+    if(b.id==='restore-profile'){
+      withdrawn=[]
+      renderReport(original)
+    }
+  })
+  function download(markdown){
+    if(!response)return
+    const body=markdown?response.approval_package_markdown:JSON.stringify(response,null,2)
+    const blob=new Blob([body],{type:markdown?'text/markdown':'application/json'})
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(blob)
+    link.download=markdown?'tracepilot-review.md':isGeneric?'tracepilot-bundle-report.json':'tracepilot-telemetry-report.json'
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+  }
+  $('intake-json').onclick=()=>download(false)
+  $('intake-markdown').onclick=()=>download(true)
+}
+</script>

@@ -7,7 +7,9 @@ Confidence is an evidence-weighted heuristic, NOT a calibrated probability.
 from __future__ import annotations
 from dataclasses import dataclass, asdict, replace
 from typing import Any
+import re
 import time
+from collections import Counter
 from reasoning_planner import EvidencePlanner
 from datetime import datetime, timezone
 import signature
@@ -25,11 +27,6 @@ class Evidence:
     source: str = ""
     observed_at: str = ""
 
-# Scripted records that restate a measured signal. Each signal is counted once.
-RECORD_SIGNALS = {"E-101":"pool_utilization","E-103":"db_query_p95","E-105":"pool_acquire_trace_share",
-                  "E-202":"producer_heartbeat_age","E-203":"loader_failures","E-205":"consumer_cpu",
-                  "E-301":"tax_dependency_errors","E-303":"tax_error_trace_share"}
-
 def _once(items):
     """Heaviest item per underlying signal."""
     best={}
@@ -44,49 +41,102 @@ class Hypothesis:
     title: str
     explanation: str
 
-# Evidence-to-hypothesis mappings are explicit, reviewable rules. No diagnosis
-# is inferred from a scenario label alone; the verifier scores individual items.
-RULES: dict[str, dict[str, Any]] = {
- "payment": {
-  "hypotheses": [
-   Hypothesis("pool", "Database connection pool exhaustion", "Requests wait for a free database connection while SQL execution remains healthy."),
-   Hypothesis("query", "Slow database queries", "Long-running SQL consumes database capacity and delays payment requests."),
-   Hypothesis("fraud", "Fraud provider degradation", "A downstream risk dependency delays payment authorization."),
-  ],
-  "evidence": [
-   Evidence("E-101","metric","Pool active connections reached 100/100 for six consecutive samples.","The connection pool is saturated.",("pool",),(),1.4),
-   Evidence("E-102","metric","Pool wait p95 rose to 2.41 s from an 18 ms baseline.","Connection acquisition is delayed.",("pool",),(),1.5),
-   Evidence("E-103","metric","Database query p95 stayed near baseline: 41 ms versus 38 ms.","Slow SQL is unlikely.",(),("query",),1.2),
-   Evidence("E-104","change","payment-api v2.8.4 preceded the first pool-wait increase by 16 seconds.","A deployment is a plausible trigger, not proof of the exact code defect.",("pool",),(),0.7),
-   Evidence("E-105","trace","71% of payment latency is inside database connection acquisition.","Distributed traces independently localize the delay.",("pool",),("query","fraud"),1.5),
-  ]},
- "freshness": {
-  "hypotheses": [
-   Hypothesis("producer", "Upstream CDC producer stalled", "The source watermark and producer heartbeat stopped advancing, leaving downstream consumers idle."),
-   Hypothesis("consumer", "Stream consumer overload", "A backed-up consumer cannot process incoming CDC events."),
-   Hypothesis("warehouse", "Warehouse loader failure", "The downstream load process failed to refresh the inventory snapshot."),
-  ],
-  "evidence": [
-   Evidence("E-201","metric","Source watermark has not advanced since 09:42 UTC.","The staleness originates upstream.",("producer",),(),1.5),
-   Evidence("E-202","heartbeat","No producer heartbeat for 47 minutes; expected every 30 seconds.","Strong evidence of producer stoppage.",("producer",),(),1.6),
-   Evidence("E-203","job","Warehouse loader succeeded at 10:28 UTC with zero input rows.","The loader ran; it had no new source records.",("producer",),("warehouse",),1.3),
-   Evidence("E-204","lineage","inventory-cdc is the only upstream writer for the affected topic.","Localizes the fault to the producer path.",("producer",),(),1.2),
-   Evidence("E-205","metric","Consumer CPU is 8% and backlog is not growing.","Consumer overload is unlikely.",(),("consumer",),1.1),
-  ]},
- "deploy": {
-  "hypotheses": [
-   Hypothesis("config", "Configuration regression after deployment", "Proposed explanation: a changed tax endpoint is unreachable, so checkout requests fail."),
-   Hypothesis("database", "Orders database outage", "Database degradation causes checkout failures."),
-   Hypothesis("payment", "Payment provider outage", "Payment authorization dependency causes checkout failures."),
-  ],
-  "evidence": [
-   Evidence("E-301","metric","Tax dependency failures rose to 1,842/min after rollout.","The tax dependency is directly associated with the errors.",("config",),(),1.5),
-   Evidence("E-302","change","Config revision 7 changed tax_endpoint to tax-v2.internal before errors rose.","The endpoint change is temporally upstream of the failure.",("config",),(),1.3),
-   Evidence("E-303","trace","Failed request spans terminate at tax-v2.internal with connection refused.","Request traces corroborate the unreachable endpoint.",("config",),(),1.6),
-   Evidence("E-304","metric","Orders DB and payment dependency latency remain at baseline.","Shared database and payment outages are unlikely.",(),("database","payment"),1.2),
-   Evidence("E-305","health","tax-v2.internal is unreachable from the checkout namespace.","Confirms endpoint reachability failure.",("config",),(),1.4),
-  ]},
+# Profile names select the measurement vocabulary. Only observed conditions
+# distinguish hypotheses. Keys are paired with the rule titles in signature.py.
+KEYS = {"payment": ("pool", "query", "fraud"),
+        "freshness": ("producer", "consumer", "warehouse"),
+        "deploy": ("config", "database", "payment")}
+CONTEXT = {
+    "pool_wait_p95": ("metric", "pool", 1000),
+    "release_lead": ("change", None, 0),
+    "watermark_age": ("heartbeat", "producer", 90),
+    "source_writers": ("lineage", None, 0),
+    "route_change_lead": ("change", "config", 0),
+    "changed_route_probe_failures": ("health", "config", 0),
 }
+DETAILS = {
+    "pool": ("Database connection pool exhaustion",
+             "Connection acquisition is slow while SQL execution remains healthy."),
+    "producer": ("Upstream CDC producer stalled",
+                 "The watermark and heartbeat are delayed while incoming records are scarce."),
+    "config": ("Configuration regression after deployment",
+               "The route change precedes the failures. Probes and spans implicate the changed route. "
+               "Confirm the connection with the service owner before acting."),
+}
+
+
+def _hypotheses(profile, context):
+    items = []
+    for key, (title, rules) in zip(KEYS[profile], signature.CAUSES[profile].items()):
+        conditions = [*rules, signature.CONFIRM[profile][title]]
+        why = "Requires " + ", ".join(f"{name} {op} {limit}" for name, op, limit in conditions) + "."
+        items.append(Hypothesis(key, *(DETAILS[key] if key in context else (title, why))))
+    return items
+
+
+def _reading(profile, row, record_id, now):
+    name, value = row["name"], row["value"]
+    try:
+        stamp = datetime.fromtimestamp(row["time"], timezone.utc).isoformat(timespec="seconds")
+    except (TypeError, ValueError, OverflowError, OSError):
+        stamp = "invalid timestamp"
+    observation = f"{name}={value}{row['unit']} from {row['source']}"
+    excluded = signature.problem(row, now)
+    if excluded:
+        return Evidence(record_id, "excluded", observation, f"Not used: {excluded}.", (), (), 0.0,
+                        name, row["source"], stamp)
+    supports, contradicts = [], []
+    family = signature.CONFIRMERS[profile].get(name, (None, "metrics"))[1]
+    kind = {"request traces": "trace", "source database": "database",
+            "message broker": "broker", "warehouse staging": "staging"}.get(family, "metric")
+    explanation = f"Observation from {family}."
+    for key, (title, rules) in zip(KEYS[profile], signature.CAUSES[profile].items()):
+        for metric, op, limit in [*rules, signature.CONFIRM[profile][title]]:
+            if name == metric:
+                met = value > limit if op == ">" else value < limit
+                (supports if met else contradicts).append(key)
+    if name in CONTEXT:
+        kind, key, limit = CONTEXT[name]
+        explanation = "Additional context. Timing alone cannot establish causality."
+        if key in KEYS[profile]:
+            (supports if value > limit else contradicts).append(key)
+    return Evidence(record_id, kind, observation, explanation, tuple(supports), tuple(contradicts),
+                    1.0, name, row["source"], stamp)
+
+
+def _index(profile, observations, extra, now):
+    """Each underlying observation has one identity and optional display aliases.
+
+    Discard supplied support, weight and contradiction labels. Even the live
+    stream's aliases inherit their bearing from the corresponding measurement.
+    """
+    live = {e.signal: e.id for e in extra if re.fullmatch(r"LIVE-[0-9]+-[a-z0-9_]+", e.id)}
+    counts = Counter()
+    indexed = []
+    for row in observations:
+        name = row["name"]
+        counts[name] += 1
+        suffix = "" if counts[name] == 1 else f"-{counts[name]}"
+        item = _reading(profile, row, f"OBS-{name}{suffix}", now)
+        records = [item]
+        ref = row.get("display_ref")
+        if isinstance(ref, str) and re.fullmatch(r"E-[0-9]{3}", ref):
+            records.append(replace(item, id=ref + suffix))
+        if name in live:
+            records.append(replace(item, id=live[name] + suffix))
+        indexed.append((row, records))
+    return indexed
+
+
+def _example(profile):
+    """Compatibility data for the original benchmark and tests, never used to diagnose."""
+    rows = signature.synthetic(profile, "fault", 1000.0)
+    records = [e for _, items in _index(profile, rows, [], 1000.0) for e in items if e.id.startswith("E-")]
+    return {"hypotheses": _hypotheses(profile, DETAILS), "evidence": sorted(records, key=lambda e: e.id)}
+
+
+RULES = {profile: _example(profile) for profile in KEYS}
+
 
 class ObserverAgent:
     """Detects abnormality from observed value and threshold supplied by source."""
@@ -110,12 +160,12 @@ class InvestigatorAgent:
         unresolved = {h.key for h in hypotheses}
         while remaining:
             # Select the evidence with greatest discrimination per collection cost.
-            def utility(e: Evidence) -> tuple[float, int, str]:
+            def utility(e: Evidence) -> tuple:
                 discriminates = len(set(e.supports) | set(e.contradicts))
                 priority = self.PRIORITY.index(e.kind) if e.kind in self.PRIORITY else len(self.PRIORITY)
                 utility_score = len(set(e.supports + e.contradicts) & unresolved) * e.weight + discriminates * .05
                 if preferred_order:
-                    return (preference.get(e.id, len(preference) + priority), -utility_score, -priority, e.id)
+                    return (-preference.get(e.id, len(preference)), utility_score, -priority, e.id)
                 return (utility_score, -priority, e.id)
             item=max(remaining,key=utility); remaining.remove(item); selected.append(item)
             # Nothing is eliminated while reading: every hypothesis stays under consideration until ranking.
@@ -169,7 +219,7 @@ class VerifierAgent:
                 "confidence":confidence if passed else min(confidence,59),
                 "confidence_type":"evidence-weighted heuristic; not statistically calibrated",
                 "winning_hypothesis":first["key"] if passed else None,
-                "reason":("At least two supporting observations and a meaningful evidence-score margin." if passed
+                "reason":("At least three independent signals across two evidence types and a sufficient score margin." if passed
                           else "Inconclusive: "+"; ".join(failed)+"."),
                 "failed_requirements":failed,
                 "checks":{"supporting_observations":corroboration,"score_margin":round(gap,3),
@@ -180,83 +230,95 @@ class AgenticInvestigator:
         self.observer=ObserverAgent(); self.investigator=InvestigatorAgent()
         self.hypothesis_agent=HypothesisAgent(); self.verifier=VerifierAgent()
     def run(self, scenario: str, state: dict[str, Any], extra_evidence: list[Evidence] | None = None,
-            withdrawn: tuple[str, ...] = (), observations: list[dict] | None = None, case: str = "fault") -> dict[str, Any]:
-        """The single authoritative investigation. The metric signature decides the outcome;
-        hand-written scenario evidence applies only to the canonical fault and can only downgrade it."""
-        if scenario not in RULES: raise ValueError("Unknown scenario")
-        rule=RULES[scenario]
-        marks=[]
-        def mark(): marks.append((time.perf_counter(),datetime.now(timezone.utc).isoformat()))
+            withdrawn: tuple[str, ...] = (), observations: list[dict] | None = None, case: str = "fault",
+            *, planner_mode: str = "offline", as_of: float | None = None) -> dict[str, Any]:
+        """A provided snapshot is authoritative, including a completely empty one."""
+        if scenario not in KEYS:
+            raise ValueError("Unknown scenario")
+        if planner_mode != "offline" and (observations is not None or extra_evidence):
+            raise ValueError("Model planning requires a fresh synthetic case")
+        marks = []
+        def mark():
+            marks.append((time.perf_counter(), datetime.now(timezone.utc).isoformat()))
         mark()
-        observation=self.observer.observe(scenario,state)
-        now=time.time()
-        obs=signature.synthetic(scenario,case,now) if observations is None else observations
-        canonical=case=="fault" and all(o["source"].startswith("synthetic") for o in obs)
-        if not canonical:
-            observation.update(status="SCENARIO_SELECTED",observed="see observations",source=", ".join(sorted({o["source"].split(":")[0] for o in obs})) or "none")
+        observation = self.observer.observe(scenario, state)
+        now = time.time() if as_of is None else as_of
+        obs = signature.synthetic(scenario, case, now) if observations is None else observations
+        # No case labels, expected answers, or private injection IDs cross this boundary.
+        indexed = _index(scenario, obs, extra_evidence or (), now)
+        all_ids = [e.id for _, records in indexed for e in records]
+        if len(all_ids) != len(set(all_ids)) or set(withdrawn) - set(all_ids):
+            raise ValueError("Unknown or ambiguous evidence id")
+        active, candidates, removed = [], [], set()
+        for row, records in indexed:
+            ids = {e.id for e in records}
+            if ids.intersection(withdrawn):
+                removed.update(ids)
+                continue
+            candidates.extend(records)
+            active.append(row)
+        withdrawn = sorted(removed)
+        keys = KEYS[scenario]
+        context = {CONTEXT[row["name"]][1] for row in obs if row["name"] in CONTEXT} & set(keys)
+        hypotheses = _hypotheses(scenario, context)
         mark()
-        live=list(extra_evidence or [])
-        ledger=[replace(e,signal=RECORD_SIGNALS.get(e.id,""),source="scripted scenario record (synthetic)") for e in rule["evidence"]] if canonical else []
-        keys=[h.key for h in rule["hypotheses"]]
-        def obs_id(o): return f"OBS-{o['name']}"+(f"-{n}" if (n:=sum(x["name"]==o["name"] for x in obs[:next(i for i,x in enumerate(obs) if x is o)])+1)>1 else "")
-        def stamp(o):
-            try: return datetime.fromtimestamp(o["time"],timezone.utc).isoformat(timespec="seconds")
-            except (ValueError,OverflowError,OSError): return "invalid timestamp"
-        def obs_evidence(o):
-            supports=[]; contradicts=[]
-            excluded=signature.problem(o,now)
-            if excluded:
-                return Evidence(obs_id(o),"excluded",f"{o['name']}={o['value']}{o['unit']} from {o['source']}",f"Not used: {excluded}.",(),(),0.0,o["name"],o["source"],stamp(o))
-            for key,(title,rules) in zip(keys,signature.CAUSES[scenario].items()):
-                conditions=rules+[signature.CONFIRM[scenario][title]]
-                for name,op,limit in conditions:
-                    if name==o["name"]: (supports if (o["value"]>limit if op==">" else o["value"]<limit) else contradicts).append(key)
-            family=signature.CONFIRMERS[scenario].get(o["name"],(None,"metrics"))[1]
-            kind={"request traces":"trace","source database":"database","message broker":"broker","warehouse staging":"staging"}.get(family,"metric")
-            return Evidence(obs_id(o),kind,f"{o['name']}={o['value']}{o['unit']} from {o['source']}",f"Observation from {family}.",tuple(supports),tuple(contradicts),1.0,o["name"],o["source"],stamp(o))
-        streamed={e.id.split("-",2)[-1] for e in live}
-        measured=[obs_evidence(o) for o in obs if o["name"] not in streamed]
-        if set(withdrawn)-{e.id for e in ledger+live+measured}: raise ValueError("Unknown evidence id")
-        # A scripted record and its reading are one piece of evidence: withdrawing either removes both.
-        signals={e.signal for e in ledger if e.id in withdrawn and e.signal}|{i[4:] for i in withdrawn if i.startswith("OBS-")}
-        withdrawn=tuple(set(withdrawn)|{e.id for e in ledger if e.signal in signals}|{e.id for e in measured if e.signal in signals})
-        ledger=[e for e in ledger if e.id not in withdrawn]
-        candidates = ledger + [e for e in live + measured if e.id not in withdrawn]
-        planner = EvidencePlanner()
-        plan = planner.plan(candidates, rule["hypotheses"])
-        selected,trace=self.investigator.investigate(candidates,rule["hypotheses"],
-            plan["ordered_ids"] if plan["mode"] == "llm_assisted" else None)
+        plan = EvidencePlanner(planner_mode).plan(candidates, hypotheses)
+        selected, trace = self.investigator.investigate(
+            candidates, hypotheses, plan["ordered_ids"] if plan["mode"] == "llm_assisted" else None)
+        plan["ordered_ids"] = [e.id for e in selected]
         if trace:
             trace[0]["reason"] += " Planner mode: " + plan["mode"] + ". " + plan["rationale"]
         mark()
-        ranked=self.hypothesis_agent.generate(rule["hypotheses"],selected)
+        ranked = self.hypothesis_agent.generate(hypotheses, selected)
         mark()
-        assessment=signature.assess(scenario,[o for o in obs if obs_id(o) not in withdrawn],now)
+        assessment = signature.assess(scenario, active, now)
+        signal, op, threshold = signature.SYMPTOM[scenario]
+        symptom = assessment["symptom"]["state"]
+        values = [o["value"] for o in active if o["name"] == signal and not signature.problem(o, now)]
+        observed = values[0] if len(set(values)) == 1 else "see observations" if values else "unavailable"
+        severity = ("critical" if min(values) >= 3 * threshold else "warning") if symptom == "met" else (
+            "none" if symptom == "failed" else "unknown")
+        observation.update(signal=signal, observed=observed, threshold=f"{op} {threshold}", severity=severity,
+                           status={"met": "ANOMALY_DETECTED", "failed": "NO_ANOMALY"}.get(symptom, "UNDETERMINED"),
+                           source=", ".join(assessment["data"]))
         mark()
-        checked=self.verifier.verify(ranked,selected)
-        statuses={key:h["status"] for key,h in zip(keys,assessment["hypotheses"])}
-        titles={key:h["cause"] for key,h in zip(keys,assessment["hypotheses"])}
-        found=[k for k in keys if titles[k] in assessment["causes"]]
-        outcome,reason=assessment["outcome"],assessment["reason"]
-        if canonical and outcome=="VERIFIED":
-            no_change="config" in found and not any(e.id=="E-302" for e in ledger)
-            if checked["status"]!="VERIFIED" or checked["winning_hypothesis"] not in found or no_change:
-                outcome="INCONCLUSIVE"
-                reason="The metric signature matches, but the remaining scenario evidence is insufficient. "+checked["reason"]
-                statuses={k:("PROBABLE" if v=="VERIFIED" else v) for k,v in statuses.items()}
+        checked = self.verifier.verify(ranked, selected)
+        statuses = {k: h["status"] for k, h in zip(keys, assessment["hypotheses"])}
+        titles = {h.key: h.title for h in hypotheses}
+        found = [k for k, h in zip(keys, assessment["hypotheses"]) if h["cause"] in assessment["causes"]]
+        outcome, reason = assessment["outcome"], assessment["reason"]
+        # A more specific explanation requires corroborating evidence for every
+        # extra claim. Missing context can only downgrade a matching signature.
+        detailed = bool(context.intersection(found))
+        if detailed and outcome == "VERIFIED":
+            required = {name for name, (_, key, _) in CONTEXT.items() if key in context and key in found}
+            missing = sorted(required - {e.signal for e in selected if set(e.supports).intersection(found)})
+            if checked["status"] != "VERIFIED" or checked["winning_hypothesis"] not in found or missing:
+                outcome = "INCONCLUSIVE"
+                reason = "The metric signature matches, but the additional claim lacks corroboration. "
+                if missing:
+                    assessment["missing_evidence"].extend(missing)
+                    assessment["next_step"] = "Check the additional measurements: " + ", ".join(missing)
+                    reason += assessment["next_step"]
+                else:
+                    reason += checked["reason"]
+                statuses = {k: ("PROBABLE" if v == "VERIFIED" else v) for k, v in statuses.items()}
         mark()
-        passed=outcome=="VERIFIED"
-        for h in ranked: h["status"]=statuses[h["key"]]
-        ranked.sort(key=lambda h:h["status"]!="VERIFIED")
-        causes=[h.title if canonical else titles[h.key] for h in rule["hypotheses"] if h.key in found]
-        confidence=(checked["confidence"] if passed else min(checked["confidence"],59)) if canonical else None
-        verdict=dict(checked,status="VERIFIED" if passed else "ABSTAIN",reason=reason,confidence=confidence,
-                     winning_hypothesis=found[0] if passed else None)
-        explanation=next(h.explanation for h in rule["hypotheses"] if h.key==found[0]) if passed and canonical and len(found)==1 else reason
-        assessment.update(outcome=outcome,causes=causes if outcome in ("VERIFIED","PROBABLE") else [],reason=reason)
-        for i,h in enumerate(assessment["hypotheses"]):
-            if h["status"]!=statuses[keys[i]]: h["explanation"]="Downgraded: "+reason
-            h["status"]=statuses[keys[i]]
+        passed = outcome == "VERIFIED"
+        for h in ranked:
+            h["status"] = statuses[h["key"]]
+        ranked.sort(key=lambda h: h["status"] != "VERIFIED")
+        causes = [titles[k] for k in found] if outcome in ("VERIFIED", "PROBABLE") else []
+        confidence = (checked["confidence"] if passed else min(checked["confidence"], 59)) if detailed else None
+        verdict = dict(checked if detailed else {}, status="VERIFIED" if passed else "ABSTAIN", reason=reason,
+                       confidence=confidence, winning_hypothesis=found[0] if passed else None,
+                       policy="signature_and_corroboration" if detailed else "metric_signature")
+        explanation = next(h.explanation for h in hypotheses if h.key == found[0]) if passed and detailed else reason
+        assessment.update(outcome=outcome, causes=causes, reason=reason)
+        for key, h in zip(keys, assessment["hypotheses"]):
+            if h["status"] != statuses[key]:
+                h["explanation"] = "Downgraded: " + reason
+            h.update(status=statuses[key], cause=titles[key])
         trace.append({"step":len(trace)+1,"agent":"Hypothesis","action":"RANK_HYPOTHESES",
                       "reason":f"Compared {len(ranked)} explanations against {len(selected)} evidence records."})
         trace.append({"step":len(trace)+1,"agent":"Verifier","action":outcome,"reason":reason})
@@ -272,28 +334,33 @@ class AgenticInvestigator:
                 stage("Root Cause Analysis"," + ".join(causes) or "No supported candidate",ids,"Candidates are causes whose conditions are observed."),
                 stage("Verification",outcome,ids,reason,outcome)]
         refuted=[f"{h['cause']} (condition failed)" for h in assessment["hypotheses"] if h["status"]=="REFUTED"]
-        inputs=[f"{len(obs)} observations",f"{len(obs)} observations, {len(live)} stream and {len(ledger)} scenario records",
+        inputs=[f"{len(obs)} observations",f"{len(active)} retained observations, {len(selected)} records including aliases",
                 f"{len(selected)} evidence records",f"{len(obs)} observations, {len(keys)} hypotheses","assessment and ranked hypotheses"]
         dropped=[[],assessment["data_issues"]+[f"withdrawn {i}" for i in withdrawn],[],refuted,refuted]
         for i,item in enumerate(stages):
             item.update(started_at=marks[i][1],duration_ms=round((marks[i+1][0]-marks[i][0])*1000,3),received=inputs[i],rejected=dropped[i])
-        return {"incident":state.get("incident"),"observation":observation,"status":verdict["status"],"outcome":outcome,
+        readings = [dict({k: row[k] for k in ("name", "value", "unit", "time", "source")},
+                         id=records[0].id, withdrawn=records[0].id in removed, excluded=signature.problem(row, now),
+                         age_seconds=None if signature.problem(row, now) == "invalid timestamp" else max(0, round(now - row["time"])))
+                    for row, records in indexed]
+        return {"observations":readings,"incident":state.get("incident"),"observation":observation,"status":verdict["status"],"outcome":outcome,
                 "causes":assessment["causes"],"diagnosis":{"cause":" + ".join(causes),"where":state.get("service"),"why":explanation,
                             "supporting_evidence":[e.id for e in selected if any(k in e.supports for k in found)],
                             "confidence":confidence,"confidence_type":checked["confidence_type"]} if passed else None,
                 "confidence":confidence,"confidence_type":checked["confidence_type"],"planner":plan,"verification":verdict,"hypotheses":ranked,
                 "evidence":[asdict(e) for e in selected],"assessment":assessment,"agents":stages,"agent_trace":trace,
                 "next_step":assessment["next_step"],"withdrawn_evidence":sorted(withdrawn),
-                "leading_hypothesis":{"title":ranked[0]["title"],"evidence_score":ranked[0]["evidence_score"]} if ranked and ranked[0]["supporting_evidence"] else None,
+                "leading_hypothesis":{"title":ranked[0]["title"],"evidence_score":ranked[0]["evidence_score"]} if ranked and ranked[0]["supporting_evidence"] and outcome in ("PROBABLE","VERIFIED") else None,
                 "causality_note":"Deployment and configuration records show timing and correlation. A verdict means the listed conditions hold; it does not establish that a change caused the incident.",
                 "time_basis":"Observation, change-event and agent times are this run's clock (UTC)."
-                             + (" Times and intervals written inside scripted records belong to the scenario's illustrative clock and do not match it." if ledger else ""),
+                             + (" Demo change intervals use the lab's illustrative clock." if context else ""),
                 "uncertainty":"Rule outcome on the listed causes. Any score is a heuristic, not a probability.",
-                "safety":{"mode":"READ_ONLY","target_writes":0,"write_capable_tools":0,"external_connections":0,
+                "safety":{"mode":"READ_ONLY","target_writes":0,"write_capable_tools":0,"external_connections":plan["model_calls"],
                           "note":"No target-system mutation path."}}
 
 
 def investigate(scenario: str, state: dict[str, Any], extra_evidence: list[Evidence] | None = None,
-                withdrawn: tuple[str, ...] = (), observations: list[dict] | None = None, case: str = "fault") -> dict[str, Any]:
+                withdrawn: tuple[str, ...] = (), observations: list[dict] | None = None, case: str = "fault",
+                *, planner_mode: str = "offline", as_of: float | None = None) -> dict[str, Any]:
     """Convenience entry point used by the HTTP adapter and tests."""
-    return AgenticInvestigator().run(scenario,state,extra_evidence,withdrawn,observations,case)
+    return AgenticInvestigator().run(scenario,state,extra_evidence,withdrawn,observations,case,planner_mode=planner_mode,as_of=as_of)
