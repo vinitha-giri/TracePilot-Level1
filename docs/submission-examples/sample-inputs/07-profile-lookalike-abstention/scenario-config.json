@@ -1,0 +1,7 @@
+{
+  "scenario": "payment",
+  "case": "lookalike",
+  "source": "synthetic",
+  "planner_mode": "offline",
+  "note": "Profile verifier checks threshold breach + independent confirming trace signal before returning VERIFIED."
+}

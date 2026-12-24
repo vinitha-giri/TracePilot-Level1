@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "origin": "Synthetic shipment lab (joint, offline)",
+  "alert": {
+    "at": "2026-12-17T12:00:00Z",
+    "target": "shipment_view",
+    "metric": "reported_lag_minutes",
+    "observed": 15,
+    "threshold": 15,
+    "comparator": ">="
+  },
+  "verdict": "incident",
+  "domain": "Pipeline",
+  "severity": "medium",
+  "diagnosis": {
+    "statement": "Direct lag is 15 min. The last write was at 11:45 UTC. Supported factors: input_shift, configuration.",
+    "evidence_ids": [
+      "E-e3f04c8f3309",
+      "alert",
+      "E-4e05daf00d4b",
+      "E-2bb19a4161cd",
+      "E-4b60db0cd5c4",
+      "E-1e92e4b6ab29",
+      "E-1eb9ca157609"
+    ],
+    "verified": false
+  },
+  "confidence": {
+    "value": "unresolved",
+    "explanation": "Direct target watermark compared with the alert threshold. A unique cause has not been established."
+  },
+  "missing": [
+    "Obtain independent evidence of intended values, filter policy and downstream delivery before assigning a unique operational cause."
+  ],
+  "evidence": [
+    {
+      "id": "alert",
+      "source": "alert",
+      "kind": "alert",
+      "at": "2026-12-17T12:00:00Z",
+      "detail": "{\"at\": \"2026-12-17T12:00:00Z\", \"comparator\": \">=\", \"component\": \"shipment_view\", \"id\": \"alert\", \"metric\": \"reported_lag_minutes\", \"observed\": 15, \"target\": \"shipment_view\", \"threshold\": 15}"
+    },
+    {
+      "id": "E-e3f04c8f3309",
+      "source": "metrics",
+      "kind": "metrics",
+      "at": "2026-12-17T12:00:00Z",
+      "detail": "{\"at\": \"2026-12-17T12:00:00Z\", \"component\": \"shipment_view\", \"id\": \"E-e3f04c8f3309\", \"last_write_utc\": \"2026-12-17T11:45:00Z\"}"
+    },
+    {
+      "id": "E-1eb9ca157609",
+      "source": "lineage",
+      "kind": "lineage",
+      "at": "2026-12-17T11:45:00Z",
+      "detail": "{\"at\": \"2026-12-17T11:45:00Z\", \"component\": \"normalize\", \"downstream\": \"shipment_view\", \"id\": \"E-1eb9ca157609\"}"
+    },
+    {
+      "id": "E-4e05daf00d4b",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2026-12-17T11:45:00Z",
+      "detail": "{\"applied_filter\": \"261e98f0d2a8\", \"at\": \"2026-12-17T11:45:00Z\", \"component\": \"normalize\", \"dimensions\": {\"region\": {\"IN\": 85, \"SG\": 35}}, \"id\": \"E-4e05daf00d4b\", \"outcome\": \"success\", \"rows_in\": 120, \"rows_out\": 120}"
+    },
+    {
+      "id": "E-2bb19a4161cd",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2026-12-17T11:46:00Z",
+      "detail": "{\"applied_filter\": \"b9d32cc255ed\", \"at\": \"2026-12-17T11:46:00Z\", \"component\": \"normalize\", \"dimensions\": {\"region\": {\"IN\": 85, \"SGP\": 35}}, \"id\": \"E-2bb19a4161cd\", \"outcome\": \"success\", \"rows_in\": 120, \"rows_out\": 0}"
+    },
+    {
+      "id": "E-4b60db0cd5c4",
+      "source": "changes",
+      "kind": "changes",
+      "at": "2026-12-17T11:42:00Z",
+      "detail": "{\"allowed\": [\"IN\", \"SG\"], \"at\": \"2026-12-17T11:42:00Z\", \"component\": \"normalize\", \"field\": \"region\", \"id\": \"E-4b60db0cd5c4\"}"
+    },
+    {
+      "id": "E-1e92e4b6ab29",
+      "source": "changes",
+      "kind": "changes",
+      "at": "2026-12-17T11:45:45Z",
+      "detail": "{\"allowed\": [\"SG\", \"IND\"], \"at\": \"2026-12-17T11:45:45Z\", \"component\": \"normalize\", \"field\": \"region\", \"id\": \"E-1e92e4b6ab29\"}"
+    }
+  ],
+  "hypotheses": [
+    {
+      "title": "input_shift",
+      "support": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609"
+      ],
+      "counterevidence": [],
+      "assessment": "supported"
+    },
+    {
+      "title": "configuration",
+      "support": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609"
+      ],
+      "counterevidence": [],
+      "assessment": "supported"
+    },
+    {
+      "title": "refusal",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "throughput",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "contract",
+      "support": [],
+      "counterevidence": [
+        "E-2bb19a4161cd"
+      ],
+      "assessment": "weakened"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-24T05:30:51.146086+00:00",
+      "stage": "alert",
+      "detail": "shipment_view \u00b7 reported lag 15 min"
+    },
+    {
+      "at": "2026-12-24T05:30:51.146451+00:00",
+      "stage": "read",
+      "detail": "metrics \u00b7 2 records at or before the alert (policy)"
+    },
+    {
+      "at": "2026-12-24T05:30:51.146577+00:00",
+      "stage": "signal",
+      "detail": "Direct lag is 15 min. The last write was at 11:45 UTC."
+    },
+    {
+      "at": "2026-12-24T05:30:51.146740+00:00",
+      "stage": "dependencies",
+      "detail": "lineage \u00b7 3 records at or before the alert (policy)"
+    },
+    {
+      "at": "2026-12-24T05:30:51.147092+00:00",
+      "stage": "hypotheses",
+      "detail": "configuration \u00b7 Distinguish failure, blocking and reduced output on the path."
+    },
+    {
+      "at": "2026-12-24T05:30:51.148846+00:00",
+      "stage": "read",
+      "detail": "runs \u00b7 36 records at or before the alert (policy)"
+    },
+    {
+      "at": "2026-12-24T05:30:51.153826+00:00",
+      "stage": "revision",
+      "detail": "configuration \u2192 configuration (retained) \u00b7 Check the applicable rule against observed inputs and counts."
+    },
+    {
+      "at": "2026-12-24T05:30:51.154002+00:00",
+      "stage": "read",
+      "detail": "changes \u00b7 3 records at or before the alert (policy)"
+    },
+    {
+      "at": "2026-12-24T05:30:51.162837+00:00",
+      "stage": "replay",
+      "detail": "normalize \u00b7 120 \u2192 0 rows observed. Changing only the filter gives 35, only the input gives 85."
+    },
+    {
+      "at": "2026-12-24T05:30:51.163952+00:00",
+      "stage": "verification",
+      "detail": "incident \u00b7 multiple"
+    },
+    {
+      "at": "2026-12-24T05:30:51.178453+00:00",
+      "stage": "diagnosis",
+      "detail": "incident \u00b7 input shift + configuration"
+    }
+  ],
+  "usage": {
+    "execution": "offline_rules",
+    "tool_calls": 4,
+    "provider_attempts": 0,
+    "total_tokens": 0,
+    "model": null,
+    "fallback": false,
+    "request_budget": 0
+  },
+  "safety": {
+    "read_only": true,
+    "target_writes": 0,
+    "human_approval_required": true
+  }
+}

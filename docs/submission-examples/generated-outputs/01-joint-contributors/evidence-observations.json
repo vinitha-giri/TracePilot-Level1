@@ -1,0 +1,515 @@
+{
+  "metrics": [
+    {
+      "id": "E-af5c5ab9a5c6",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "freshness_monitor",
+      "latest_observed_write_utc": "2026-12-17T11:45:00Z"
+    },
+    {
+      "id": "E-e3f04c8f3309",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "shipment_view",
+      "last_write_utc": "2026-12-17T11:45:00Z"
+    }
+  ],
+  "lineage": [
+    {
+      "id": "E-11369a8f40e4",
+      "at": "2026-12-17T11:45:00Z",
+      "component": "shipment_view",
+      "downstream": "freshness_monitor"
+    },
+    {
+      "id": "E-1b8d6b736677",
+      "at": "2026-12-17T11:45:00Z",
+      "component": "scan_api",
+      "downstream": "normalize"
+    },
+    {
+      "id": "E-1eb9ca157609",
+      "at": "2026-12-17T11:45:00Z",
+      "component": "normalize",
+      "downstream": "shipment_view"
+    }
+  ],
+  "runs": [
+    {
+      "id": "E-28f00438e8e5",
+      "at": "2026-12-17T11:43:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-3e0f17bbc64a",
+      "at": "2026-12-17T11:43:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 120,
+      "outcome": "success",
+      "applied_filter": "261e98f0d2a8",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SG": 35
+        }
+      }
+    },
+    {
+      "id": "E-02cd120f0c0a",
+      "at": "2026-12-17T11:44:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 120,
+      "outcome": "success",
+      "applied_filter": "261e98f0d2a8",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SG": 35
+        }
+      }
+    },
+    {
+      "id": "E-83f7d3e7b4e5",
+      "at": "2026-12-17T11:44:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-4e05daf00d4b",
+      "at": "2026-12-17T11:45:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 120,
+      "outcome": "success",
+      "applied_filter": "261e98f0d2a8",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SG": 35
+        }
+      }
+    },
+    {
+      "id": "E-9012a618a143",
+      "at": "2026-12-17T11:45:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-2bb19a4161cd",
+      "at": "2026-12-17T11:46:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-46d4d3d820a6",
+      "at": "2026-12-17T11:46:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-01a1457994ef",
+      "at": "2026-12-17T11:47:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-2120ca3314e9",
+      "at": "2026-12-17T11:47:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-6e217d3eac99",
+      "at": "2026-12-17T11:48:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-ca3d3b0dade7",
+      "at": "2026-12-17T11:48:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-11d79fd6da04",
+      "at": "2026-12-17T11:49:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-91205a7e8df7",
+      "at": "2026-12-17T11:49:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-049cee56e4fd",
+      "at": "2026-12-17T11:50:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-d0af0ef574c6",
+      "at": "2026-12-17T11:50:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-280f0bdba1ba",
+      "at": "2026-12-17T11:51:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-2ece20d1ffbb",
+      "at": "2026-12-17T11:51:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-2b245f20c809",
+      "at": "2026-12-17T11:52:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-df8973664a66",
+      "at": "2026-12-17T11:52:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-95f76f6df8cf",
+      "at": "2026-12-17T11:53:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-ddfb3c242ace",
+      "at": "2026-12-17T11:53:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-6a0d35099987",
+      "at": "2026-12-17T11:54:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-7088fcd140fc",
+      "at": "2026-12-17T11:54:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-06ad39e07c53",
+      "at": "2026-12-17T11:55:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-be20f8148aee",
+      "at": "2026-12-17T11:55:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-aa8f54caa47e",
+      "at": "2026-12-17T11:56:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-ff89a5b9f1d4",
+      "at": "2026-12-17T11:56:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-09928a247c9b",
+      "at": "2026-12-17T11:57:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-f8e4ec56dce1",
+      "at": "2026-12-17T11:57:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-758393f5911a",
+      "at": "2026-12-17T11:58:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-ab8f01278a2a",
+      "at": "2026-12-17T11:58:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-84ded49bae7e",
+      "at": "2026-12-17T11:59:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    },
+    {
+      "id": "E-a8e9a1a72bfb",
+      "at": "2026-12-17T11:59:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-6ca3ac049d4a",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "normalize",
+      "rows_in": 120,
+      "rows_out": 0,
+      "outcome": "success",
+      "applied_filter": "b9d32cc255ed",
+      "dimensions": {
+        "region": {
+          "IN": 85,
+          "SGP": 35
+        }
+      }
+    },
+    {
+      "id": "E-cb751c22141d",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "scan_api",
+      "http_status": 200,
+      "received_fields": [
+        "region",
+        "shipment_id"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "id": "E-4b60db0cd5c4",
+      "at": "2026-12-17T11:42:00Z",
+      "component": "normalize",
+      "field": "region",
+      "allowed": [
+        "IN",
+        "SG"
+      ]
+    },
+    {
+      "id": "E-1e92e4b6ab29",
+      "at": "2026-12-17T11:45:45Z",
+      "component": "normalize",
+      "field": "region",
+      "allowed": [
+        "SG",
+        "IND"
+      ]
+    },
+    {
+      "id": "E-3843c3f9a791",
+      "at": "2026-12-17T11:57:00Z",
+      "component": "invoice_export"
+    }
+  ]
+}

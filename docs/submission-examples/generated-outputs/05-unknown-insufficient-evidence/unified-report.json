@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "origin": "Autonomous synthetic monitoring",
+  "alert": {
+    "target": "analytics",
+    "at": "2027-01-05T09:01:20Z",
+    "window_start": "2027-01-05T09:01:10Z",
+    "metric": "delivery_delay_seconds",
+    "observed": 20,
+    "threshold": 10,
+    "comparator": ">="
+  },
+  "verdict": "incident",
+  "domain": "Monitoring",
+  "severity": "high",
+  "diagnosis": {
+    "statement": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10\u201309:01:20 UTC.",
+    "evidence_ids": [
+      "alert",
+      "E-6fe414b89b8b"
+    ],
+    "verified": false
+  },
+  "confidence": {
+    "value": "unresolved",
+    "explanation": "Direct target measurement compared with the service objective. A unique cause has not been established."
+  },
+  "missing": [
+    "Recover operation counters or versioned contracts and applied rules for workers. The trace alone cannot identify the mechanism."
+  ],
+  "evidence": [
+    {
+      "id": "alert",
+      "source": "alert",
+      "kind": "alert",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"comparator\": \">=\", \"component\": \"analytics\", \"id\": \"alert\", \"metric\": \"delivery_delay_seconds\", \"observed\": 20, \"target\": \"analytics\", \"threshold\": 10, \"window_start\": \"2027-01-05T09:01:10Z\"}"
+    },
+    {
+      "id": "E-fb6e212faabd",
+      "source": "metrics",
+      "kind": "metrics",
+      "at": "2027-01-05T09:01:10Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:10Z\", \"batch\": \"B-2db958ae6827\", \"component\": \"analytics\", \"delivered\": 0, \"expected\": 108, \"id\": \"E-fb6e212faabd\", \"last_write_utc\": \"2027-01-05T09:01:00Z\"}"
+    },
+    {
+      "id": "E-8c3d86157b93",
+      "source": "metrics",
+      "kind": "metrics",
+      "at": "2027-01-05T09:01:15Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:15Z\", \"batch\": \"B-d32c58bbadcc\", \"component\": \"analytics\", \"delivered\": 0, \"expected\": 108, \"id\": \"E-8c3d86157b93\", \"last_write_utc\": \"2027-01-05T09:01:00Z\"}"
+    },
+    {
+      "id": "E-6fe414b89b8b",
+      "source": "metrics",
+      "kind": "metrics",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"component\": \"analytics\", \"delivered\": 0, \"expected\": 108, \"id\": \"E-6fe414b89b8b\", \"last_write_utc\": \"2027-01-05T09:01:00Z\"}"
+    },
+    {
+      "id": "E-061816a3e976",
+      "source": "lineage",
+      "kind": "lineage",
+      "at": "2027-01-05T09:00:00Z",
+      "detail": "{\"at\": \"2027-01-05T09:00:00Z\", \"component\": \"warehouse\", \"downstream\": \"analytics\", \"id\": \"E-061816a3e976\"}"
+    },
+    {
+      "id": "E-e475dc054cb6",
+      "source": "lineage",
+      "kind": "lineage",
+      "at": "2027-01-05T09:00:00Z",
+      "detail": "{\"at\": \"2027-01-05T09:00:00Z\", \"component\": \"workers\", \"downstream\": \"warehouse\", \"id\": \"E-e475dc054cb6\"}"
+    },
+    {
+      "id": "E-80177c992779",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"component\": \"analytics\", \"expected_rows_out\": 108, \"id\": \"E-80177c992779\", \"outcome\": \"blocked\", \"rows_in\": 108, \"rows_out\": 0, \"waiting_for\": [\"warehouse\"]}"
+    },
+    {
+      "id": "E-b9b6dbc495a3",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"component\": \"warehouse\", \"expected_rows_out\": 0, \"id\": \"E-b9b6dbc495a3\", \"outcome\": \"blocked\", \"rows_in\": 0, \"rows_out\": 0, \"waiting_for\": [\"workers\"]}"
+    },
+    {
+      "id": "E-dfe6b062e38e",
+      "source": "runs",
+      "kind": "runs",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"component\": \"workers\", \"id\": \"E-dfe6b062e38e\", \"outcome\": \"failed\", \"rows_in\": 108, \"rows_out\": 0, \"waiting_for\": []}"
+    },
+    {
+      "id": "E-b31294b8efce",
+      "source": "resources",
+      "kind": "resources",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"component\": \"workers\", \"cpu_pct\": 49, \"deadline_ms\": 5000, \"id\": \"E-b31294b8efce\", \"runnable\": 108, \"throttled_ms\": 0}"
+    }
+  ],
+  "hypotheses": [
+    {
+      "title": "capacity",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "contract",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "cpu_saturation",
+      "support": [],
+      "counterevidence": [
+        "E-dfe6b062e38e",
+        "E-b31294b8efce"
+      ],
+      "assessment": "weakened"
+    },
+    {
+      "title": "pool_exhaustion",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    },
+    {
+      "title": "connection_failure",
+      "support": [],
+      "counterevidence": [],
+      "assessment": "open"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-24T05:30:51.268217+00:00",
+      "stage": "alert",
+      "detail": "analytics \u00b7 delivery delay seconds 20.00"
+    },
+    {
+      "at": "2026-12-24T05:30:51.268855+00:00",
+      "stage": "read",
+      "detail": "metrics \u00b7 8 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.268985+00:00",
+      "stage": "signal",
+      "detail": "Direct target measurement \u00b7 20.00"
+    },
+    {
+      "at": "2026-12-24T05:30:51.269377+00:00",
+      "stage": "dependencies",
+      "detail": "lineage \u00b7 8 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.269430+00:00",
+      "stage": "hypotheses",
+      "detail": "Trace the target batch backwards through observed waits and outcomes."
+    },
+    {
+      "at": "2026-12-24T05:30:51.274446+00:00",
+      "stage": "read",
+      "detail": "runs \u00b7 72 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.275222+00:00",
+      "stage": "revision",
+      "detail": "Check the failing operation against its capacity, request or write counters."
+    },
+    {
+      "at": "2026-12-24T05:30:51.277710+00:00",
+      "stage": "read",
+      "detail": "resources \u00b7 1 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.278884+00:00",
+      "stage": "revision",
+      "detail": "Compare delivered fields with the active consumer contract."
+    },
+    {
+      "at": "2026-12-24T05:30:51.279033+00:00",
+      "stage": "read",
+      "detail": "contracts \u00b7 2 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.280925+00:00",
+      "stage": "verification",
+      "detail": "incident \u00b7 insufficient"
+    },
+    {
+      "at": "2026-12-24T05:30:51.287545+00:00",
+      "stage": "diagnosis",
+      "detail": "incident \u00b7 insufficient"
+    }
+  ],
+  "usage": {
+    "execution": "offline_rules",
+    "tool_calls": 5,
+    "provider_attempts": 0,
+    "total_tokens": 0,
+    "model": null,
+    "fallback": false,
+    "request_budget": 0
+  },
+  "safety": {
+    "read_only": true,
+    "target_writes": 0,
+    "human_approval_required": true
+  }
+}

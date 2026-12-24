@@ -1,0 +1,23 @@
+{
+  "mode": "offline_rules",
+  "execution": "LOCAL_READ_ONLY_BUNDLE_ANALYSIS",
+  "tool_calls": 0,
+  "evidence_records_analysed": 4,
+  "model_calls": 0,
+  "provider_attempts": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "external_connections": 0,
+  "target_writes": 0,
+  "secrets_masked": true,
+  "untrusted_text_is_data": true,
+  "measured_runtime": {
+    "wall_ms": 4.628,
+    "cpu_ms": 15.625,
+    "cpu_pct_single_core": 337.6,
+    "peak_python_kib": 13.8,
+    "rss_before_mib": 32.84,
+    "rss_after_mib": 32.91
+  }
+}

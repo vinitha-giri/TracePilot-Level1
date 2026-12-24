@@ -1,0 +1,197 @@
+{
+  "mode": "offline",
+  "execution": "offline_rules",
+  "requested_model": null,
+  "seed": null,
+  "model_calls": 0,
+  "provider_attempts": 0,
+  "simulated_calls": 0,
+  "accepted_choices": 0,
+  "failed_attempts": [],
+  "request_budget": 0,
+  "service": "none",
+  "timeout_seconds": null,
+  "model_config": {},
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "estimated_usd": 0,
+  "calls": [],
+  "prompt_revision": "compose-4",
+  "decisions": [
+    {
+      "by": "policy",
+      "reason": "Trace the target batch backwards through observed waits and outcomes.",
+      "revision": {
+        "previous": null,
+        "current": "dependency",
+        "counterevidence": [],
+        "change": "initial"
+      },
+      "tool": "runs",
+      "hypotheses": [
+        {
+          "hypothesis_id": "dependency",
+          "expected_observation": "A blocked batch links the target to a failed request.",
+          "cited_ids": [
+            "E-6fe414b89b8b"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "capacity",
+          "expected_observation": "A resource was unavailable for the duration of a failed operation.",
+          "cited_ids": [
+            "E-6fe414b89b8b"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "configuration",
+          "expected_observation": "Applied filter versions admit different counts on the same input.",
+          "cited_ids": [
+            "E-6fe414b89b8b"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "contract",
+          "expected_observation": "A delivered field required by the consumer disappeared.",
+          "cited_ids": [
+            "E-6fe414b89b8b"
+          ],
+          "counterevidence": []
+        }
+      ],
+      "observation": {
+        "source": "runs",
+        "result": "72 retained observations",
+        "signals": {
+          "records": 72
+        }
+      }
+    },
+    {
+      "by": "policy",
+      "reason": "Check the failing operation against its capacity, request or write counters.",
+      "revision": {
+        "previous": "dependency",
+        "current": "capacity",
+        "counterevidence": [],
+        "change": "reordered"
+      },
+      "tool": "resources",
+      "hypotheses": [
+        {
+          "hypothesis_id": "capacity",
+          "expected_observation": "A resource was unavailable for the duration of a failed operation.",
+          "cited_ids": [
+            "E-6fe414b89b8b",
+            "E-dfe6b062e38e"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "contract",
+          "expected_observation": "A delivered field required by the consumer disappeared.",
+          "cited_ids": [
+            "E-6fe414b89b8b",
+            "E-dfe6b062e38e"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "cpu_saturation",
+          "expected_observation": "Runnable work loses its entire scheduling budget.",
+          "cited_ids": [
+            "E-6fe414b89b8b",
+            "E-dfe6b062e38e"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "pool_exhaustion",
+          "expected_observation": "Lease requests wait beyond their deadline while server sessions remain available.",
+          "cited_ids": [
+            "E-6fe414b89b8b",
+            "E-dfe6b062e38e"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "connection_failure",
+          "expected_observation": "The server refuses new connections while the client still has spare leases.",
+          "cited_ids": [
+            "E-6fe414b89b8b",
+            "E-dfe6b062e38e"
+          ],
+          "counterevidence": []
+        }
+      ],
+      "observation": {
+        "source": "resources",
+        "result": "1 retained observations",
+        "signals": {
+          "records": 1
+        }
+      }
+    },
+    {
+      "by": "policy",
+      "reason": "Compare delivered fields with the active consumer contract.",
+      "revision": {
+        "previous": "capacity",
+        "current": "contract",
+        "counterevidence": [],
+        "change": "reordered"
+      },
+      "tool": "contracts",
+      "hypotheses": [
+        {
+          "hypothesis_id": "contract",
+          "expected_observation": "A delivered field required by the consumer disappeared.",
+          "cited_ids": [
+            "E-6fe414b89b8b",
+            "E-dfe6b062e38e"
+          ],
+          "counterevidence": []
+        },
+        {
+          "hypothesis_id": "unclassified",
+          "expected_observation": "None of the available mechanisms accounts for the effect.",
+          "cited_ids": [
+            "E-6fe414b89b8b",
+            "E-dfe6b062e38e"
+          ],
+          "counterevidence": []
+        }
+      ],
+      "observation": {
+        "source": "contracts",
+        "result": "2 retained observations",
+        "signals": {
+          "records": 2
+        }
+      }
+    }
+  ],
+  "fallback": false,
+  "tool_calls": 5,
+  "tool_budget": 5,
+  "signal_reads": 1,
+  "read_calls_including_alert": 6,
+  "replay_enabled": true,
+  "proposal_review": null,
+  "connector": "normalized operation traces",
+  "duration_ms": 19.304,
+  "simulation_source": "Autonomous synthetic monitoring",
+  "simulation_seed": 17,
+  "measured_runtime": {
+    "wall_ms": 19.822,
+    "cpu_ms": 31.25,
+    "cpu_pct_single_core": 157.7,
+    "peak_python_kib": 107.3,
+    "rss_before_mib": 33.43,
+    "rss_after_mib": 33.43
+  }
+}

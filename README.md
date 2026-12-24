@@ -4,7 +4,7 @@
 
 When a shipment dashboard falls behind, is the monitor stale, a database pool exhausted, or a filter silently dropping records? TracePilot detects sustained breaches, follows time-valid dependencies, tests competing hypotheses, replays counterfactual filter versions, and cites exact observations for every claim—leaving every operational decision to a human.
 
-*IIT Madras FedEx SMART Center Hackathon 2027 (SHAASTRA 2027) · Branch: `tracepilot-unified`*
+*IIT Madras FedEx SMART Center Hackathon 2027 (SHAASTRA 2027) · Repository: `https://github.com/vinitha-giri/TracePilot-Level1` (`main`)*
 
 ![Live shipment monitoring with a simulated incident](docs/screenshots/incident.png)
 
@@ -101,5 +101,6 @@ TracePilot defaults to **100% offline deterministic rules** (`0` AI calls, `0` t
 
 - [Technical Design Document (4 pages)](docs/TracePilot-Design.pdf)
 - [Presentation Deck](docs/TracePilot-Presentation.pdf)
+- [Sample Inputs, Approval Packages & Reasoning Traces (7 cases)](docs/submission-examples/generated-outputs/INDEX.md)
 - [Verification & Evaluation Details](docs/Verification.md)
 - [Usage Declaration](docs/Usage.md)

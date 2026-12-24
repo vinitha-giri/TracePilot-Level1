@@ -1,0 +1,278 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>TracePilot Generic Bundle — Generic external JSON bundle (orders-loader schema/SQL)</title><style>body{font-family:Segoe UI,system-ui,sans-serif;background:#0b1220;color:#e6edf6;margin:0;padding:32px;line-height:1.5}.card{max-width:980px;margin:0 auto 20px;background:#111b2e;border:1px solid #22324f;border-radius:12px;padding:24px}.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#134e4a;color:#5eead4;margin-right:8px}h1{margin:0 0 8px;font-size:24px}h2{font-size:16px;color:#5eead4;margin-top:0}pre{background:#080e1a;border:1px solid #1e2d47;border-radius:8px;padding:16px;overflow:auto;font-size:12px;color:#cbd5e1}</style></head><body><div class='card'><span class='badge'>PROBABLE_RCA</span><span class='badge'>Severity: high</span><span class='badge'>READ-ONLY · NO MODEL CALLS</span><h1>Generic external JSON bundle (orders-loader schema/SQL)</h1><p>Probable schema or data contract at orders-loader. An engineer must confirm the causal mechanism.</p><p><strong>Confidence:</strong> 65 (evidence-weighted heuristic, not calibrated probability)</p></div><div class='card'><h2>Structured Diagnosis JSON</h2><pre>{
+  "schema_version": "1.0",
+  "incident_id": "demo-sql-001",
+  "status": "PROBABLE_RCA",
+  "alert": {
+    "target": "orders-loader",
+    "metric": "orders transformation failures",
+    "at": "2026-12-23T10:10:00+00:00",
+    "observed": 42,
+    "comparator": "&gt;",
+    "threshold": 5
+  },
+  "classification": {
+    "failure_domain": "schema_or_data_contract",
+    "candidate_domains": [
+      "schema_or_data_contract",
+      "sql_or_transformation"
+    ],
+    "secondary_domains": [
+      "sql_or_transformation"
+    ],
+    "severity": "high",
+    "first_affected_component": "orders-loader"
+  },
+  "root_cause": {
+    "component": "orders-loader",
+    "statement": "Probable schema or data contract at orders-loader. An engineer must confirm the causal mechanism.",
+    "failure_domains": [
+      "schema_or_data_contract",
+      "sql_or_transformation"
+    ],
+    "evidence_ids": [
+      "EV-a8903188a223c5",
+      "EV-483bc5cce9b64a",
+      "EV-42b6ae7d47d2c0"
+    ],
+    "downstream_impact_candidates": [
+      "orders-dashboard"
+    ],
+    "causal_chain": [
+      {
+        "step": 1,
+        "claim": "A change was recorded on orders-loader before the first failure; no causal link is established",
+        "relation": "temporal_correlation_only",
+        "evidence_ids": [
+          "EV-c791f2fa17dd4f"
+        ]
+      },
+      {
+        "step": 2,
+        "claim": "orders-loader shows schema or data contract evidence",
+        "relation": "observed",
+        "evidence_ids": [
+          "EV-483bc5cce9b64a"
+        ]
+      },
+      {
+        "step": 3,
+        "claim": "Further abnormal observations on orders-loader",
+        "relation": "observed",
+        "evidence_ids": [
+          "EV-a8903188a223c5",
+          "EV-42b6ae7d47d2c0"
+        ]
+      }
+    ]
+  },
+  "explanation": {
+    "timeline": [
+      {
+        "time": "2026-12-23T10:01:00+00:00",
+        "component": "orders-loader",
+        "kind": "change",
+        "evidence_id": "EV-c791f2fa17dd4f"
+      },
+      {
+        "time": "2026-12-23T10:04:00+00:00",
+        "component": "orders-loader",
+        "kind": "metric",
+        "evidence_id": "EV-a8903188a223c5"
+      },
+      {
+        "time": "2026-12-23T10:05:00+00:00",
+        "component": "orders-loader",
+        "kind": "log",
+        "evidence_id": "EV-483bc5cce9b64a"
+      },
+      {
+        "time": "2026-12-23T10:06:00+00:00",
+        "component": "orders-loader",
+        "kind": "log",
+        "evidence_id": "EV-42b6ae7d47d2c0"
+      }
+    ],
+    "rejected_evidence": [],
+    "changes_considered": [
+      {
+        "evidence_id": "EV-c791f2fa17dd4f",
+        "component": "orders-loader",
+        "assessment": "no evident relation to the failure"
+      }
+    ],
+    "abnormal_signal": "orders transformation failures: observed 42 &gt; threshold 5",
+    "first_affected_component": "orders-loader",
+    "leading_component": "orders-loader",
+    "supporting_evidence_ids": [
+      "EV-a8903188a223c5",
+      "EV-483bc5cce9b64a",
+      "EV-42b6ae7d47d2c0"
+    ],
+    "contradicting_evidence_ids": [],
+    "possible_triggers": [
+      "EV-c791f2fa17dd4f"
+    ],
+    "why_leading": "orders-loader is the only component with pre-alert failure evidence.",
+    "downstream_candidates": [
+      "orders-dashboard"
+    ],
+    "causal_chain": [
+      {
+        "step": 1,
+        "claim": "A change was recorded on orders-loader before the first failure; no causal link is established",
+        "relation": "temporal_correlation_only",
+        "evidence_ids": [
+          "EV-c791f2fa17dd4f"
+        ]
+      },
+      {
+        "step": 2,
+        "claim": "orders-loader shows schema or data contract evidence",
+        "relation": "observed",
+        "evidence_ids": [
+          "EV-483bc5cce9b64a"
+        ]
+      },
+      {
+        "step": 3,
+        "claim": "Further abnormal observations on orders-loader",
+        "relation": "observed",
+        "evidence_ids": [
+          "EV-a8903188a223c5",
+          "EV-42b6ae7d47d2c0"
+        ]
+      }
+    ],
+    "verification_needed": [
+      "Compare the current schema with the consumer contract and the last successful run."
+    ],
+    "abstention_reasons": []
+  },
+  "confidence": {
+    "score": 65,
+    "type": "evidence-weighted heuristic, not calibrated probability",
+    "factors": {
+      "base": 20,
+      "evidence_types": 20,
+      "specific_signal": 15,
+      "separation": 10,
+      "contradiction": 0,
+      "ambiguity": 0
+    },
+    "explanation": "Specific signal, two evidence types and separation from alternatives.",
+    "limitations": "Keyword-based signals; independence means different record types, not verified sources."
+  },
+  "hypotheses": [
+    {
+      "component": "orders-loader",
+      "score": 4.3,
+      "evidence_ids": [
+        "EV-a8903188a223c5",
+        "EV-483bc5cce9b64a",
+        "EV-42b6ae7d47d2c0"
+      ],
+      "evidence_types": [
+        "log",
+        "metric"
+      ],
+      "failure_tags": [
+        "schema_or_data_contract",
+        "sql_or_transformation"
+      ],
+      "domain_scores": {
+        "schema_or_data_contract": 3,
+        "sql_or_transformation": 2.5
+      },
+      "specific_signal": true,
+      "first_seen": "2026-12-23T10:04:00+00:00",
+      "pre_alert_records": 3,
+      "causal_status": "probable_candidate"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "logs",
+      "kind": "log",
+      "component": "orders-loader",
+      "timestamp": "2026-12-23T10:05:00+00:00",
+      "description": "SQL transformation failed: column customer_region not found",
+      "tags": [
+        "schema_or_data_contract",
+        "sql_or_transformation"
+      ],
+      "untrusted_instruction_detected": false,
+      "indicates_healthy": false,
+      "origin": "demo-log-store",
+      "id": "EV-483bc5cce9b64a",
+      "interpretation": "reports_failure"
+    },
+    {
+      "source": "logs",
+      "kind": "log",
+      "component": "orders-loader",
+      "timestamp": "2026-12-23T10:06:00+00:00",
+      "description": "Retry exhausted after relation lookup error",
+      "tags": [
+        "sql_or_transformation"
+      ],
+      "untrusted_instruction_detected": false,
+      "indicates_healthy": false,
+      "origin": "demo-log-store",
+      "id": "EV-42b6ae7d47d2c0",
+      "interpretation": "reports_failure"
+    },
+    {
+      "source": "metrics",
+      "kind": "metric",
+      "component": "orders-loader",
+      "timestamp": "2026-12-23T10:04:00+00:00",
+      "description": "Metric failed_rows=42 rows; baseline=1",
+      "tags": [],
+      "untrusted_instruction_detected": false,
+      "indicates_healthy": false,
+      "id": "EV-a8903188a223c5",
+      "interpretation": "reports_failure"
+    },
+    {
+      "source": "changes",
+      "kind": "change",
+      "component": "orders-loader",
+      "timestamp": "2026-12-23T10:01:00+00:00",
+      "description": "Deployment changed dbt model projection",
+      "tags": [
+        "sql_or_transformation",
+        "change_event"
+      ],
+      "untrusted_instruction_detected": false,
+      "indicates_healthy": false,
+      "origin": "demo-git-history",
+      "id": "EV-c791f2fa17dd4f",
+      "interpretation": "change_event"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "upstream": "crm-source",
+      "downstream": "orders-loader",
+      "source": "demo-lineage"
+    },
+    {
+      "upstream": "orders-loader",
+      "downstream": "orders-dashboard",
+      "source": "demo-lineage"
+    }
+  ],
+  "missing_evidence": [],
+  "data_handling": {
+    "untrusted_text_is_data": true,
+    "issues": [],
+    "secrets_masked": true
+  },
+  "safety": {
+    "read_only": true,
+    "writes_performed": false,
+    "remediation_executed": false,
+    "human_approval_required": true
+  },
+  "approval_boundary": "Level 1 diagnosis only; no changes are applied."
+}</pre></div></body></html>

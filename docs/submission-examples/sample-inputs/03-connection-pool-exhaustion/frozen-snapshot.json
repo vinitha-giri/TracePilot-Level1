@@ -1,0 +1,1848 @@
+{
+  "alert": {
+    "metric": "delivery_delay_seconds",
+    "target": "analytics",
+    "at": "2027-01-05T09:01:20Z",
+    "observed": 20,
+    "comparator": ">=",
+    "threshold": 10,
+    "window_start": "2027-01-05T09:01:10Z"
+  },
+  "runs": {
+    "as_of": "2027-01-05T09:01:20Z",
+    "source": "runs",
+    "records": [
+      {
+        "id": "E-c3df2532f61b",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "carrier_api",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 182,
+        "rows_out": 182,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-193742e27fd9",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "identity",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 182,
+        "rows_out": 182,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-3b8ea4a2f656",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "uplink",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 182,
+        "rows_out": 182,
+        "waiting_for": []
+      },
+      {
+        "id": "E-366b2648d80f",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "registry",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 1,
+        "rows_out": 1,
+        "waiting_for": []
+      },
+      {
+        "id": "E-b1ff9107a27d",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "ingestion",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "http_status": 200,
+        "received_fields": [
+          "shipment_id",
+          "region"
+        ]
+      },
+      {
+        "id": "E-b1e0b3409eb4",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "transform",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "dimensions": {
+          "region": {
+            "IN": 45,
+            "SG": 63
+          }
+        },
+        "applied_filter": "261e98f0d2a8"
+      },
+      {
+        "id": "E-48aa928e45e7",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "workers",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": []
+      },
+      {
+        "id": "E-e4a203f64db9",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "warehouse",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-875e59b54e5c",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "analytics",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-335b016a0039",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "tracking_api",
+        "batch": "B-f86b1f0b0c2b",
+        "outcome": "success",
+        "rows_in": 182,
+        "rows_out": 182,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-d49207e80150",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "carrier_api",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 176,
+        "rows_out": 176,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-7e94fefc266c",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "identity",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 176,
+        "rows_out": 176,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-42719a624a06",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "uplink",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 176,
+        "rows_out": 176,
+        "waiting_for": []
+      },
+      {
+        "id": "E-bf5f5133ff53",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "registry",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 1,
+        "rows_out": 1,
+        "waiting_for": []
+      },
+      {
+        "id": "E-fd7d316be2dc",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "ingestion",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "http_status": 200,
+        "received_fields": [
+          "shipment_id",
+          "region"
+        ]
+      },
+      {
+        "id": "E-e370d0df75b4",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "transform",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "dimensions": {
+          "region": {
+            "IN": 71,
+            "SG": 37
+          }
+        },
+        "applied_filter": "261e98f0d2a8"
+      },
+      {
+        "id": "E-aa6d4dad5a8f",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "workers",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": []
+      },
+      {
+        "id": "E-a5d0152916a1",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "warehouse",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-9cc44bc0c208",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "analytics",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-8a595e712dd2",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "tracking_api",
+        "batch": "B-4cd8b056a8f8",
+        "outcome": "success",
+        "rows_in": 176,
+        "rows_out": 176,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-fb2b13e6548c",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "carrier_api",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 199,
+        "rows_out": 199,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-6d59375997ae",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "identity",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 199,
+        "rows_out": 199,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-5488f865cb55",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "uplink",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 199,
+        "rows_out": 199,
+        "waiting_for": []
+      },
+      {
+        "id": "E-4d16a89516b1",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "registry",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 1,
+        "rows_out": 1,
+        "waiting_for": []
+      },
+      {
+        "id": "E-a0eadf2e763f",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "ingestion",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "http_status": 200,
+        "received_fields": [
+          "shipment_id",
+          "region"
+        ]
+      },
+      {
+        "id": "E-c8b56b6d888a",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "transform",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "dimensions": {
+          "region": {
+            "IN": 26,
+            "SG": 82
+          }
+        },
+        "applied_filter": "261e98f0d2a8"
+      },
+      {
+        "id": "E-ef1e722cd7a8",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "workers",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": []
+      },
+      {
+        "id": "E-a604b0725435",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "warehouse",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-8c31f0db0638",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "analytics",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-3caad73410e9",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "tracking_api",
+        "batch": "B-e39fb4948ad5",
+        "outcome": "success",
+        "rows_in": 199,
+        "rows_out": 199,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-655ee45b3492",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "carrier_api",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 180,
+        "rows_out": 180,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-2ec5716afd3a",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "identity",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 180,
+        "rows_out": 180,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-f7e32c4a5a92",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "uplink",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 180,
+        "rows_out": 180,
+        "waiting_for": []
+      },
+      {
+        "id": "E-6d907c3e4859",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "registry",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 1,
+        "rows_out": 1,
+        "waiting_for": []
+      },
+      {
+        "id": "E-5a0732d57817",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "ingestion",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "http_status": 200,
+        "received_fields": [
+          "shipment_id",
+          "region"
+        ]
+      },
+      {
+        "id": "E-030d741e2420",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "transform",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "dimensions": {
+          "region": {
+            "IN": 71,
+            "SG": 37
+          }
+        },
+        "applied_filter": "261e98f0d2a8"
+      },
+      {
+        "id": "E-66b1eddb58d7",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "workers",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": []
+      },
+      {
+        "id": "E-25850ce7c44d",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "warehouse",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-66969221f96a",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "analytics",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-b841789efbf9",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "tracking_api",
+        "batch": "B-9706055429ce",
+        "outcome": "success",
+        "rows_in": 180,
+        "rows_out": 180,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-546a786b062e",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "carrier_api",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "success",
+        "rows_in": 195,
+        "rows_out": 195,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-78997aa6901c",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "identity",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "success",
+        "rows_in": 195,
+        "rows_out": 195,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-7f41764318ca",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "uplink",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "success",
+        "rows_in": 195,
+        "rows_out": 195,
+        "waiting_for": []
+      },
+      {
+        "id": "E-4881a8aa67b7",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "registry",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "success",
+        "rows_in": 1,
+        "rows_out": 1,
+        "waiting_for": []
+      },
+      {
+        "id": "E-f233c621c1c2",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "ingestion",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "http_status": 200,
+        "received_fields": [
+          "shipment_id",
+          "region"
+        ]
+      },
+      {
+        "id": "E-7a2cbfa7c03c",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "transform",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "dimensions": {
+          "region": {
+            "IN": 57,
+            "SG": 51
+          }
+        },
+        "applied_filter": "261e98f0d2a8"
+      },
+      {
+        "id": "E-d9a8ee0c5a86",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "workers",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": []
+      },
+      {
+        "id": "E-d380fea396d1",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "warehouse",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "failed",
+        "rows_in": 108,
+        "rows_out": 0,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-73796b9d1a78",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "analytics",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "blocked",
+        "rows_in": 108,
+        "rows_out": 0,
+        "waiting_for": [
+          "warehouse"
+        ],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-6444f8fdc4bf",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "tracking_api",
+        "batch": "B-c4b0343f9cfe",
+        "outcome": "success",
+        "rows_in": 195,
+        "rows_out": 195,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-750760108439",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "carrier_api",
+        "batch": "B-2db958ae6827",
+        "outcome": "success",
+        "rows_in": 204,
+        "rows_out": 204,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-2f07583d8058",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "identity",
+        "batch": "B-2db958ae6827",
+        "outcome": "success",
+        "rows_in": 204,
+        "rows_out": 204,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-00c63c325a6e",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "uplink",
+        "batch": "B-2db958ae6827",
+        "outcome": "success",
+        "rows_in": 204,
+        "rows_out": 204,
+        "waiting_for": []
+      },
+      {
+        "id": "E-94880218573d",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "registry",
+        "batch": "B-2db958ae6827",
+        "outcome": "success",
+        "rows_in": 1,
+        "rows_out": 1,
+        "waiting_for": []
+      },
+      {
+        "id": "E-fab5b672c55d",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "ingestion",
+        "batch": "B-2db958ae6827",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "http_status": 200,
+        "received_fields": [
+          "shipment_id",
+          "region"
+        ]
+      },
+      {
+        "id": "E-9395cf4e72e7",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "transform",
+        "batch": "B-2db958ae6827",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "dimensions": {
+          "region": {
+            "IN": 90,
+            "SG": 18
+          }
+        },
+        "applied_filter": "261e98f0d2a8"
+      },
+      {
+        "id": "E-d71d45f101a3",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "workers",
+        "batch": "B-2db958ae6827",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": []
+      },
+      {
+        "id": "E-6acd09b2880a",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "warehouse",
+        "batch": "B-2db958ae6827",
+        "outcome": "failed",
+        "rows_in": 108,
+        "rows_out": 0,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-431537a1e5f6",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "analytics",
+        "batch": "B-2db958ae6827",
+        "outcome": "blocked",
+        "rows_in": 108,
+        "rows_out": 0,
+        "waiting_for": [
+          "warehouse"
+        ],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-0d10e6a1d5d1",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "tracking_api",
+        "batch": "B-2db958ae6827",
+        "outcome": "success",
+        "rows_in": 204,
+        "rows_out": 204,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-840a9108c1c5",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "carrier_api",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "success",
+        "rows_in": 178,
+        "rows_out": 178,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-6e01b59620af",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "identity",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "success",
+        "rows_in": 178,
+        "rows_out": 178,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-4325d16813f7",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "uplink",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "success",
+        "rows_in": 178,
+        "rows_out": 178,
+        "waiting_for": []
+      },
+      {
+        "id": "E-30bde48666d8",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "registry",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "success",
+        "rows_in": 1,
+        "rows_out": 1,
+        "waiting_for": []
+      },
+      {
+        "id": "E-c0a1447859f1",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "ingestion",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "http_status": 200,
+        "received_fields": [
+          "shipment_id",
+          "region"
+        ]
+      },
+      {
+        "id": "E-aa0b77b42ee4",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "transform",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "dimensions": {
+          "region": {
+            "IN": 81,
+            "SG": 27
+          }
+        },
+        "applied_filter": "261e98f0d2a8"
+      },
+      {
+        "id": "E-7ea2ea3c3bd1",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "workers",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": []
+      },
+      {
+        "id": "E-3ca69adcc2d8",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "warehouse",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "failed",
+        "rows_in": 108,
+        "rows_out": 0,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-d61ef2bf8394",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "analytics",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "blocked",
+        "rows_in": 108,
+        "rows_out": 0,
+        "waiting_for": [
+          "warehouse"
+        ],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-7586a5ded2f7",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "tracking_api",
+        "batch": "B-d32c58bbadcc",
+        "outcome": "success",
+        "rows_in": 178,
+        "rows_out": 178,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-3542c508a567",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "carrier_api",
+        "batch": "B-dedf0440a100",
+        "outcome": "success",
+        "rows_in": 174,
+        "rows_out": 174,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-b9e237858b9c",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "identity",
+        "batch": "B-dedf0440a100",
+        "outcome": "success",
+        "rows_in": 174,
+        "rows_out": 174,
+        "waiting_for": [],
+        "http_status": 200
+      },
+      {
+        "id": "E-3fa1397e30f9",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "uplink",
+        "batch": "B-dedf0440a100",
+        "outcome": "success",
+        "rows_in": 174,
+        "rows_out": 174,
+        "waiting_for": []
+      },
+      {
+        "id": "E-b204bc6e5421",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "registry",
+        "batch": "B-dedf0440a100",
+        "outcome": "success",
+        "rows_in": 1,
+        "rows_out": 1,
+        "waiting_for": []
+      },
+      {
+        "id": "E-a00aa78461ad",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "ingestion",
+        "batch": "B-dedf0440a100",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "http_status": 200,
+        "received_fields": [
+          "shipment_id",
+          "region"
+        ]
+      },
+      {
+        "id": "E-91aa8417e9da",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "transform",
+        "batch": "B-dedf0440a100",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": [],
+        "dimensions": {
+          "region": {
+            "IN": 26,
+            "SG": 82
+          }
+        },
+        "applied_filter": "261e98f0d2a8"
+      },
+      {
+        "id": "E-1c530239261c",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "workers",
+        "batch": "B-dedf0440a100",
+        "outcome": "success",
+        "rows_in": 108,
+        "rows_out": 108,
+        "waiting_for": []
+      },
+      {
+        "id": "E-06e7bfa6de2b",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "warehouse",
+        "batch": "B-dedf0440a100",
+        "outcome": "failed",
+        "rows_in": 108,
+        "rows_out": 0,
+        "waiting_for": [],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-80177c992779",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "analytics",
+        "batch": "B-dedf0440a100",
+        "outcome": "blocked",
+        "rows_in": 108,
+        "rows_out": 0,
+        "waiting_for": [
+          "warehouse"
+        ],
+        "expected_rows_out": 108
+      },
+      {
+        "id": "E-eed75a397bfc",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "tracking_api",
+        "batch": "B-dedf0440a100",
+        "outcome": "success",
+        "rows_in": 174,
+        "rows_out": 174,
+        "waiting_for": [],
+        "http_status": 200
+      }
+    ]
+  },
+  "metrics": {
+    "as_of": "2027-01-05T09:01:20Z",
+    "source": "metrics",
+    "records": [
+      {
+        "id": "E-a4a53020b95d",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "analytics",
+        "batch": "B-f86b1f0b0c2b",
+        "last_write_utc": "2027-01-05T09:00:45Z",
+        "expected": 108,
+        "delivered": 108
+      },
+      {
+        "id": "E-bc6d5178f2f6",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "tracking_api",
+        "batch": "B-f86b1f0b0c2b",
+        "requests": 182,
+        "errors": 0,
+        "duration_ms": 50
+      },
+      {
+        "id": "E-8f0151c1121f",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "analytics",
+        "batch": "B-4cd8b056a8f8",
+        "last_write_utc": "2027-01-05T09:00:50Z",
+        "expected": 108,
+        "delivered": 108
+      },
+      {
+        "id": "E-10c8489722e4",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "tracking_api",
+        "batch": "B-4cd8b056a8f8",
+        "requests": 176,
+        "errors": 0,
+        "duration_ms": 41
+      },
+      {
+        "id": "E-143f7d4de6e3",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "analytics",
+        "batch": "B-e39fb4948ad5",
+        "last_write_utc": "2027-01-05T09:00:55Z",
+        "expected": 108,
+        "delivered": 108
+      },
+      {
+        "id": "E-3695bb86a795",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "tracking_api",
+        "batch": "B-e39fb4948ad5",
+        "requests": 199,
+        "errors": 0,
+        "duration_ms": 43
+      },
+      {
+        "id": "E-6dcb82c9e599",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "analytics",
+        "batch": "B-9706055429ce",
+        "last_write_utc": "2027-01-05T09:01:00Z",
+        "expected": 108,
+        "delivered": 108
+      },
+      {
+        "id": "E-6fbd304aacfc",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "tracking_api",
+        "batch": "B-9706055429ce",
+        "requests": 180,
+        "errors": 0,
+        "duration_ms": 48
+      },
+      {
+        "id": "E-0b912d9101ce",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "analytics",
+        "batch": "B-c4b0343f9cfe",
+        "last_write_utc": "2027-01-05T09:01:00Z",
+        "expected": 108,
+        "delivered": 0
+      },
+      {
+        "id": "E-1470ec7f029f",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "tracking_api",
+        "batch": "B-c4b0343f9cfe",
+        "requests": 195,
+        "errors": 0,
+        "duration_ms": 53
+      },
+      {
+        "id": "E-fb6e212faabd",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "analytics",
+        "batch": "B-2db958ae6827",
+        "last_write_utc": "2027-01-05T09:01:00Z",
+        "expected": 108,
+        "delivered": 0
+      },
+      {
+        "id": "E-fab080443078",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "tracking_api",
+        "batch": "B-2db958ae6827",
+        "requests": 204,
+        "errors": 0,
+        "duration_ms": 59
+      },
+      {
+        "id": "E-8c3d86157b93",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "analytics",
+        "batch": "B-d32c58bbadcc",
+        "last_write_utc": "2027-01-05T09:01:00Z",
+        "expected": 108,
+        "delivered": 0
+      },
+      {
+        "id": "E-a93a9657a8d4",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "tracking_api",
+        "batch": "B-d32c58bbadcc",
+        "requests": 178,
+        "errors": 0,
+        "duration_ms": 49
+      },
+      {
+        "id": "E-6fe414b89b8b",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "analytics",
+        "batch": "B-dedf0440a100",
+        "last_write_utc": "2027-01-05T09:01:00Z",
+        "expected": 108,
+        "delivered": 0
+      },
+      {
+        "id": "E-524aee7abf1d",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "tracking_api",
+        "batch": "B-dedf0440a100",
+        "requests": 174,
+        "errors": 0,
+        "duration_ms": 69
+      }
+    ]
+  },
+  "resources": {
+    "as_of": "2027-01-05T09:01:20Z",
+    "source": "resources",
+    "records": [
+      {
+        "id": "E-202ba31d19b5",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "carrier_api",
+        "batch": "B-f86b1f0b0c2b",
+        "requests": 182,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 18
+      },
+      {
+        "id": "E-6541590c25a3",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "identity",
+        "batch": "B-f86b1f0b0c2b",
+        "requests": 182,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 18
+      },
+      {
+        "id": "E-4b6097d64cc7",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "uplink",
+        "batch": "B-f86b1f0b0c2b",
+        "network_ms": 23,
+        "service_ms": 18,
+        "deadline_ms": 400,
+        "timeouts": 0
+      },
+      {
+        "id": "E-0747a431bed3",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "registry",
+        "batch": "B-f86b1f0b0c2b",
+        "endpoints": 3,
+        "lookup_errors": 0
+      },
+      {
+        "id": "E-d3861d239b92",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "workers",
+        "batch": "B-f86b1f0b0c2b",
+        "cpu_pct": 100,
+        "runnable": 108,
+        "throttled_ms": 0,
+        "deadline_ms": 5000
+      },
+      {
+        "id": "E-4b4e8d440cdf",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "warehouse",
+        "batch": "B-f86b1f0b0c2b",
+        "pool_size": 16,
+        "leased": 6,
+        "sessions_free": 32,
+        "wait_ms": 3,
+        "deadline_ms": 1500,
+        "connect_errors": 0,
+        "requested": 108,
+        "committed": 108,
+        "rejected": 0
+      },
+      {
+        "id": "E-417d4acac55e",
+        "at": "2027-01-05T09:00:45Z",
+        "component": "tracking_api",
+        "batch": "B-f86b1f0b0c2b",
+        "requests": 182,
+        "errors": 0,
+        "status": 200,
+        "network_ms": 32,
+        "service_ms": 18,
+        "response_ms": 50,
+        "cpu_pct": 27
+      },
+      {
+        "id": "E-c130ad4872bd",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "carrier_api",
+        "batch": "B-4cd8b056a8f8",
+        "requests": 176,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 23
+      },
+      {
+        "id": "E-186d15f5a9a3",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "identity",
+        "batch": "B-4cd8b056a8f8",
+        "requests": 176,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 23
+      },
+      {
+        "id": "E-ad73bbeaf257",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "uplink",
+        "batch": "B-4cd8b056a8f8",
+        "network_ms": 24,
+        "service_ms": 23,
+        "deadline_ms": 400,
+        "timeouts": 0
+      },
+      {
+        "id": "E-68b3d30ba7a8",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "registry",
+        "batch": "B-4cd8b056a8f8",
+        "endpoints": 3,
+        "lookup_errors": 0
+      },
+      {
+        "id": "E-ab9c5d52e67a",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "workers",
+        "batch": "B-4cd8b056a8f8",
+        "cpu_pct": 58,
+        "runnable": 108,
+        "throttled_ms": 0,
+        "deadline_ms": 5000
+      },
+      {
+        "id": "E-f305577e74f1",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "warehouse",
+        "batch": "B-4cd8b056a8f8",
+        "pool_size": 16,
+        "leased": 8,
+        "sessions_free": 29,
+        "wait_ms": 5,
+        "deadline_ms": 1500,
+        "connect_errors": 0,
+        "requested": 108,
+        "committed": 108,
+        "rejected": 0
+      },
+      {
+        "id": "E-bfadbf0b134e",
+        "at": "2027-01-05T09:00:50Z",
+        "component": "tracking_api",
+        "batch": "B-4cd8b056a8f8",
+        "requests": 176,
+        "errors": 0,
+        "status": 200,
+        "network_ms": 18,
+        "service_ms": 23,
+        "response_ms": 41,
+        "cpu_pct": 16
+      },
+      {
+        "id": "E-ca5d86502c14",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "carrier_api",
+        "batch": "B-e39fb4948ad5",
+        "requests": 199,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 28
+      },
+      {
+        "id": "E-4b04befcdfac",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "identity",
+        "batch": "B-e39fb4948ad5",
+        "requests": 199,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 28
+      },
+      {
+        "id": "E-8745f72ae50b",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "uplink",
+        "batch": "B-e39fb4948ad5",
+        "network_ms": 11,
+        "service_ms": 28,
+        "deadline_ms": 400,
+        "timeouts": 0
+      },
+      {
+        "id": "E-503387079774",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "registry",
+        "batch": "B-e39fb4948ad5",
+        "endpoints": 3,
+        "lookup_errors": 0
+      },
+      {
+        "id": "E-edbe62524e30",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "workers",
+        "batch": "B-e39fb4948ad5",
+        "cpu_pct": 46,
+        "runnable": 108,
+        "throttled_ms": 0,
+        "deadline_ms": 5000
+      },
+      {
+        "id": "E-69728710ae2d",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "warehouse",
+        "batch": "B-e39fb4948ad5",
+        "pool_size": 16,
+        "leased": 7,
+        "sessions_free": 34,
+        "wait_ms": 2,
+        "deadline_ms": 1500,
+        "connect_errors": 0,
+        "requested": 108,
+        "committed": 108,
+        "rejected": 0
+      },
+      {
+        "id": "E-c660eeb9fd58",
+        "at": "2027-01-05T09:00:55Z",
+        "component": "tracking_api",
+        "batch": "B-e39fb4948ad5",
+        "requests": 199,
+        "errors": 0,
+        "status": 200,
+        "network_ms": 15,
+        "service_ms": 28,
+        "response_ms": 43,
+        "cpu_pct": 25
+      },
+      {
+        "id": "E-21ff81743412",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "carrier_api",
+        "batch": "B-9706055429ce",
+        "requests": 180,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 31
+      },
+      {
+        "id": "E-70f85f69c3a0",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "identity",
+        "batch": "B-9706055429ce",
+        "requests": 180,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 31
+      },
+      {
+        "id": "E-fbad6228ea44",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "uplink",
+        "batch": "B-9706055429ce",
+        "network_ms": 17,
+        "service_ms": 31,
+        "deadline_ms": 400,
+        "timeouts": 0
+      },
+      {
+        "id": "E-45ef4403028f",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "registry",
+        "batch": "B-9706055429ce",
+        "endpoints": 3,
+        "lookup_errors": 0
+      },
+      {
+        "id": "E-85bfdcbb0fb0",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "workers",
+        "batch": "B-9706055429ce",
+        "cpu_pct": 57,
+        "runnable": 108,
+        "throttled_ms": 0,
+        "deadline_ms": 5000
+      },
+      {
+        "id": "E-dfeb7ed933d1",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "warehouse",
+        "batch": "B-9706055429ce",
+        "pool_size": 16,
+        "leased": 3,
+        "sessions_free": 26,
+        "wait_ms": 5,
+        "deadline_ms": 1500,
+        "connect_errors": 0,
+        "requested": 108,
+        "committed": 108,
+        "rejected": 0
+      },
+      {
+        "id": "E-2bb678556179",
+        "at": "2027-01-05T09:01:00Z",
+        "component": "tracking_api",
+        "batch": "B-9706055429ce",
+        "requests": 180,
+        "errors": 0,
+        "status": 200,
+        "network_ms": 17,
+        "service_ms": 31,
+        "response_ms": 48,
+        "cpu_pct": 99
+      },
+      {
+        "id": "E-0d515b950499",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "carrier_api",
+        "batch": "B-c4b0343f9cfe",
+        "requests": 195,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 25
+      },
+      {
+        "id": "E-6e8baec3a70a",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "identity",
+        "batch": "B-c4b0343f9cfe",
+        "requests": 195,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 25
+      },
+      {
+        "id": "E-96e483c90e6d",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "uplink",
+        "batch": "B-c4b0343f9cfe",
+        "network_ms": 16,
+        "service_ms": 25,
+        "deadline_ms": 400,
+        "timeouts": 0
+      },
+      {
+        "id": "E-74506c9372a7",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "registry",
+        "batch": "B-c4b0343f9cfe",
+        "endpoints": 3,
+        "lookup_errors": 0
+      },
+      {
+        "id": "E-ba58b700840e",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "workers",
+        "batch": "B-c4b0343f9cfe",
+        "cpu_pct": 30,
+        "runnable": 108,
+        "throttled_ms": 0,
+        "deadline_ms": 5000
+      },
+      {
+        "id": "E-3e75004abfc1",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "warehouse",
+        "batch": "B-c4b0343f9cfe",
+        "pool_size": 16,
+        "leased": 16,
+        "sessions_free": 39,
+        "wait_ms": 2000,
+        "deadline_ms": 1500,
+        "connect_errors": 0,
+        "requested": 108,
+        "committed": 0,
+        "rejected": 0
+      },
+      {
+        "id": "E-de4efed5afc9",
+        "at": "2027-01-05T09:01:05Z",
+        "component": "tracking_api",
+        "batch": "B-c4b0343f9cfe",
+        "requests": 195,
+        "errors": 0,
+        "status": 200,
+        "network_ms": 28,
+        "service_ms": 25,
+        "response_ms": 53,
+        "cpu_pct": 24
+      },
+      {
+        "id": "E-0af31b93c9d4",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "carrier_api",
+        "batch": "B-2db958ae6827",
+        "requests": 204,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 29
+      },
+      {
+        "id": "E-e3c48d00a60f",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "identity",
+        "batch": "B-2db958ae6827",
+        "requests": 204,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 29
+      },
+      {
+        "id": "E-219f0eb66b37",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "uplink",
+        "batch": "B-2db958ae6827",
+        "network_ms": 23,
+        "service_ms": 29,
+        "deadline_ms": 400,
+        "timeouts": 0
+      },
+      {
+        "id": "E-a17eeb839c73",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "registry",
+        "batch": "B-2db958ae6827",
+        "endpoints": 3,
+        "lookup_errors": 0
+      },
+      {
+        "id": "E-892ccc0e4d98",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "workers",
+        "batch": "B-2db958ae6827",
+        "cpu_pct": 53,
+        "runnable": 108,
+        "throttled_ms": 0,
+        "deadline_ms": 5000
+      },
+      {
+        "id": "E-5f649e9f533f",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "warehouse",
+        "batch": "B-2db958ae6827",
+        "pool_size": 16,
+        "leased": 16,
+        "sessions_free": 40,
+        "wait_ms": 2000,
+        "deadline_ms": 1500,
+        "connect_errors": 0,
+        "requested": 108,
+        "committed": 0,
+        "rejected": 0
+      },
+      {
+        "id": "E-a955d31b3935",
+        "at": "2027-01-05T09:01:10Z",
+        "component": "tracking_api",
+        "batch": "B-2db958ae6827",
+        "requests": 204,
+        "errors": 0,
+        "status": 200,
+        "network_ms": 30,
+        "service_ms": 29,
+        "response_ms": 59,
+        "cpu_pct": 26
+      },
+      {
+        "id": "E-21b6020613eb",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "carrier_api",
+        "batch": "B-d32c58bbadcc",
+        "requests": 178,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 28
+      },
+      {
+        "id": "E-6603a2bdbe16",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "identity",
+        "batch": "B-d32c58bbadcc",
+        "requests": 178,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 28
+      },
+      {
+        "id": "E-50e6fc3f64b8",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "uplink",
+        "batch": "B-d32c58bbadcc",
+        "network_ms": 22,
+        "service_ms": 28,
+        "deadline_ms": 400,
+        "timeouts": 0
+      },
+      {
+        "id": "E-b56bd12c7060",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "registry",
+        "batch": "B-d32c58bbadcc",
+        "endpoints": 3,
+        "lookup_errors": 0
+      },
+      {
+        "id": "E-9f2a511f9c26",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "workers",
+        "batch": "B-d32c58bbadcc",
+        "cpu_pct": 47,
+        "runnable": 108,
+        "throttled_ms": 0,
+        "deadline_ms": 5000
+      },
+      {
+        "id": "E-d61cff4c3df3",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "warehouse",
+        "batch": "B-d32c58bbadcc",
+        "pool_size": 16,
+        "leased": 16,
+        "sessions_free": 30,
+        "wait_ms": 2000,
+        "deadline_ms": 1500,
+        "connect_errors": 0,
+        "requested": 108,
+        "committed": 0,
+        "rejected": 0
+      },
+      {
+        "id": "E-7094221a3ce7",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "tracking_api",
+        "batch": "B-d32c58bbadcc",
+        "requests": 178,
+        "errors": 0,
+        "status": 200,
+        "network_ms": 21,
+        "service_ms": 28,
+        "response_ms": 49,
+        "cpu_pct": 31
+      },
+      {
+        "id": "E-4fee60e4b9fd",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "carrier_api",
+        "batch": "B-dedf0440a100",
+        "requests": 174,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 42
+      },
+      {
+        "id": "E-ff1c7b90b6c6",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "identity",
+        "batch": "B-dedf0440a100",
+        "requests": 174,
+        "errors": 0,
+        "status": 200,
+        "response_ms": 42
+      },
+      {
+        "id": "E-fcfe836df3a9",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "uplink",
+        "batch": "B-dedf0440a100",
+        "network_ms": 24,
+        "service_ms": 42,
+        "deadline_ms": 400,
+        "timeouts": 0
+      },
+      {
+        "id": "E-6aca2eb9f18d",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "registry",
+        "batch": "B-dedf0440a100",
+        "endpoints": 3,
+        "lookup_errors": 0
+      },
+      {
+        "id": "E-be89dd2104f1",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "workers",
+        "batch": "B-dedf0440a100",
+        "cpu_pct": 48,
+        "runnable": 108,
+        "throttled_ms": 0,
+        "deadline_ms": 5000
+      },
+      {
+        "id": "E-890df4009615",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "warehouse",
+        "batch": "B-dedf0440a100",
+        "pool_size": 16,
+        "leased": 16,
+        "sessions_free": 29,
+        "wait_ms": 2000,
+        "deadline_ms": 1500,
+        "connect_errors": 0,
+        "requested": 108,
+        "committed": 0,
+        "rejected": 0
+      },
+      {
+        "id": "E-6ce41a09cc44",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "tracking_api",
+        "batch": "B-dedf0440a100",
+        "requests": 174,
+        "errors": 0,
+        "status": 200,
+        "network_ms": 27,
+        "service_ms": 42,
+        "response_ms": 69,
+        "cpu_pct": 19
+      }
+    ]
+  },
+  "lineage": {
+    "as_of": "2027-01-05T09:01:20Z",
+    "source": "lineage",
+    "records": [
+      {
+        "id": "E-9101e8359307",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "identity",
+        "downstream": "ingestion"
+      },
+      {
+        "id": "E-73cea08d13ee",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "carrier_api",
+        "downstream": "ingestion"
+      },
+      {
+        "id": "E-58be8ecb18a4",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "uplink",
+        "downstream": "ingestion"
+      },
+      {
+        "id": "E-fcdc30d7ec43",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "registry",
+        "downstream": "ingestion"
+      },
+      {
+        "id": "E-1a933bfbc338",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "ingestion",
+        "downstream": "transform"
+      },
+      {
+        "id": "E-b4edcf49656e",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "transform",
+        "downstream": "workers"
+      },
+      {
+        "id": "E-e475dc054cb6",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "workers",
+        "downstream": "warehouse"
+      },
+      {
+        "id": "E-061816a3e976",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "warehouse",
+        "downstream": "analytics"
+      },
+      {
+        "id": "E-4dc78d842627",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "analytics",
+        "downstream": "monitor"
+      },
+      {
+        "id": "E-e423f80947af",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "warehouse",
+        "downstream": "tracking_api"
+      }
+    ]
+  },
+  "changes": {
+    "as_of": "2027-01-05T09:01:20Z",
+    "source": "changes",
+    "records": [
+      {
+        "id": "E-add677842e20",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "transform",
+        "field": "region",
+        "allowed": [
+          "IN",
+          "SG"
+        ]
+      },
+      {
+        "id": "E-c3e0b2f37586",
+        "at": "2027-01-05T09:00:10Z",
+        "component": "tracking_api",
+        "field": "locale",
+        "allowed": [
+          "FR"
+        ]
+      },
+      {
+        "id": "E-7cf7b12f8423",
+        "at": "2027-01-05T09:01:15Z",
+        "component": "tracking_api",
+        "field": "locale",
+        "allowed": [
+          "EN"
+        ]
+      }
+    ]
+  },
+  "contracts": {
+    "as_of": "2027-01-05T09:01:20Z",
+    "source": "contracts",
+    "records": [
+      {
+        "id": "E-df1250483d24",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "transform",
+        "required": [
+          "shipment_id"
+        ]
+      },
+      {
+        "id": "E-c9e75fd0ebeb",
+        "at": "2027-01-05T09:00:00Z",
+        "component": "ingestion",
+        "fields": [
+          "shipment_id",
+          "region"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "scenario_generator": "tracepilot.monitoring.Session + tracepilot.platform_sim.Platform",
+  "fault_injected_at_tick": 12,
+  "fault_duration_ticks": 16,
+  "fault": "pool",
+  "seed": 17,
+  "speed_multiplier_default": 5,
+  "detector_warmup_samples": 6,
+  "detector_confirm_samples": 3,
+  "detector_clear_samples": 3,
+  "tool_budget": 5,
+  "planner_mode": "offline",
+  "note": "Fault control stays strictly inside Platform; diagnose() receives only alert + frozen public snapshot."
+}

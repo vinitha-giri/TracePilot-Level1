@@ -1,0 +1,134 @@
+[
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 1,
+    "stage": "alert",
+    "detail": "analytics \u00b7 delivery delay seconds 20.00",
+    "at": "2026-12-24T05:30:51.268217+00:00",
+    "elapsed_ms": 0.095
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 2,
+    "stage": "read",
+    "detail": "metrics \u00b7 8 retained observations",
+    "at": "2026-12-24T05:30:51.268855+00:00",
+    "elapsed_ms": 0.726,
+    "source": "metrics",
+    "reads": 1
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 3,
+    "stage": "signal",
+    "detail": "Direct target measurement \u00b7 20.00",
+    "at": "2026-12-24T05:30:51.268985+00:00",
+    "elapsed_ms": 0.855
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 4,
+    "stage": "dependencies",
+    "detail": "lineage \u00b7 8 retained observations",
+    "at": "2026-12-24T05:30:51.269377+00:00",
+    "elapsed_ms": 1.251,
+    "source": "lineage",
+    "reads": 2
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 5,
+    "stage": "hypotheses",
+    "detail": "Trace the target batch backwards through observed waits and outcomes.",
+    "at": "2026-12-24T05:30:51.269430+00:00",
+    "elapsed_ms": 1.3,
+    "ranking": [
+      "dependency",
+      "capacity",
+      "configuration",
+      "contract"
+    ],
+    "selection": "policy",
+    "source": "runs"
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 6,
+    "stage": "read",
+    "detail": "runs \u00b7 72 retained observations",
+    "at": "2026-12-24T05:30:51.274446+00:00",
+    "elapsed_ms": 6.329,
+    "source": "runs",
+    "reads": 3
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 7,
+    "stage": "revision",
+    "detail": "Check the failing operation against its capacity, request or write counters.",
+    "at": "2026-12-24T05:30:51.275222+00:00",
+    "elapsed_ms": 7.096,
+    "ranking": [
+      "capacity",
+      "contract",
+      "cpu_saturation",
+      "pool_exhaustion",
+      "connection_failure"
+    ],
+    "selection": "policy",
+    "source": "resources"
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 8,
+    "stage": "read",
+    "detail": "resources \u00b7 1 retained observations",
+    "at": "2026-12-24T05:30:51.277710+00:00",
+    "elapsed_ms": 9.589,
+    "source": "resources",
+    "reads": 4
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 9,
+    "stage": "revision",
+    "detail": "Compare delivered fields with the active consumer contract.",
+    "at": "2026-12-24T05:30:51.278884+00:00",
+    "elapsed_ms": 10.757,
+    "ranking": [
+      "contract",
+      "unclassified"
+    ],
+    "selection": "policy",
+    "source": "contracts"
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 10,
+    "stage": "read",
+    "detail": "contracts \u00b7 2 retained observations",
+    "at": "2026-12-24T05:30:51.279033+00:00",
+    "elapsed_ms": 10.903,
+    "source": "contracts",
+    "reads": 5
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 11,
+    "stage": "verification",
+    "detail": "incident \u00b7 insufficient",
+    "at": "2026-12-24T05:30:51.280925+00:00",
+    "elapsed_ms": 12.8
+  },
+  {
+    "run_id": "b5b261de3a486319",
+    "sequence": 12,
+    "stage": "diagnosis",
+    "detail": "incident \u00b7 insufficient",
+    "at": "2026-12-24T05:30:51.287545+00:00",
+    "elapsed_ms": 19.423,
+    "reads": 5,
+    "execution": "offline_rules",
+    "provider_attempts": 0
+  }
+]

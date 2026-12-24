@@ -1,0 +1,92 @@
+{
+  "alert": {
+    "target": "analytics",
+    "at": "2027-01-05T09:01:20Z",
+    "window_start": "2027-01-05T09:01:10Z",
+    "metric": "delivery_delay_seconds",
+    "observed": 20,
+    "threshold": 10,
+    "comparator": ">="
+  },
+  "verdict": "false_alarm",
+  "domain": "Monitoring",
+  "severity": "none",
+  "finding": {
+    "statement": "Direct delivery delay seconds was 0.00 s against a 10 s limit. Signal window 09:01:10\u201309:01:20 UTC.",
+    "evidence_ids": [
+      "alert",
+      "E-6f187489d8e6"
+    ]
+  },
+  "diagnosis": {
+    "kind": "false_alarm",
+    "causes": [],
+    "evidence_ids": []
+  },
+  "confidence": "high",
+  "root_cause": null,
+  "chain": [],
+  "alternatives": [],
+  "missing": [],
+  "actions": [
+    {
+      "tool": "metrics",
+      "purpose": "Compare the alert with independently recorded target counters.",
+      "result": "8 retained observations"
+    }
+  ],
+  "episodes": [],
+  "throughput": [],
+  "hypotheses": [],
+  "safety": {
+    "mode": "read_only",
+    "remediation": "disabled",
+    "human_approval_required": true
+  },
+  "confidence_detail": {
+    "incident": {
+      "level": "high",
+      "reason": "Direct target measurement compared with the service objective.",
+      "evidence_ids": [
+        "alert",
+        "E-6f187489d8e6"
+      ],
+      "needed": []
+    },
+    "root_cause": {
+      "level": "not_applicable",
+      "reason": "The direct reading is within the objective.",
+      "evidence_ids": [],
+      "needed": []
+    },
+    "factors": []
+  },
+  "evidence": [
+    {
+      "source": "alert",
+      "record": {
+        "target": "analytics",
+        "at": "2027-01-05T09:01:20Z",
+        "window_start": "2027-01-05T09:01:10Z",
+        "metric": "delivery_delay_seconds",
+        "observed": 20,
+        "threshold": 10,
+        "comparator": ">=",
+        "id": "alert",
+        "component": "analytics"
+      }
+    },
+    {
+      "source": "metrics",
+      "record": {
+        "id": "E-6f187489d8e6",
+        "at": "2027-01-05T09:01:20Z",
+        "component": "analytics",
+        "last_write_utc": "2027-01-05T09:01:20Z",
+        "batch": "B-dedf0440a100",
+        "delivered": 108,
+        "expected": 108
+      }
+    }
+  ]
+}

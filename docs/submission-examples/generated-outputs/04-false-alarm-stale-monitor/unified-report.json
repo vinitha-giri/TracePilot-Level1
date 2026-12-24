@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "origin": "Autonomous synthetic monitoring",
+  "alert": {
+    "target": "analytics",
+    "at": "2027-01-05T09:01:20Z",
+    "window_start": "2027-01-05T09:01:10Z",
+    "metric": "delivery_delay_seconds",
+    "observed": 20,
+    "threshold": 10,
+    "comparator": ">="
+  },
+  "verdict": "false_alarm",
+  "domain": "Monitoring",
+  "severity": "none",
+  "diagnosis": {
+    "statement": "Direct delivery delay seconds was 0.00 s against a 10 s limit. Signal window 09:01:10\u201309:01:20 UTC.",
+    "evidence_ids": [
+      "alert",
+      "E-6f187489d8e6"
+    ],
+    "verified": false
+  },
+  "confidence": {
+    "value": "high",
+    "explanation": "Direct target measurement compared with the service objective. The direct reading is within the objective."
+  },
+  "missing": [],
+  "evidence": [
+    {
+      "id": "alert",
+      "source": "alert",
+      "kind": "alert",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"comparator\": \">=\", \"component\": \"analytics\", \"id\": \"alert\", \"metric\": \"delivery_delay_seconds\", \"observed\": 20, \"target\": \"analytics\", \"threshold\": 10, \"window_start\": \"2027-01-05T09:01:10Z\"}"
+    },
+    {
+      "id": "E-6f187489d8e6",
+      "source": "metrics",
+      "kind": "metrics",
+      "at": "2027-01-05T09:01:20Z",
+      "detail": "{\"at\": \"2027-01-05T09:01:20Z\", \"batch\": \"B-dedf0440a100\", \"component\": \"analytics\", \"delivered\": 108, \"expected\": 108, \"id\": \"E-6f187489d8e6\", \"last_write_utc\": \"2027-01-05T09:01:20Z\"}"
+    }
+  ],
+  "hypotheses": [],
+  "timeline": [
+    {
+      "at": "2026-12-24T05:30:51.258541+00:00",
+      "stage": "alert",
+      "detail": "analytics \u00b7 delivery delay seconds 20.00"
+    },
+    {
+      "at": "2026-12-24T05:30:51.259156+00:00",
+      "stage": "read",
+      "detail": "metrics \u00b7 8 retained observations"
+    },
+    {
+      "at": "2026-12-24T05:30:51.259280+00:00",
+      "stage": "signal",
+      "detail": "Direct target measurement \u00b7 0.00"
+    },
+    {
+      "at": "2026-12-24T05:30:51.259519+00:00",
+      "stage": "verification",
+      "detail": "false_alarm \u00b7 false_alarm"
+    },
+    {
+      "at": "2026-12-24T05:30:51.259713+00:00",
+      "stage": "diagnosis",
+      "detail": "false_alarm \u00b7 false_alarm"
+    }
+  ],
+  "usage": {
+    "execution": "offline_rules",
+    "tool_calls": 1,
+    "provider_attempts": 0,
+    "total_tokens": 0,
+    "model": null,
+    "fallback": false,
+    "request_budget": 0
+  },
+  "safety": {
+    "read_only": true,
+    "target_writes": 0,
+    "human_approval_required": true
+  }
+}

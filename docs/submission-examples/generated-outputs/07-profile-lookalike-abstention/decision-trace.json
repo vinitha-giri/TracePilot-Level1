@@ -1,0 +1,132 @@
+[
+  {
+    "agent": "Signal Detection",
+    "status": "COMPLETED",
+    "observations": "Symptom api_latency_p95 > 1000: met",
+    "evidence_refs": [],
+    "contradicting_refs": [],
+    "reasoning_summary": "Symptom condition evaluated on observations.",
+    "decision": null,
+    "next_step": "Investigate causes outside the listed set.",
+    "started_at": "2026-12-24T05:30:51.305242+00:00",
+    "duration_ms": 0.491,
+    "received": "9 observations",
+    "rejected": []
+  },
+  {
+    "agent": "Evidence Collection",
+    "status": "COMPLETED",
+    "observations": "9 records read, 0 withdrawn",
+    "evidence_refs": [
+      "OBS-db_query_p95",
+      "OBS-fraud_latency_p95",
+      "OBS-pool_utilization",
+      "OBS-pool_acquire_trace_share",
+      "OBS-fraud_trace_share",
+      "OBS-db_query_trace_share",
+      "OBS-loader_failures",
+      "OBS-http_5xx_rate",
+      "OBS-api_latency_p95"
+    ],
+    "contradicting_refs": [],
+    "reasoning_summary": "All available records are read.",
+    "decision": null,
+    "next_step": "Investigate causes outside the listed set.",
+    "started_at": "2026-12-24T05:30:51.305734+00:00",
+    "duration_ms": 0.618,
+    "received": "9 retained observations, 9 records including aliases",
+    "rejected": []
+  },
+  {
+    "agent": "Correlation",
+    "status": "COMPLETED",
+    "observations": "Connection pool exhaustion: REFUTED, Slow database queries: REFUTED, Fraud provider degradation: REFUTED",
+    "evidence_refs": [
+      "OBS-db_query_p95",
+      "OBS-fraud_latency_p95",
+      "OBS-pool_utilization",
+      "OBS-pool_acquire_trace_share",
+      "OBS-fraud_trace_share",
+      "OBS-db_query_trace_share",
+      "OBS-loader_failures",
+      "OBS-http_5xx_rate",
+      "OBS-api_latency_p95"
+    ],
+    "contradicting_refs": [
+      "OBS-db_query_p95",
+      "OBS-db_query_trace_share",
+      "OBS-fraud_latency_p95",
+      "OBS-fraud_trace_share",
+      "OBS-pool_acquire_trace_share"
+    ],
+    "reasoning_summary": "Each hypothesis checked for support and contradiction.",
+    "decision": null,
+    "next_step": "Investigate causes outside the listed set.",
+    "started_at": "2026-12-24T05:30:51.306352+00:00",
+    "duration_ms": 0.104,
+    "received": "9 evidence records",
+    "rejected": []
+  },
+  {
+    "agent": "Root Cause Analysis",
+    "status": "COMPLETED",
+    "observations": "No supported candidate",
+    "evidence_refs": [
+      "OBS-db_query_p95",
+      "OBS-fraud_latency_p95",
+      "OBS-pool_utilization",
+      "OBS-pool_acquire_trace_share",
+      "OBS-fraud_trace_share",
+      "OBS-db_query_trace_share",
+      "OBS-loader_failures",
+      "OBS-http_5xx_rate",
+      "OBS-api_latency_p95"
+    ],
+    "contradicting_refs": [],
+    "reasoning_summary": "Candidates are causes whose conditions are observed.",
+    "decision": null,
+    "next_step": "Investigate causes outside the listed set.",
+    "started_at": "2026-12-24T05:30:51.306454+00:00",
+    "duration_ms": 0.46,
+    "received": "9 observations, 3 hypotheses",
+    "rejected": [
+      "Connection pool exhaustion (condition failed)",
+      "Slow database queries (condition failed)",
+      "Fraud provider degradation (condition failed)"
+    ]
+  },
+  {
+    "agent": "Verification",
+    "status": "COMPLETED",
+    "observations": "UNKNOWN",
+    "evidence_refs": [
+      "OBS-db_query_p95",
+      "OBS-fraud_latency_p95",
+      "OBS-pool_utilization",
+      "OBS-pool_acquire_trace_share",
+      "OBS-fraud_trace_share",
+      "OBS-db_query_trace_share",
+      "OBS-loader_failures",
+      "OBS-http_5xx_rate",
+      "OBS-api_latency_p95"
+    ],
+    "contradicting_refs": [
+      "OBS-db_query_p95",
+      "OBS-db_query_trace_share",
+      "OBS-fraud_latency_p95",
+      "OBS-fraud_trace_share",
+      "OBS-pool_acquire_trace_share"
+    ],
+    "reasoning_summary": "The symptom is present but every listed cause is refuted.",
+    "decision": "UNKNOWN",
+    "next_step": "Investigate causes outside the listed set.",
+    "started_at": "2026-12-24T05:30:51.306914+00:00",
+    "duration_ms": 0.074,
+    "received": "assessment and ranked hypotheses",
+    "rejected": [
+      "Connection pool exhaustion (condition failed)",
+      "Slow database queries (condition failed)",
+      "Fraud provider degradation (condition failed)"
+    ]
+  }
+]
