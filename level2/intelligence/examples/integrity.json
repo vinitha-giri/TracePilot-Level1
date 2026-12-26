@@ -1,0 +1,210 @@
+{
+  "affected_components": [
+    "aggregate",
+    "stage"
+  ],
+  "domain": "Configuration",
+  "severity": "medium",
+  "summary": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+  "verified_causes": [
+    {
+      "component": "stage",
+      "mechanism": "configuration",
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert"
+      ]
+    }
+  ],
+  "contributors": [],
+  "relationships": [
+    {
+      "source": "stage",
+      "target": "aggregate",
+      "relation": "feeds",
+      "evidence_refs": [
+        "E-000000000002"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    "E-000000000001",
+    "E-000000000002",
+    "E-000000000003",
+    "E-000000000004",
+    "E-000000000005",
+    "E-000000000006",
+    "alert",
+    "consumer-policy"
+  ],
+  "contradictions": [],
+  "diagnosis_confidence": "medium",
+  "candidates": [
+    {
+      "id": "restore_filter-4ccef74b9d22",
+      "strategy": "restore_filter",
+      "target": "stage",
+      "change": "Restore the previous band allowlist. Use the rule from E-000000000003.",
+      "justification": "The band filter on stage reduced accepted rows from 10 to 0 on this batch.",
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "limitations": [
+        "Throughput alone cannot establish data correctness.",
+        "The rule includes categories outside the supplied policy. Check future input."
+      ],
+      "needed": [
+        "Policy for additional allowlist categories"
+      ],
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "risk_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "reversible": null,
+      "scope": 1,
+      "validation": {
+        "method": "simulated",
+        "feasible": true,
+        "observed_rows": 0,
+        "predicted_rows": 10,
+        "recovered_rows": 10,
+        "residual_rows": 0,
+        "integrity": "fail",
+        "duplicates": 0,
+        "unintended": 4,
+        "healthy_batches": 1,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "Accepted rows violate the supplied contract or key uniqueness."
+        ],
+        "confidence": "medium"
+      },
+      "confidence": "none",
+      "disposition": "rejected",
+      "rank": null,
+      "rationale": "Integrity fail, healthy regressions 0, net rows +10."
+    },
+    {
+      "id": "extend_filter-70c69b643cc5",
+      "strategy": "extend_filter",
+      "target": "stage",
+      "change": "Admit the observed permitted band values missing from the rule.",
+      "justification": "The band filter on stage reduced accepted rows from 10 to 0 on this batch.",
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "limitations": [
+        "Throughput alone cannot establish data correctness.",
+        "The rule includes categories outside the supplied policy. Check future input."
+      ],
+      "needed": [
+        "Policy for additional allowlist categories"
+      ],
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "risk_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "reversible": null,
+      "scope": 1,
+      "validation": {
+        "method": "simulated",
+        "feasible": true,
+        "observed_rows": 0,
+        "predicted_rows": 6,
+        "recovered_rows": 6,
+        "residual_rows": 4,
+        "integrity": "pass",
+        "duplicates": 0,
+        "unintended": 0,
+        "healthy_batches": 1,
+        "regressions": 1,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "4 rows below the historical output.",
+          "A healthy batch would change accepted categories or values."
+        ],
+        "confidence": "high"
+      },
+      "confidence": "none",
+      "disposition": "rejected",
+      "rank": null,
+      "rationale": "Integrity pass, healthy regressions 1, net rows +6."
+    }
+  ],
+  "uncertainty": [],
+  "missing": [],
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Initiating at 2026-12-17T11:46:00Z on stage configuration",
+    "Verified previous/current input by previous/current filter [[10, 0], [10, 0]].",
+    "No supported eligible intervention. Investigate further."
+  ],
+  "abstention": "No supported eligible intervention. Investigate further.",
+  "schema_version": "1.0",
+  "executed": false,
+  "incident_id": "policy-conflict",
+  "investigation_id": "inv-b9c42118b342",
+  "recommendation_id": "rec-82a9d7cf8e103931",
+  "risk_feedback": null,
+  "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb",
+  "usage": {
+    "evidence_reads": 0,
+    "model_attempts": 0,
+    "tokens": 0,
+    "elapsed_ms": 0.5634,
+    "cpu_ms": 0.0,
+    "peak_bytes": null,
+    "external_calls": 0
+  },
+  "withdrawn_refs": [],
+  "invalidated_ids": [],
+  "selected_id": null,
+  "recommendation_confidence": "none",
+  "revision": "5095dc84ba8f07df22c01d3b1fc6627b65697041fa6bc4a91210a540637bb261"
+}

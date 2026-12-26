@@ -1,0 +1,414 @@
+{
+  "affected_components": [
+    "normalize",
+    "shipment_view"
+  ],
+  "domain": "Pipeline",
+  "severity": "medium",
+  "summary": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+  "verified_causes": [],
+  "contributors": [
+    {
+      "component": "normalize",
+      "mechanism": "input_shift",
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ]
+    },
+    {
+      "component": "normalize",
+      "mechanism": "configuration",
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source": "normalize",
+      "target": "shipment_view",
+      "relation": "feeds",
+      "evidence_refs": [
+        "E-1eb9ca157609"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    "E-1e92e4b6ab29",
+    "E-1eb9ca157609",
+    "E-2bb19a4161cd",
+    "E-4b60db0cd5c4",
+    "E-4e05daf00d4b",
+    "E-e3f04c8f3309",
+    "alert",
+    "region-policy"
+  ],
+  "contradictions": [],
+  "diagnosis_confidence": "low",
+  "candidates": [
+    {
+      "id": "historical_input-da6ce9f2c0bc",
+      "strategy": "historical_input",
+      "target": "normalize",
+      "change": "Compare historical input under the current filter.",
+      "justification": "Multiple factors account for the replayed loss.",
+      "preconditions": [
+        "Hold the current rule fixed."
+      ],
+      "assumptions": [
+        "Observed constraint persists."
+      ],
+      "expected_effect": "Isolate input sensitivity.",
+      "limitations": [
+        "Historical data is not a repair."
+      ],
+      "needed": [
+        "Producer intent"
+      ],
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "reversible": null,
+      "scope": 1,
+      "validation": {
+        "method": "historical_replay",
+        "feasible": true,
+        "observed_rows": 0,
+        "predicted_rows": 35,
+        "recovered_rows": null,
+        "residual_rows": null,
+        "integrity": "unknown",
+        "duplicates": null,
+        "unintended": null,
+        "healthy_batches": 0,
+        "regressions": 0,
+        "remaining": [
+          "Current input remains unchanged."
+        ],
+        "confidence": "medium"
+      },
+      "confidence": "none",
+      "disposition": "diagnostic",
+      "rank": null,
+      "rationale": "Diagnostic control only. Cannot replace the affected batch."
+    },
+    {
+      "id": "restore_filter-1dc9c259e946",
+      "strategy": "restore_filter",
+      "target": "normalize",
+      "change": "Restore the previous region allowlist. Use the rule from E-4b60db0cd5c4.",
+      "justification": "Multiple factors account for the replayed loss.",
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "limitations": [
+        "Throughput alone cannot establish data correctness.",
+        "Conditional attribution. Independent operational cause remains unresolved."
+      ],
+      "needed": [],
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert",
+        "region-policy"
+      ],
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert",
+        "region-policy"
+      ],
+      "reversible": null,
+      "scope": 1,
+      "validation": {
+        "method": "simulated",
+        "feasible": true,
+        "observed_rows": 0,
+        "predicted_rows": 85,
+        "recovered_rows": 85,
+        "residual_rows": 35,
+        "integrity": "pass",
+        "duplicates": 0,
+        "unintended": 0,
+        "healthy_batches": 1,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "35 rows below the historical output."
+        ],
+        "confidence": "high"
+      },
+      "confidence": "medium",
+      "disposition": "eligible",
+      "rank": 2,
+      "rationale": "Compared with combined, larger residual shortfall."
+    },
+    {
+      "id": "extend_filter-bb712251db81",
+      "strategy": "extend_filter",
+      "target": "normalize",
+      "change": "Admit the observed permitted region values missing from the rule.",
+      "justification": "Multiple factors account for the replayed loss.",
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "limitations": [
+        "Throughput alone cannot establish data correctness.",
+        "The rule includes categories outside the supplied policy. Check future input.",
+        "Conditional attribution. Independent operational cause remains unresolved."
+      ],
+      "needed": [
+        "Policy for additional allowlist categories"
+      ],
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert",
+        "region-policy"
+      ],
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert",
+        "region-policy"
+      ],
+      "reversible": null,
+      "scope": 1,
+      "validation": {
+        "method": "simulated",
+        "feasible": true,
+        "observed_rows": 0,
+        "predicted_rows": 85,
+        "recovered_rows": 85,
+        "residual_rows": 35,
+        "integrity": "pass",
+        "duplicates": 0,
+        "unintended": 0,
+        "healthy_batches": 1,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "35 rows below the historical output."
+        ],
+        "confidence": "high"
+      },
+      "confidence": "medium",
+      "disposition": "eligible",
+      "rank": 3,
+      "rationale": "Compared with combined, more missing evidence."
+    },
+    {
+      "id": "normalize-9b416d1d1343",
+      "strategy": "normalize",
+      "target": "normalize",
+      "change": "Canonicalize observed region aliases using the cited contract. Apply only equivalences in region-policy to this input.",
+      "justification": "Multiple factors account for the replayed loss.",
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "limitations": [
+        "Throughput alone cannot establish data correctness.",
+        "The rule includes categories outside the supplied policy. Check future input."
+      ],
+      "needed": [
+        "Policy for additional allowlist categories"
+      ],
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert",
+        "region-policy"
+      ],
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert",
+        "region-policy"
+      ],
+      "reversible": null,
+      "scope": 1,
+      "validation": {
+        "method": "simulated",
+        "feasible": true,
+        "observed_rows": 0,
+        "predicted_rows": 35,
+        "recovered_rows": 35,
+        "residual_rows": 85,
+        "integrity": "pass",
+        "duplicates": 0,
+        "unintended": 0,
+        "healthy_batches": 1,
+        "regressions": 1,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "85 rows below the historical output.",
+          "A healthy batch would change accepted categories or values."
+        ],
+        "confidence": "high"
+      },
+      "confidence": "none",
+      "disposition": "rejected",
+      "rank": null,
+      "rationale": "Integrity pass, healthy regressions 1, net rows +35."
+    },
+    {
+      "id": "combined-8299be330e87",
+      "strategy": "combined",
+      "target": "normalize",
+      "change": "Canonicalize region aliases and restore the previous rule. Use the rule from E-4b60db0cd5c4. Apply only equivalences in region-policy to this input.",
+      "justification": "Multiple factors account for the replayed loss.",
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "limitations": [
+        "Throughput alone cannot establish data correctness.",
+        "Conditional attribution. Independent operational cause remains unresolved."
+      ],
+      "needed": [],
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert",
+        "region-policy"
+      ],
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert",
+        "region-policy"
+      ],
+      "reversible": null,
+      "scope": 2,
+      "validation": {
+        "method": "simulated",
+        "feasible": true,
+        "observed_rows": 0,
+        "predicted_rows": 120,
+        "recovered_rows": 120,
+        "residual_rows": 0,
+        "integrity": "pass",
+        "duplicates": 0,
+        "unintended": 0,
+        "healthy_batches": 1,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested."
+        ],
+        "confidence": "high"
+      },
+      "confidence": "medium",
+      "disposition": "eligible",
+      "rank": 1,
+      "rationale": "Preferred after evidence and integrity checks. Residual 0 rows, integrity pass, scope 2."
+    }
+  ],
+  "uncertainty": [
+    "Integrity or intervention effect remains unverified for some alternatives."
+  ],
+  "missing": [
+    "Obtain independent evidence of intended values, filter policy and downstream delivery before assigning a unique operational cause."
+  ],
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Contributing at 2026-12-17T11:46:00Z on normalize input_shift, configuration",
+    "Verified previous/current input by previous/current filter [[120, 35], [85, 0]].",
+    "Selected combined-8299be330e87 for independent review only."
+  ],
+  "abstention": null,
+  "schema_version": "1.0",
+  "executed": false,
+  "incident_id": "masked-a5136edfaa5a",
+  "investigation_id": "inv-b6022dac4072",
+  "recommendation_id": "rec-3a0bc5cbab1d81fd",
+  "risk_feedback": null,
+  "snapshot_id": "bfc24811fd89ec8fae16d191c8fe74c760f520a134c9f803a953c1a37d6e827c",
+  "usage": {
+    "evidence_reads": 0,
+    "model_attempts": 0,
+    "tokens": 0,
+    "elapsed_ms": 0.9686,
+    "cpu_ms": 0.0,
+    "peak_bytes": null,
+    "external_calls": 0
+  },
+  "withdrawn_refs": [],
+  "invalidated_ids": [],
+  "selected_id": "combined-8299be330e87",
+  "recommendation_confidence": "medium",
+  "revision": "fa69e39b33f7e5f77d2eaa26f513344f89387b38a1ca6c77f6fe0f84583757db"
+}
