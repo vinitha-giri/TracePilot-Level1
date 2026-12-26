@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from tracepilot import providers
 from .evidence import diagnose, digest, freeze, opaque
 from .ranking import rank, restrictions, revision
-from .replay import policy_for, proposals
+from .replay import edits, policy_for, proposals
 from .strategies import propose
 
 
@@ -30,8 +30,16 @@ def model_hint(transport, options, usage):
 
 
 def plan(report, *, incident_id=None, investigation_id=None, observations=None, policies=(),
-         withdraw=(), previous=None, reader=None, read_budget=0, validate=True, mock_transport=None,
-         risk_feedback=None):
+         withdraw=(), previous=None, reader=None, read_budget=0, mock_transport=None, risk_feedback=None):
+    """Plan an advisory handoff with intervention checks always enabled."""
+    return _plan(report, incident_id=incident_id, investigation_id=investigation_id,
+                 observations=observations, policies=policies, withdraw=withdraw, previous=previous,
+                 reader=reader, read_budget=read_budget, mock_transport=mock_transport, risk_feedback=risk_feedback)
+
+
+def _plan(report, *, incident_id=None, investigation_id=None, observations=None, policies=(),
+          withdraw=(), previous=None, reader=None, read_budget=0, validate=True, mock_transport=None,
+          risk_feedback=None):
     """Supply the original report and cumulative withdrawals on every revision."""
     start, cpu = perf_counter(), process_time()
     if type(read_budget) is not int or not 0 <= read_budget <= 6 or type(validate) is not bool:
@@ -42,7 +50,12 @@ def plan(report, *, incident_id=None, investigation_id=None, observations=None, 
             observations = report.get("observations")
         report = report["report"]
     observations, policies = freeze([observations, policies])
+    if (not isinstance(withdraw, (tuple, list, set, frozenset)) or len(withdraw) > 4096
+            or not all(isinstance(ref, str) and ref for ref in withdraw)):
+        raise ValueError("Expected a bounded collection of withdrawal references")
     removed = set(withdraw)
+    if previous and not set(previous["withdrawn_refs"]) <= {opaque(i) for i in removed}:
+        raise ValueError("Revisions require cumulative evidence withdrawals")
     if "alert" in removed:
         raise ValueError("Investigation requires its original signal")
     policies = [p for p in policies if p["id"] not in removed and "policies" not in removed]
@@ -65,7 +78,7 @@ def plan(report, *, incident_id=None, investigation_id=None, observations=None, 
         events = []
     if set(out["evidence_refs"]) & {p["id"] for p in policies}:
         raise ValueError("Ambiguous policy reference")
-    groups = []
+    groups, options = [], set()
     for event in events:
         for mechanism in event["causes"]:
             bucket = "verified_causes" if out["diagnosis_confidence"] == "medium" else "contributors"
@@ -81,20 +94,21 @@ def plan(report, *, incident_id=None, investigation_id=None, observations=None, 
                 out["evidence_refs"].append(policy["id"])
             matrix = event["replay"]["matrix"]
             out["decisions"].append(f"Verified previous/current input by previous/current filter {matrix}.")
-            items = list(proposals(event, policy, validate))
+            options.update(edit[0] for edit in edits(event, policy))
+            groups.append((event, policy))
         else:
-            items = list(propose(event))
-        groups.append((event, items))
+            groups.append((event, None))
+            options.update(c["strategy"] for c in propose(event) if c["disposition"] == "eligible")
+    hint = None
     if mock_transport and groups:
-        options = sorted({c["strategy"] for _, items in groups for c in items if c["disposition"] == "eligible"})
-        hint = model_hint(mock_transport, options, usage)
+        hint = model_hint(mock_transport, sorted(options), usage)
         if hint:
             out["decisions"].append(f"Checked stub proposal {hint} first. Independent gates retained.")
-            for _, items in groups:
-                items.sort(key=lambda c: c["strategy"] != hint)
         else:
             out["decisions"].append("No usable model proposal. Retained deterministic checks.")
-    for event, items in groups:
+    for event, policy in groups:
+        items = (proposals(event, policy, validate, hint) if policy is not None else
+                 sorted(propose(event), key=lambda c: c["strategy"] != hint))
         for c in items:
             if any(e["role"] == "sustaining" and e["at"] > event["at"]
                    for e in events if "role" in e):
@@ -107,6 +121,8 @@ def plan(report, *, incident_id=None, investigation_id=None, observations=None, 
         out["missing"].append("No supported intervention for the verified mechanism.")
     if any(c["validation"]["integrity"] == "unknown" for c in out["candidates"]):
         out["uncertainty"].append("Integrity or intervention effect remains unverified for some alternatives.")
+    if not validate:
+        out["uncertainty"].append("Development ablation only. Intervention integrity checks disabled. Exclude from review.")
     if previous is not None:
         if previous["recommendation_id"] != out["recommendation_id"] or revision(previous) != previous["revision"]:
             raise ValueError("Previous recommendation does not match this investigation")
@@ -117,7 +133,7 @@ def plan(report, *, incident_id=None, investigation_id=None, observations=None, 
     out["decisions"].append(out["abstention"] or "Selected " + out["selected_id"] + " for independent review only.")
     out["revision"] = revision(out)
     if risk_feedback is not None:
-        if not risk_feedback:
+        if not risk_feedback or not validate:
             raise ValueError("Empty risk input")
         effects = restrictions(out, risk_feedback)
         out["risk_feedback"] = freeze(risk_feedback)

@@ -23,7 +23,7 @@ def policy_for(event, policies):
         identifier(value)
     for source, destination in p.get("aliases", {}).items():
         if (source not in replay["counts"] or not replay["counts"][source] or source in values
-                or destination not in values or destination not in replay["previous_counts"]):
+                or destination not in values or not replay["previous_counts"].get(destination)):
             raise ValueError("Unsubstantiated semantic mapping")
     if "keys" in p:
         if set(p["keys"]) != set(replay["counts"]):
@@ -41,7 +41,7 @@ def accepted(counts, rule, aliases):
     return {v: aliases.get(v, v) for v, n in counts.items() if n and aliases.get(v, v) in rule}
 
 
-def simulate(replay, policy, rule, aliases):
+def simulate(replay, policy, rule, aliases, healthy_batches):
     before, observed = replay["matrix"][0][0], replay["matrix"][1][1]
     hist = replay["counts"]
     passed = accepted(hist, rule, aliases)
@@ -52,9 +52,8 @@ def simulate(replay, policy, rule, aliases):
         if "keys" in policy:
             identities = Counter(k for v in passed for k in policy["keys"][v])
             duplicates = predicted - len(identities)
-    healthy = replay["previous_counts"]
-    baseline = accepted(healthy, replay["previous"], {})
-    changed = accepted(healthy, rule, aliases) != baseline
+    changed = sum(accepted(hist, rule, aliases) != accepted(hist, replay["previous"], {})
+                  for hist in healthy_batches)
     failed = bool(unintended or duplicates)
     integrity = "fail" if failed else "pass" if duplicates is not None else "unknown"
     remaining = ["End-to-end delivery and other fields remain untested."]
@@ -66,8 +65,8 @@ def simulate(replay, policy, rule, aliases):
         remaining.append("Accepted rows violate the supplied contract or key uniqueness.")
     return dict(method="simulated", feasible=True, observed_rows=observed, predicted_rows=predicted,
                 recovered_rows=predicted - observed, residual_rows=max(0, before - predicted),
-                integrity=integrity, duplicates=duplicates, unintended=unintended, healthy_batches=1,
-                regressions=int(changed), remaining=remaining, confidence="high" if integrity == "pass" else "medium")
+                integrity=integrity, duplicates=duplicates, unintended=unintended, healthy_batches=len(healthy_batches),
+                regressions=changed, remaining=remaining, confidence="high" if integrity == "pass" else "medium")
 
 
 def edits(event, policy):
@@ -87,7 +86,7 @@ def edits(event, policy):
             yield "combined", f"Canonicalize {field} aliases and restore the previous rule.", old, aliases, 2
 
 
-def proposals(event, policy, validate):
+def proposals(event, policy, validate, hint=None):
     r = event["replay"]
     refs = [policy["id"]] if policy else []
     if "input_shift" in event["causes"]:
@@ -106,7 +105,12 @@ def proposals(event, policy, validate):
             request.update(disposition="investigate", confidence="none", rationale="No supported normalization mapping.")
             request["validation"]["method"] = "unsupported"
             yield request
-    for name, change, rule, aliases, scope in edits(event, policy):
+    options = sorted(edits(event, policy), key=lambda edit: edit[0] != hint)
+    for name, change, rule, aliases, scope in options:
+        if name in ("restore_filter", "combined"):
+            change += f" Use the rule from {r['evidence_ids'][2]}."
+        if aliases:
+            change += f" Apply only equivalences in {policy['id']} to this input."
         item = candidate(event, name, change, "Confirm intended policy and batch identity.",
                          "Restore permitted output without accepting invalid records.",
                          "Independent field contract and unique row identities", scope=scope, refs=refs)
@@ -114,14 +118,19 @@ def proposals(event, policy, validate):
                     limitations=["Throughput alone cannot establish data correctness."])
         if policy:
             item["needed"] = [] if "keys" in policy else ["Unique row identities"]
+            if rule - set(policy["permitted"]):
+                item["limitations"].append("The rule includes categories outside the supplied policy. Check future input.")
+                item["needed"].append("Policy for additional allowlist categories")
         else:
             item.update(disposition="investigate", confidence="none", rationale="Previous behavior alone cannot prove policy intent.")
         if validate:
-            result = item["validation"] = simulate(r, policy, rule, aliases)
+            result = item["validation"] = simulate(r, policy, rule, aliases, event["healthy"])
             if result["integrity"] == "fail" or result["regressions"] or result["recovered_rows"] <= 0:
                 item.update(disposition="rejected", confidence="none",
                             rationale=f"Integrity {result['integrity']}, healthy regressions {result['regressions']}, "
                                       f"net rows {result['recovered_rows']:+d}.")
             elif policy:
                 item["confidence"] = "medium" if result["integrity"] == "pass" else "low"
+        if item["disposition"] == "eligible" and event["role"] == "contributing" and len(event["causes"]) > 1:
+            item["limitations"].append("Conditional attribution. Independent operational cause remains unresolved.")
         yield item

@@ -7,8 +7,8 @@ def revision(out):
 
 
 def restrictions(out, feedback):
-    if not feedback:
-        return {}
+    if not isinstance(feedback, dict):
+        raise ValueError("Expected independent assessment object")
     if (set(feedback) != {"base_revision", "snapshot_id", "decisions"}
             or feedback["snapshot_id"] != out["snapshot_id"] or feedback["base_revision"] != out["revision"]
             or not isinstance(feedback["decisions"], list) or not feedback["decisions"]):
@@ -16,6 +16,8 @@ def restrictions(out, feedback):
     effects = {}
     known = {c["id"] for c in out["candidates"]}
     for entry in feedback["decisions"]:
+        if not isinstance(entry, dict) or not isinstance(entry.get("candidate_id"), str):
+            raise ValueError("Invalid candidate reference")
         key = entry["candidate_id"]
         if (set(entry) != {"candidate_id", "effect", "assessment_ref"} or key not in known or key in effects
                 or entry["effect"] not in ("downgrade", "disqualify")
@@ -52,8 +54,9 @@ def rank(out, effects):
     if not eligible:
         out["abstention"] = out["abstention"] or "No supported eligible intervention. Investigate further."
         return
-    if len({c["target"] for c in eligible}) > 1:
-        out["abstention"] = "Independent targets lack a common outcome measure. Review separately."
+    if len({c["target"] for c in eligible}) > 1 or (
+            len(eligible) > 1 and len({c["justification"] for c in eligible}) > 1):
+        out["abstention"] = "Independent interventions lack a common outcome measure. Review separately."
         for c in eligible:
             c["rationale"] = out["abstention"]
         return

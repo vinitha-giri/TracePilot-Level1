@@ -90,6 +90,10 @@ def shipment(report, observations, removed, reader, budget, usage):
     kind = checked["diagnosis"]["kind"]
     if checked["verdict"] == "false_alarm":
         out.update(abstention="False alarm. No operational change.", diagnosis_confidence="high")
+    elif not legacy and kind == "ambiguous" and checked["episodes"]:
+        # Independent live leaves can retain their own matched operation proofs.
+        out["diagnosis_confidence"] = "low"
+        out["uncertainty"].append("Only a subset of concurrent failures remains explained. Other paths may still block delivery.")
     elif kind not in ("single", "multiple"):
         out["abstention"] = "Investigate further. No unambiguous supported mechanism."
         if kind == "ambiguous" or any("Inconsistent" in a.get("hypothesis", "") for a in checked["alternatives"]):
@@ -105,7 +109,8 @@ def shipment(report, observations, removed, reader, budget, usage):
                                               relation="feeds", evidence_refs=[row["id"]]))
             if "valid_until" in row and engine.utc(row["valid_until"]) <= engine.utc(alert["at"]):
                 out["contradictions"].append("Causal path expired before the alert.")
-    out["affected_components"] = sorted({alert["target"]} | {index[i]["component"] for i in proof})
+    out["affected_components"] = sorted({alert["target"]} | {index[i]["component"] for i in proof}
+                                        | {link["target"] for link in out["relationships"]})
     episodes = [] if out["abstention"] else checked["episodes"]
     for event in episodes:
         refs = event["evidence_ids"]
@@ -123,6 +128,25 @@ def shipment(report, observations, removed, reader, budget, usage):
         if "replay" in event:
             event["run_id"] = next(i for i in event["replay"]["evidence_ids"]
                                    if "dimensions" in index[i] and index[i]["at"] == event["at"])
+            # Additional productive batches must reproduce their observed counts under
+            # the same filter fingerprint and share a time-valid path to this target.
+            replay = event["replay"]
+            graph = engine.Lineage(data.get("lineage", []), alert["target"])
+            good = next(index[i] for i in replay["evidence_ids"]
+                        if i != event["run_id"] and "dimensions" in index[i])
+            event["healthy"] = [replay["previous_counts"]]
+            for row in reversed(data["runs"]):
+                if len(event["healthy"]) == 16:
+                    break
+                if (row["component"] != event["component"] or row.get("outcome") != "success"
+                        or engine.utc(row["at"]) >= engine.utc(good["at"])
+                        or row.get("applied_filter") != good.get("applied_filter")
+                        or row.get("rows_out", 0) <= 0 or graph.baseline_path(row, good) is None):
+                    continue
+                hist = row.get("dimensions", {}).get(replay["field"])
+                if hist and sum(hist.get(v, 0) for v in set(replay["previous"])) == row["rows_out"]:
+                    event["healthy"].append(hist)
+                    event["evidence_ids"].append(row["id"])
         out["decisions"].append(f"{event['role'].capitalize()} at {event['at']} on {event['component']} "
                      + ", ".join(event["causes"]))
     return out, episodes, dict(alert=alert, data=data)
@@ -172,6 +196,8 @@ def generic(report, removed, observations):
     rows = [r for r in report.get("evidence", []) if r["id"] not in removed and r["source"] not in removed]
     out = base(target, "Generic", "unknown", "Generic incident requires independent verification.",
                [opaque(r["id"]) for r in rows])
+    if report.get("classification", {}).get("severity") in ("low", "medium", "high", "critical"):
+        out["severity"] = report["classification"]["severity"]
     out["decisions"].append("Checked corroboration and limited generic correlations to investigation.")
     out["abstention"] = "No verified cause. Acquire independent evidence."
     if report.get("status") in ("FALSE_ALARM", "NO_ANOMALY"):

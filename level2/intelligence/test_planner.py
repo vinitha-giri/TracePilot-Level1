@@ -83,6 +83,19 @@ class ReplayTests(TestCase):
         self.assertIsNone(pick(out))
         self.assertIn("Indistinguishable", out["abstention"])
 
+    def test_additional_healthy_batch_is_checked(self):
+        r, p = batch("AB", "C", {"A": 7}, {"A": 7}, "ABC")
+        prior = deepcopy(next(x for x in r["evidence"] if x["record"].get("rows_out") == 7))
+        prior["record"].update(id="E-bbbbbbbbbbbb", at="2026-12-17T11:44:40Z",
+                               dimensions={"band": {"B": 7}})
+        r["evidence"].append(prior)
+        out = plan(r, policies=p)
+        self.assertEqual(pick(out), "restore_filter")
+        c = lookup(out, "extend_filter")
+        self.assertIn(prior["record"]["id"], c["evidence_refs"])
+        self.assertEqual(c["validation"]["healthy_batches"], 2)
+        self.assertEqual(c["validation"]["regressions"], 1)
+
     def test_changing_mechanism(self):
         out = plan(sample(2))
         self.assertEqual(lookup(out, "restore_filter")["disposition"], "diagnostic")
@@ -123,10 +136,26 @@ class ReplayTests(TestCase):
         out = with_policy(single(), previous=prior, withdraw=["consumer-policy"])
         self.assertIsNone(pick(out))
         self.assertIn(prior["selected_id"], out["invalidated_ids"])
-        plain = with_policy(single(), validate=False)
+        from .planner import _plan
+        report, policies = single()
+        plain = _plan(report, policies=policies, validate=False)
         self.assertIsNone(plain["candidates"][0]["validation"]["predicted_rows"])
         self.assertNotEqual(prior["revision"], plain["revision"])
         self.assertEqual(prior["revision"], with_policy(single())["revision"])
+
+    def test_review_binding_and_cumulative_withdrawal(self):
+        from . import handoff_key
+        prior = with_policy(single())
+        key = handoff_key(prior)
+        changed = with_policy(single(), previous=prior, withdraw=["changes"])
+        self.assertIsNone(handoff_key(changed))
+        with self.assertRaises(ValueError):
+            with_policy(single(), previous=changed)
+        with self.assertRaises(ValueError):
+            handoff_key(dict(prior, executed=True))
+        self.assertNotEqual(key, handoff_key(with_policy(single(), risk_feedback=feedback(prior, "downgrade"))))
+        with self.assertRaises(TypeError):
+            plan(sample(1), validate=False)
 
     def test_risk_constraints(self):
         prior = with_policy(joint())
@@ -178,6 +207,23 @@ class EvidenceTests(TestCase):
                 self.assertIsNone(c["validation"]["recovered_rows"])
                 self.assertEqual(c["validation"]["method"], "unvalidated")
 
+    def test_parallel_withdrawal_preserves_independent_leaf(self):
+        session = Session(17, automatic=False)
+        for _ in range(12):
+            session.step()
+        session.source.inject("parallel")
+        case, snapshot = next(job for _ in range(8) for job in session.step())
+        result = diagnose(case["alert"], snapshot, case["id"], lambda event: None)
+        before = plan(result)
+        self.assertIsNone(pick(before))
+        removed = next(r["id"] for r in result["observations"]["resources"]
+                       if r.get("status") == 401 and r["at"] == case["alert"]["at"])
+        after = plan(result, withdraw=[removed], previous=before)
+        self.assertEqual(pick(after), "rate_limiting")
+        self.assertIn(lookup(before, "authentication")["id"], after["invalidated_ids"])
+        self.assertTrue(after["uncertainty"])
+        self.assertNotIn(removed, after["evidence_refs"])
+
     def test_profile_withdrawal_and_deployment(self):
         r = investigate("payment", SCENARIOS["payment"], as_of=1700000000)
         r["change_events"] = [{"description": "Recent deployment broke the API"}]
@@ -216,6 +262,28 @@ class EvidenceTests(TestCase):
         for text in ["example.test", "synthetic", "DROP TABLE", "Injected"]:
             self.assertNotIn(text, json.dumps(out))
 
+    def test_masking_and_malformed_read(self):
+        r = sample(6)
+        r["incident_id"] = "person@example.test"
+        r["evidence"][0]["description"] = "Bearer synthetic-only-value"
+        output = json.dumps(plan(r))
+        self.assertNotIn("example.test", output)
+        self.assertNotIn("synthetic-only-value", output)
+        unknown = sample(5)
+        out = plan(unknown, reader=lambda k: {"source": "unexpected"}, read_budget=1)
+        self.assertIsNone(pick(out))
+        self.assertLessEqual(out["usage"]["evidence_reads"], 1)
+
+    def test_reject_cross_snapshot_and_duplicate_refs(self):
+        r = sample(3)
+        r["evidence"].append(deepcopy(r["evidence"][-1]))
+        with self.assertRaises(ValueError):
+            plan(r)
+        prior = with_policy(joint())
+        prior["candidates"][0]["change"] = "tampered"
+        with self.assertRaises(ValueError):
+            with_policy(joint(), previous=prior)
+
     def test_bad_model_suggestions_and_failure(self):
         def reply(text):
             return lambda body: dict(choices=[dict(message=dict(content=text))])
@@ -239,6 +307,43 @@ class EvidenceTests(TestCase):
 
 @skipUnless(Draft202012Validator, "Install jsonschema for schema checks")
 class WireTests(TestCase):
+    def test_development_corpus_coverage(self):
+        from .evaluate import development
+        from . import handoff_key
+        schema = json.loads((ROOT / "level2/contracts/recommendation.schema.json").read_bytes())
+        validator = Draft202012Validator(schema)
+        positive = negative = 0
+        for trial in development():
+            out = plan(trial.report, **trial.options)
+            validator.validate(out)
+            if trial.supported:
+                positive += 1
+                self.assertIn(pick(out), trial.supported)
+                self.assertIsNotNone(handoff_key(out))
+            else:
+                negative += 1
+                self.assertIsNone(handoff_key(out))
+            self.assertNotIn(pick(out), trial.unsafe)
+            for c in out["candidates"]:
+                if c["strategy"] in trial.expected:
+                    self.assertEqual(c["validation"]["predicted_rows"], trial.expected[c["strategy"]])
+            for name in trial.regressions:
+                self.assertTrue(lookup(out, name)["validation"]["regressions"])
+        self.assertGreater(positive, 0)
+        self.assertGreater(negative, 0)
+
+    def test_demo_schema_and_html(self):
+        from .demo import cases, render
+        reports = list(cases())
+        schema = json.loads((ROOT / "level2/contracts/recommendation.schema.json").read_bytes())
+        for _, _, out in reports:
+            Draft202012Validator(schema).validate(out)
+        html = render(reports)
+        self.assertEqual(html.count("<section>"), len(reports))
+        self.assertNotIn("<script", html)
+        self.assertNotIn("http://", html)
+        self.assertIn("120", html)
+
     def test_examples_and_outputs(self):
         root = ROOT / "level2/contracts"
         schema = json.loads((root / "recommendation.schema.json").read_bytes())
