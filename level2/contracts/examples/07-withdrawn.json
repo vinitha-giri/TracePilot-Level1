@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "example-1",
+  "investigation_id": "sample-1",
+  "recommendation_id": "rec-1",
+  "snapshot_id": "c0e7208d0fd8e0746cf16d3bf3b8e5d641b2a08c8719ff023cd49bb85f819315",
+  "executed": false,
+  "summary": "Policy and history withdrawn",
+  "domain": "Pipeline",
+  "severity": "medium",
+  "affected_components": [
+    "loader"
+  ],
+  "verified_causes": [],
+  "contributors": [],
+  "relationships": [],
+  "evidence_refs": [
+    "obs"
+  ],
+  "contradictions": [],
+  "diagnosis_confidence": "none",
+  "candidates": [],
+  "selected_id": null,
+  "abstention": "Policy and history withdrawn",
+  "recommendation_confidence": "none",
+  "uncertainty": [],
+  "missing": [
+    "Policy and history withdrawn"
+  ],
+  "withdrawn_refs": [
+    "history",
+    "policy"
+  ],
+  "invalidated_ids": [
+    "prior-filter"
+  ],
+  "decisions": [
+    "Policy and history withdrawn"
+  ],
+  "risk_feedback": null,
+  "usage": {
+    "evidence_reads": 0,
+    "model_attempts": 0,
+    "tokens": 0,
+    "elapsed_ms": 0,
+    "cpu_ms": null,
+    "peak_bytes": null,
+    "external_calls": 0
+  },
+  "revision": "7a8e43d6cb2ec9c29ed63dcfb88024d0f2d1be0f1f257fd1b92653c68b748912"
+}

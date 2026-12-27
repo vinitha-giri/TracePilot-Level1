@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "example-2",
+  "investigation_id": "sample-2",
+  "recommendation_id": "rec-2",
+  "snapshot_id": "1039708f8f866a62d4b37b420cb353458100d1ea5001a685d598987947f45d3c",
+  "executed": false,
+  "summary": "Output loss at loader",
+  "domain": "Pipeline",
+  "severity": "medium",
+  "affected_components": [
+    "loader"
+  ],
+  "verified_causes": [
+    {
+      "component": "loader",
+      "mechanism": "filter exclusion",
+      "evidence_refs": [
+        "obs",
+        "history",
+        "policy"
+      ]
+    }
+  ],
+  "contributors": [
+    {
+      "component": "loader",
+      "mechanism": "input shift",
+      "evidence_refs": [
+        "obs",
+        "history",
+        "policy"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source": "loader",
+      "target": "view",
+      "relation": "feeds",
+      "evidence_refs": [
+        "obs"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    "obs",
+    "history",
+    "policy"
+  ],
+  "contradictions": [],
+  "diagnosis_confidence": "high",
+  "candidates": [
+    {
+      "id": "prior-filter",
+      "strategy": "restore_filter",
+      "target": "loader",
+      "change": "Restore the previous allowlist.",
+      "justification": "Current filter excludes required categories.",
+      "preconditions": [
+        "Reconfirm policy applies."
+      ],
+      "assumptions": [
+        "Same input distribution."
+      ],
+      "expected_effect": "Reduce exclusions.",
+      "limitations": [
+        "Counts alone cannot establish correctness."
+      ],
+      "needed": [
+        "Row identities"
+      ],
+      "evidence_refs": [
+        "obs",
+        "history",
+        "policy"
+      ],
+      "risk_refs": [
+        "obs",
+        "history",
+        "policy"
+      ],
+      "reversible": null,
+      "scope": 1,
+      "validation": {
+        "method": "simulated",
+        "feasible": true,
+        "observed_rows": 0,
+        "predicted_rows": 120,
+        "recovered_rows": 120,
+        "residual_rows": 0,
+        "integrity": "unknown",
+        "duplicates": null,
+        "unintended": null,
+        "healthy_batches": 0,
+        "regressions": 0,
+        "remaining": [],
+        "confidence": "medium"
+      },
+      "confidence": "medium",
+      "disposition": "eligible",
+      "rank": 1,
+      "rationale": "Only supported action."
+    }
+  ],
+  "selected_id": "prior-filter",
+  "abstention": null,
+  "recommendation_confidence": "medium",
+  "uncertainty": [
+    "Counts alone cannot establish correctness."
+  ],
+  "missing": [],
+  "withdrawn_refs": [],
+  "invalidated_ids": [],
+  "decisions": [
+    "Only supported action."
+  ],
+  "risk_feedback": null,
+  "usage": {
+    "evidence_reads": 0,
+    "model_attempts": 0,
+    "tokens": 0,
+    "elapsed_ms": 0,
+    "cpu_ms": null,
+    "peak_bytes": null,
+    "external_calls": 0
+  },
+  "revision": "1dcf1d718b285f3785a29378a499193f2d30a1e7fc653663e4cd85a19399a802"
+}
