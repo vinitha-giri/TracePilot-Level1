@@ -59,7 +59,7 @@
       ],
       "expected_effect": "Restore permitted output without accepting invalid records.",
       "limitations": [
-        "Throughput alone cannot establish data correctness.",
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery.",
         "The rule includes categories outside the supplied policy. Check future input."
       ],
       "needed": [
@@ -124,7 +124,7 @@
       ],
       "expected_effect": "Restore permitted output without accepting invalid records.",
       "limitations": [
-        "Throughput alone cannot establish data correctness.",
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery.",
         "The rule includes categories outside the supplied policy. Check future input."
       ],
       "needed": [
@@ -169,7 +169,7 @@
           "4 rows below the historical output.",
           "A healthy batch would change accepted categories or values."
         ],
-        "confidence": "high"
+        "confidence": "medium"
       },
       "confidence": "none",
       "disposition": "rejected",
@@ -177,7 +177,9 @@
       "rationale": "Integrity pass, healthy regressions 1, net rows +6."
     }
   ],
-  "uncertainty": [],
+  "uncertainty": [
+    "Simulation confidence covers counts under fixed input and rules. Business semantics depend on independent policy evidence."
+  ],
   "missing": [],
   "decisions": [
     "Recomputed incident and causal support from retained Level 1 observations.",
@@ -197,7 +199,7 @@
     "evidence_reads": 0,
     "model_attempts": 0,
     "tokens": 0,
-    "elapsed_ms": 0.5634,
+    "elapsed_ms": 0.5647,
     "cpu_ms": 0.0,
     "peak_bytes": null,
     "external_calls": 0
@@ -206,5 +208,5 @@
   "invalidated_ids": [],
   "selected_id": null,
   "recommendation_confidence": "none",
-  "revision": "5095dc84ba8f07df22c01d3b1fc6627b65697041fa6bc4a91210a540637bb261"
+  "revision": "328a4e1182eda73906648003f83cacbfdbb8d1c6111d42a38f4d65f7e4e5be3b"
 }

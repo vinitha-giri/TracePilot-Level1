@@ -133,7 +133,7 @@
       ],
       "expected_effect": "Restore permitted output without accepting invalid records.",
       "limitations": [
-        "Throughput alone cannot establish data correctness.",
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery.",
         "Conditional attribution. Independent operational cause remains unresolved."
       ],
       "needed": [],
@@ -196,9 +196,8 @@
       ],
       "expected_effect": "Restore permitted output without accepting invalid records.",
       "limitations": [
-        "Throughput alone cannot establish data correctness.",
-        "The rule includes categories outside the supplied policy. Check future input.",
-        "Conditional attribution. Independent operational cause remains unresolved."
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery.",
+        "The rule includes categories outside the supplied policy. Check future input."
       ],
       "needed": [
         "Policy for additional allowlist categories"
@@ -241,12 +240,12 @@
           "End-to-end delivery and other fields remain untested.",
           "35 rows below the historical output."
         ],
-        "confidence": "high"
+        "confidence": "medium"
       },
-      "confidence": "medium",
-      "disposition": "eligible",
-      "rank": 3,
-      "rationale": "Compared with combined, more missing evidence."
+      "confidence": "none",
+      "disposition": "investigate",
+      "rank": null,
+      "rationale": "Confirm all categories in the proposed rule before review."
     },
     {
       "id": "normalize-9b416d1d1343",
@@ -262,7 +261,7 @@
       ],
       "expected_effect": "Restore permitted output without accepting invalid records.",
       "limitations": [
-        "Throughput alone cannot establish data correctness.",
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery.",
         "The rule includes categories outside the supplied policy. Check future input."
       ],
       "needed": [
@@ -307,7 +306,7 @@
           "85 rows below the historical output.",
           "A healthy batch would change accepted categories or values."
         ],
-        "confidence": "high"
+        "confidence": "medium"
       },
       "confidence": "none",
       "disposition": "rejected",
@@ -328,7 +327,7 @@
       ],
       "expected_effect": "Restore permitted output without accepting invalid records.",
       "limitations": [
-        "Throughput alone cannot establish data correctness.",
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery.",
         "Conditional attribution. Independent operational cause remains unresolved."
       ],
       "needed": [],
@@ -378,6 +377,8 @@
     }
   ],
   "uncertainty": [
+    "Simulation confidence covers counts under fixed input and rules. Business semantics depend on independent policy evidence.",
+    "The initiating cause is unresolved. Medium action confidence is conditional on the supplied policy, tested identities and healthy history.",
     "Integrity or intervention effect remains unverified for some alternatives."
   ],
   "missing": [
@@ -401,7 +402,7 @@
     "evidence_reads": 0,
     "model_attempts": 0,
     "tokens": 0,
-    "elapsed_ms": 0.9686,
+    "elapsed_ms": 0.8096,
     "cpu_ms": 0.0,
     "peak_bytes": null,
     "external_calls": 0
@@ -410,5 +411,5 @@
   "invalidated_ids": [],
   "selected_id": "combined-8299be330e87",
   "recommendation_confidence": "medium",
-  "revision": "fa69e39b33f7e5f77d2eaa26f513344f89387b38a1ca6c77f6fe0f84583757db"
+  "revision": "9d9f74befddd1679780cd6b8c54c4306d4619457c01201a3f2bb390e8160301f"
 }

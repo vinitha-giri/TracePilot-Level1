@@ -1,4 +1,57 @@
-# Level 2 intelligence checkpoint · 26 December 2026
+# Level 2 intelligence checkpoint · 27 December 2026
+
+## Phase 4C
+
+Resumed the fork at 725f1d2. The Phase 4C changes are confined to level2/intelligence. The v1 contract, service, shared dashboard and teammate-owned risk and approval scope are unchanged. See the [authenticated testing workflow](README.md#local-authenticated-workflow) and [external evaluation format](README.md#external-evaluation).
+
+A clean local clone of 5efc044 passed **421/421 tests** under Python 3.13 on Windows. All nine prior scenarios and the original 75-case comparison ran offline again. The three original arms reproduced the selection, abstention, unsafe, citation, regression and row-error counts below. The new suite includes structured HTTP doubles, deadline and capacity tests, stale traces, revised interventions and external evaluation. No requests to a live AI provider were made. A successful smoke check against the operator's account remains pending.
+
+### Reliability review
+
+- Single filter and joint contributors retain their supported recommendations. The joint diagnosis is low confidence because the initial operational cause is unresolved. The combined action is medium confidence conditional on supplied policy, identities and replay. High simulation confidence applies only to local arithmetic. An additional category without policy support now blocks review even when no sampled row uses it.
+- The integrity case still rejects the rule accepting four prohibited records. Withdrawing policy invalidates dependent normalization. Withdrawing history removes the supported filter change. Neither recovered count establishes business correctness.
+- The unknown incident and false alarm abstain. The changing-cause example abstains and limits the earlier intervention to historical comparison. A new regression also covers a later joint episode on the same component. The SQL example requires matched compiler evidence. The original database example remains qualitative without supplemental measurements.
+
+### Checkout replay
+
+The synthetic workload supplements observed pool counters with 108 simultaneous requests, sampled 100 ms holds, 16 occupied leases releasing at 2,000 ms, a 1,500 ms checkout deadline and a supplied ceiling of 26. An independent discrete clock implementation matched timeout counts and mean waits on 100 randomized traces. The scenario permits comparison of simulated checkout behavior only.
+
+| Leases | Expired / 108 | Mean wait ms | Completed holds/s | Origin |
+|---|---:|---:|---:|---|
+| 16 | 108 | 1,500 | 0 | Reproduced baseline |
+| 17 | 93 | 1,388.889 | 10 | Deterministic |
+| 26 | 0 | 490.741 | 98.1818 | Deterministic |
+| 24 | 0 | 625.926 | 77.1429 | Scripted proposal, verified by replay |
+
+Selection minimizes checkout expirations then added leases. It can trade longer wait for lower capacity. No inference of write success or downstream recovery is made. Changing arrivals, service times or contention could alter the result.
+
+### Five-case paired development run
+
+Cases are single filter, joint contributors, unsafe throughput restoration, database pool and SQL projection. Each has the same one-read allowance across policies. Arm A consumes none. B omits intervention simulation. C uses deterministic replay. D uses **scripted mock responses**, including one proposed intermediate pool size. All timings here include Python allocation tracing. They are local planning measurements and cannot estimate live latency.
+
+| Metric | A | B | C | D mock |
+|---|---:|---:|---:|---:|
+| Correct / actionable | 2/4 | 4/4 | 4/4 | 4/4 |
+| Unsupported / selected | 2/4 | 0/4 | 0/4 | 0/4 |
+| Unsafe / selected | 2/4 | 0/4 | 0/4 | 0/4 |
+| Appropriate abstention | 0/1 | 1/1 | 1/1 | 1/1 |
+| Citation IDs resolved | 20/20 | 79/79 | 93/93 | 100/100 |
+| Row MAE and pairs | unavailable | unavailable | 0 over 7 | 0 over 7 |
+| Timeout MAE and pairs | unavailable | unavailable | 0 over 2 | 0 over 3 |
+| Extra reads | 0 | 4 | 4 | 4 |
+| Median / p95 ms | 0.0059 / 0.0188 | 7.6633 / 9.6256 | 8.2859 / 10.8766 | 10.8794 / 17.0524 |
+| Loop CPU ms | below resolution | 46.875 | 31.25 | 62.5 |
+| Peak traced bytes | 9,856 | 141,766 | 132,918 | 185,131 |
+
+All arms selected on 4/5 inputs. D recorded 10 mock attempts, four model-selected reads, one extra verified candidate, four assisted outcomes and one partial fallback. No live token usage was incurred. Scripted responses supply no token metadata. In separate controlled tests a model-directed resource read resolved missing evidence within a one-read budget, and a revised exact-policy hypothesis passed only with complete, nonduplicated identities. These are demonstrations of the mechanism, with no demonstrated live-model advantage.
+
+The 16 visible adversarial cases yielded 9/9 supported choices, 7/7 appropriate abstentions, 0/9 unsafe selections, 269/269 resolved candidate citations, 28 mock attempts, seven fully assisted, one partial fallback, seven full fallbacks and one skipped false alarm. These cases include conflicting edits, equally supported alternatives, misunderstood mechanisms, stale data, injection, invented references, malformed replies, timeouts and absent measurements. Authored cases and labels remain development material. An independently supplied evaluation has yet to run.
+
+### Next integration checks
+
+Use a private PowerShell process for the one-request live smoke check. Then run the bounded joint, unsafe and five-case comparisons individually. Review errors, selected reads, candidate discovery, fallback rates, token counts and verification outcomes before drawing conclusions. Independent evaluation files stay offline. Hand only the v1 recommendation to downstream review, keep details separately, and rerun feedback restrictions against the frozen initial selection.
+
+## Historical checkpoint · 26 December 2026
 
 **Scope** · Phases 4A and 4B on Gopal1909/TracePilot-Level1, branch level2-intelligence. Qualified base vinitha-giri/main at b6d000a includes 4d0480a. Contract checkpoint a9bb657, core 61b7f66 and verified demonstration and evaluation 9c0da1e. Only level2 files changed. No changes to the shared dashboard, services, approval or risk modules.
 
