@@ -1,8 +1,8 @@
 """Read-only Level 2 recommendation planning."""
-from .planner import plan
+from .planner import analyze, plan
 from .ranking import revision
 
-__all__ = ["plan", "handoff_key"]
+__all__ = ["plan", "analyze", "handoff_key"]
 
 
 def handoff_key(out):

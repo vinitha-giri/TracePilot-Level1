@@ -49,6 +49,16 @@ def joint():
     return report, [policy]
 
 
+def workload():
+    """Explicit synthetic checkout timings supplement the saved Level 1 counters."""
+    report = sample(3)
+    counter = next(e["record"] for e in report["evidence"] if e["source"] == "resources")
+    trace = {k: counter[k] for k in ("component", "batch", "at")}
+    trace.update(id="checkout-sample", counter_id=counter["id"], max_pool=26, timeouts=108,
+                 releases_ms=[2000] * 16, arrivals_ms=[0] * 108, holds_ms=[100] * 108)
+    return report, trace
+
+
 def sql():
     report = sample(6)
     log = next(r for r in report["evidence"] if "schema_or_data_contract" in r.get("tags", []))

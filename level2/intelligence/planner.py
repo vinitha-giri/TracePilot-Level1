@@ -7,6 +7,7 @@ from .evidence import diagnose, digest, freeze, opaque
 from .ranking import rank, restrictions, revision
 from .replay import edits, policy_for, proposals
 from .strategies import propose
+from . import queueing
 
 
 def model_hint(transport, options, usage):
@@ -37,9 +38,19 @@ def plan(report, *, incident_id=None, investigation_id=None, observations=None, 
                  reader=reader, read_budget=read_budget, mock_transport=mock_transport, risk_feedback=risk_feedback)
 
 
+def analyze(report, *, workload=None, **options):
+    """Detailed offline planning with optional measured checkout trace. Preserve the v1 handoff."""
+    if set(options) - {"incident_id", "investigation_id", "observations", "policies", "withdraw",
+                       "previous", "reader", "read_budget", "risk_feedback"}:
+        raise ValueError("Unexpected planner option")
+    details = {}
+    result = _plan(report, workload=workload, details=details, **options)
+    return result, details
+
+
 def _plan(report, *, incident_id=None, investigation_id=None, observations=None, policies=(),
           withdraw=(), previous=None, reader=None, read_budget=0, validate=True, mock_transport=None,
-          risk_feedback=None):
+          risk_feedback=None, workload=None, capacities=(), details=None):
     """Supply the original report and cumulative withdrawals on every revision."""
     start, cpu = perf_counter(), process_time()
     if type(read_budget) is not int or not 0 <= read_budget <= 6 or type(validate) is not bool:
@@ -49,7 +60,10 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
         if observations is None:
             observations = report.get("observations")
         report = report["report"]
-    observations, policies = freeze([observations, policies])
+    observations, policies, workload = freeze([observations, policies, workload])
+    queue = {}
+    if details is not None:
+        details["queue"] = queue
     if (not isinstance(withdraw, (tuple, list, set, frozenset)) or len(withdraw) > 4096
             or not all(isinstance(ref, str) and ref for ref in withdraw)):
         raise ValueError("Expected a bounded collection of withdrawal references")
@@ -61,6 +75,8 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
     policies = [p for p in policies if p["id"] not in removed and "policies" not in removed]
     if len({p["id"] for p in policies}) != len(policies):
         raise ValueError("Duplicate policy citation")
+    if workload is not None and ("workload" in removed or workload.get("id") in removed):
+        workload = None
     usage = dict(evidence_reads=0, model_attempts=0, tokens=0, elapsed_ms=0, cpu_ms=None, peak_bytes=None,
                  external_calls=0)
     out, events, snapshot = diagnose(report, observations, removed, reader, read_budget, usage)
@@ -73,6 +89,8 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
                recommendation_id="rec-" + digest([inc, inv])[:16], risk_feedback=None,
                snapshot_id=digest([snapshot, policies, sorted(removed)]), usage=usage,
                withdrawn_refs=sorted(opaque(i) for i in removed), invalidated_ids=[])
+    if workload is not None:
+        out["snapshot_id"] = digest([out["snapshot_id"], workload])
     if len(events) > 32:
         out["abstention"] = "More than 32 episodes. Narrow the investigation window."
         events = []
@@ -99,6 +117,12 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
         else:
             groups.append((event, None))
             options.update(c["strategy"] for c in propose(event) if c["disposition"] == "eligible")
+    if any(p is not None for _, p in groups):
+        out["uncertainty"].append("Simulation confidence covers counts under fixed input and rules. "
+                                  "Business semantics depend on independent policy evidence.")
+        if out["diagnosis_confidence"] == "low":
+            out["uncertainty"].append("The initiating cause is unresolved. Medium action confidence is conditional "
+                                      "on the supplied policy, tested identities and healthy history.")
     hint = None
     if mock_transport and groups:
         hint = model_hint(mock_transport, sorted(options), usage)
@@ -109,7 +133,24 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
     for event, policy in groups:
         items = (proposals(event, policy, validate, hint) if policy is not None else
                  sorted(propose(event), key=lambda c: c["strategy"] != hint))
+        if workload is not None and validate and "pool_exhaustion" in event["causes"]:
+            try:
+                if workload["id"] in out["evidence_refs"]:
+                    raise ValueError("Ambiguous workload reference")
+                checked = queueing.checked(event, snapshot, workload)
+            except (KeyError, ValueError, TypeError, AttributeError):
+                out["missing"].append("A complete, consistent checkout trace for the verified batch is required for replay.")
+            else:
+                out["evidence_refs"].append(workload["id"])
+                out["decisions"].append("Reproduced checkout expirations before evaluating capacity changes.")
+                items.extend(queueing.proposals(event, workload, checked, queue, capacities))
         for c in items:
+            if c["id"] in queue:
+                metrics = queue[c["id"]]
+                before, after = metrics["baseline"], metrics["intervention"]
+                c["expected_effect"] = (f"Timeouts {before['timeouts']} to {after['timeouts']}, "
+                                        f"mean wait {before['mean_wait_ms']} to {after['mean_wait_ms']} ms, "
+                                        f"completed holds {before['throughput_per_s']} to {after['throughput_per_s']}/s.")
             if any(e["role"] == "sustaining" and e["at"] > event["at"]
                    for e in events if "role" in e):
                 c.update(disposition="diagnostic", confidence="none",
@@ -129,7 +170,7 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
         current = {c["id"] for c in out["candidates"] if c["disposition"] == "eligible"}
         out["invalidated_ids"] = sorted(c["id"] for c in previous["candidates"]
                                         if c["disposition"] == "eligible" and c["id"] not in current)
-    rank(out, {})
+    rank(out, {}, queue)
     out["decisions"].append(out["abstention"] or "Selected " + out["selected_id"] + " for independent review only.")
     out["revision"] = revision(out)
     if risk_feedback is not None:
@@ -137,7 +178,7 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
             raise ValueError("Empty risk input")
         effects = restrictions(out, risk_feedback)
         out["risk_feedback"] = freeze(risk_feedback)
-        rank(out, effects)
+        rank(out, effects, queue)
         out["decisions"].append(out["abstention"] or "After independent restrictions selected " + out["selected_id"])
         out["revision"] = revision(out)
     usage.update(elapsed_ms=round(1000 * (perf_counter() - start), 4),

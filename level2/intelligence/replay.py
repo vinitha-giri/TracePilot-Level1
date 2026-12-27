@@ -115,7 +115,7 @@ def proposals(event, policy, validate, hint=None):
                          "Restore permitted output without accepting invalid records.",
                          "Independent field contract and unique row identities", scope=scope, refs=refs)
         item.update(reversible=policy.get("reversible"), assumptions=["Other pipeline stages remain unchanged."],
-                    limitations=["Throughput alone cannot establish data correctness."])
+                    limitations=["Throughput and sampled key checks cannot establish business correctness or downstream delivery."])
         if policy:
             item["needed"] = [] if "keys" in policy else ["Unique row identities"]
             if rule - set(policy["permitted"]):
@@ -131,6 +131,12 @@ def proposals(event, policy, validate, hint=None):
                                       f"net rows {result['recovered_rows']:+d}.")
             elif policy:
                 item["confidence"] = "medium" if result["integrity"] == "pass" else "low"
+        if policy and rule - set(policy["permitted"]):
+            if item["validation"]["confidence"] == "high":
+                item["validation"]["confidence"] = "medium"
+            if item["disposition"] == "eligible":
+                item.update(disposition="investigate", confidence="none",
+                            rationale="Confirm all categories in the proposed rule before review.")
         if item["disposition"] == "eligible" and event["role"] == "contributing" and len(event["causes"]) > 1:
             item["limitations"].append("Conditional attribution. Independent operational cause remains unresolved.")
         yield item

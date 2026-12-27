@@ -27,15 +27,17 @@ def restrictions(out, feedback):
     return effects
 
 
-def order(c, effects):
+def order(c, effects, queue):
+    projected = queue.get(c["id"], {}).get("intervention", {})
     v = c["validation"]
     return (effects.get(c["id"]) == "downgrade", v["integrity"] != "pass",
-            v["method"] != "simulated", len(c["needed"]), len(c["assumptions"]),
+            v["method"] != "simulated", projected.get("timeouts", 0), projected.get("capacity", 0),
+            len(c["needed"]), len(c["assumptions"]),
             v["residual_rows"] if v["residual_rows"] is not None else float("inf"),
             c["scope"], c["reversible"] is not True)
 
 
-def rank(out, effects):
+def rank(out, effects, queue):
     out.update(selected_id=None, recommendation_confidence="none")
     eligible = []
     for c in out["candidates"]:
@@ -60,16 +62,17 @@ def rank(out, effects):
         for c in eligible:
             c["rationale"] = out["abstention"]
         return
-    eligible.sort(key=lambda c: order(c, effects))
+    eligible.sort(key=lambda c: order(c, effects, queue))
     winner = eligible[0]
-    best = order(winner, effects)
-    tied = len(eligible) > 1 and best == order(eligible[1], effects)
-    reasons = ["independent downgrade", "weaker integrity coverage", "less simulation coverage",
+    best = order(winner, effects, queue)
+    tied = len(eligible) > 1 and best == order(eligible[1], effects, queue)
+    reasons = ["independent downgrade", "weaker integrity coverage", "less simulation coverage", "more checkout timeouts",
+               "more leases for the same timeout count",
                "more missing evidence", "more assumptions", "larger residual shortfall",
                "broader change", "less reversibility evidence"]
     scores = []
     for c in eligible:
-        score = order(c, effects)
+        score = order(c, effects, queue)
         if score not in scores:
             scores.append(score)
         c["rank"] = len(scores)
@@ -81,6 +84,9 @@ def rank(out, effects):
         else:
             v = c["validation"]
             c["rationale"] = ("Only eligible proposal." if len(eligible) == 1 else "Preferred after evidence and integrity checks.")
+            if c["id"] in queue:
+                c["rationale"] += " Fewest modeled timeouts with the smallest tested pool at that count."
+                continue
             c["rationale"] += (f" Residual {v['residual_rows']} rows, integrity {v['integrity']}, scope {c['scope']}."
                                if v["method"] == "simulated" else " Effect remains unvalidated.")
         if effects.get(c["id"]) == "downgrade":
