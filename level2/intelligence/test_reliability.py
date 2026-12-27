@@ -37,6 +37,22 @@ class Reliability(TestCase):
         self.assertIn(prior["selected_id"], out["invalidated_ids"])
         self.assertFalse(any(c["strategy"] in ("normalize", "combined") for c in out["candidates"]))
 
+    def test_later_joint_period_supersedes_first_single_failure(self):
+        from hashlib import sha256
+        import json
+        r = sample(2)
+        old, first, last = [e["record"] for e in r["evidence"] if e["source"] == "runs"]
+        rule = [e["record"] for e in r["evidence"] if e["source"] == "changes"][-1]
+        rule["allowed"] = ["AU", "MYS"]
+        last["dimensions"]["region"] = {"MY": 163, "AUS": 63}
+        last["applied_filter"] = sha256(json.dumps(rule["allowed"]).encode()).hexdigest()[:12]
+        policy = dict(id="prior-policy", run_id=first["id"], component=old["component"],
+                      field="region", permitted=["MY", "AU"])
+        out = plan(r, policies=[policy])
+        self.assertTrue(any("Contributing" in step for step in out["decisions"]))
+        self.assertEqual(lookup(out, "restore_filter")["disposition"], "diagnostic")
+        self.assertIsNone(pick(out))
+
     def test_old_candidate_cannot_return_after_risk_feedback(self):
         out = plan(sample(2))
         self.assertIsNone(pick(out))

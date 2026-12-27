@@ -69,7 +69,7 @@ def simulate(replay, policy, rule, aliases, healthy_batches):
                 regressions=changed, remaining=remaining, confidence="high" if integrity == "pass" else "medium")
 
 
-def edits(event, policy):
+def edits(event, policy, exact=False):
     r = event["replay"]
     current, old = set(r["current"]), set(r["previous"])
     aliases = policy.get("aliases", {})
@@ -80,13 +80,18 @@ def edits(event, policy):
         repair = (set(policy["permitted"]) & set(r["counts"])) - current
         if repair and current | repair != old:
             yield "extend_filter", f"Admit the observed permitted {field} values missing from the rule.", current | repair, {}, 1
+        permitted = set(policy["permitted"])
+        if (exact and "configuration" in event["causes"] and "keys" in policy
+                and permitted <= {v for v, n in r["counts"].items() if n}
+                and permitted not in (old, current, current | repair)):
+            yield "policy_filter", f"Constrain {field} to the observed categories in {policy['id']}.", permitted, {}, 1
     if aliases and "input_shift" in event["causes"]:
         yield "normalize", f"Canonicalize observed {field} aliases using the cited contract.", current, aliases, 1
         if old != current and "configuration" in event["causes"]:
             yield "combined", f"Canonicalize {field} aliases and restore the previous rule.", old, aliases, 2
 
 
-def proposals(event, policy, validate, hint=None):
+def proposals(event, policy, validate, hint=None, *, exact=False):
     r = event["replay"]
     refs = [policy["id"]] if policy else []
     if "input_shift" in event["causes"]:
@@ -105,7 +110,7 @@ def proposals(event, policy, validate, hint=None):
             request.update(disposition="investigate", confidence="none", rationale="No supported normalization mapping.")
             request["validation"]["method"] = "unsupported"
             yield request
-    options = sorted(edits(event, policy), key=lambda edit: edit[0] != hint)
+    options = sorted(edits(event, policy, exact), key=lambda edit: edit[0] != hint)
     for name, change, rule, aliases, scope in options:
         if name in ("restore_filter", "combined"):
             change += f" Use the rule from {r['evidence_ids'][2]}."

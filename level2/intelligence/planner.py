@@ -3,6 +3,7 @@ from time import perf_counter, process_time
 from types import SimpleNamespace
 
 from tracepilot import providers
+from tracepilot.temporal import utc
 from .evidence import diagnose, digest, freeze, opaque
 from .ranking import rank, restrictions, revision
 from .replay import edits, policy_for, proposals
@@ -50,7 +51,7 @@ def analyze(report, *, workload=None, **options):
 
 def _plan(report, *, incident_id=None, investigation_id=None, observations=None, policies=(),
           withdraw=(), previous=None, reader=None, read_budget=0, validate=True, mock_transport=None,
-          risk_feedback=None, workload=None, capacities=(), details=None):
+          risk_feedback=None, workload=None, capacities=(), exact_refs=(), details=None):
     """Supply the original report and cumulative withdrawals on every revision."""
     start, cpu = perf_counter(), process_time()
     if type(read_budget) is not int or not 0 <= read_budget <= 6 or type(validate) is not bool:
@@ -97,6 +98,9 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
     if set(out["evidence_refs"]) & {p["id"] for p in policies}:
         raise ValueError("Ambiguous policy reference")
     groups, options = [], set()
+    if details is not None:
+        details["experiments"] = [dict(matrix=e["replay"]["matrix"], role=e["role"])
+                                  for e in events if "replay" in e]
     for event in events:
         for mechanism in event["causes"]:
             bucket = "verified_causes" if out["diagnosis_confidence"] == "medium" else "contributors"
@@ -131,7 +135,8 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
         else:
             out["decisions"].append("No usable model proposal. Retained deterministic checks.")
     for event, policy in groups:
-        items = (proposals(event, policy, validate, hint) if policy is not None else
+        items = (proposals(event, policy, validate, hint, exact=tuple(event["evidence_ids"]) in exact_refs)
+                 if policy is not None else
                  sorted(propose(event), key=lambda c: c["strategy"] != hint))
         if workload is not None and validate and "pool_exhaustion" in event["causes"]:
             try:
@@ -141,6 +146,13 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
             except (KeyError, ValueError, TypeError, AttributeError):
                 out["missing"].append("A complete, consistent checkout trace for the verified batch is required for replay.")
             else:
+                if details is not None:
+                    args, baseline, limit = checked
+                    releases, arrivals, holds, deadline = args
+                    details["capacity"] = dict(current=baseline["capacity"], limit=limit,
+                                               first_release_ms=min(releases), deadline_ms=deadline,
+                                               requests=len(arrivals), last_arrival_ms=max(arrivals),
+                                               min_hold_ms=min(holds), max_hold_ms=max(holds))
                 out["evidence_refs"].append(workload["id"])
                 out["decisions"].append("Reproduced checkout expirations before evaluating capacity changes.")
                 items.extend(queueing.proposals(event, workload, checked, queue, capacities))
@@ -151,7 +163,8 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
                 c["expected_effect"] = (f"Timeouts {before['timeouts']} to {after['timeouts']}, "
                                         f"mean wait {before['mean_wait_ms']} to {after['mean_wait_ms']} ms, "
                                         f"completed holds {before['throughput_per_s']} to {after['throughput_per_s']}/s.")
-            if any(e["role"] == "sustaining" and e["at"] > event["at"]
+            if any(utc(e["at"]) > utc(event["at"]) and
+                   (e["role"] == "sustaining" or e["component"] == event["component"])
                    for e in events if "role" in e):
                 c.update(disposition="diagnostic", confidence="none",
                          rationale="Earlier period only. Does not address the sustaining failure.")
