@@ -1,0 +1,6 @@
+{
+  "EV-001": {"source": "synthetic metrics", "description": "Connection usage approached configured ceiling"},
+  "EV-002": {"source": "synthetic logs", "description": "Connection acquisition timeouts were observed"},
+  "EV-003": {"source": "synthetic dependency inventory", "description": "Checkout API consumes database pool"},
+  "EV-004": {"source": "synthetic dependency inventory", "description": "Orders worker depends on checkout API"}
+}

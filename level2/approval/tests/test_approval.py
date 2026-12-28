@@ -1,0 +1,147 @@
+import json
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+from level2.risk.risk_analyzer import assess_recommendations
+from level2.approval.approval_package import build_package, render_markdown
+from level2.approval.approval_workflow import record_decision, verify_decision_current
+from level2.approval.dashboard import render_dashboard
+
+ROOT = Path(__file__).resolve().parents[2]
+HANDOFF = json.loads((ROOT / "examples/recommendation.sample.json").read_text())
+EVIDENCE = json.loads((ROOT / "examples/evidence-catalog.sample.json").read_text())
+
+class ApprovalTests(unittest.TestCase):
+    def setUp(self):
+        self.risk = assess_recommendations(HANDOFF, evidence_catalog=EVIDENCE)
+        self.package = build_package(HANDOFF, self.risk)
+
+    def test_package_contains_all_required_review_sections(self):
+        self.assertEqual(self.package["human_review"]["status"], "PENDING_REPLAN")
+        self.assertFalse(self.package["safety"]["remediation_executed"])
+        self.assertIn("validation_plan", self.package["candidates"][0])
+        self.assertIn("rollback_plan", self.package["candidates"][0])
+        self.assertIn("Risk factors", render_markdown(self.package))
+        self.assertEqual(self.package["human_review"]["status"], "PENDING_REPLAN")
+
+
+    def test_package_does_not_mark_ready_when_validation_blockers_remain(self):
+        handoff = copy.deepcopy(HANDOFF)
+        handoff["risk_feedback"] = {"consumed": True}
+        risk = assess_recommendations(handoff, evidence_catalog=EVIDENCE)
+        package = build_package(handoff, risk, evidence_catalog=EVIDENCE)
+        self.assertFalse(package["human_review"]["approval_ready"])
+        self.assertEqual(package["human_review"]["status"], "PENDING_VALIDATION")
+        self.assertTrue(package["human_review"]["blockers"])
+        self.assertIn("PENDING_VALIDATION", render_markdown(package))
+
+    def test_approve_records_only_a_human_decision(self):
+        safe_handoff = copy.deepcopy(HANDOFF)
+        safe_candidate = safe_handoff["candidates"][0]
+        safe_candidate.update({"assumptions": [], "needed": [], "preconditions": [], "reversible": True})
+        safe_candidate["validation"].update({"method": "observed", "integrity": "pass", "regressions": 0})
+        safe_risk = assess_recommendations(safe_handoff, evidence_catalog=EVIDENCE)
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = str(Path(tmp) / "audit.jsonl")
+            decision = record_decision(safe_handoff, safe_risk, action="approve", reviewer="engineer-1", comments="Reviewed", ledger_path=ledger)
+            self.assertFalse(decision["execution_authorized"])
+            self.assertFalse(decision["remediation_executed"])
+            self.assertTrue(verify_decision_current(decision, safe_handoff, safe_risk))
+            self.assertEqual(len(Path(ledger).read_text().splitlines()), 1)
+
+    def test_approve_is_blocked_until_risk_feedback_is_consumed(self):
+        with self.assertRaisesRegex(ValueError, "Risk feedback is pending"):
+            record_decision(HANDOFF, self.risk, action="approve", reviewer="reviewer")
+
+
+    def test_approve_is_blocked_when_validation_plan_has_blockers_even_after_feedback(self):
+        handoff = copy.deepcopy(HANDOFF)
+        handoff["risk_feedback"] = {"consumed": True}
+        candidate = handoff["candidates"][0]
+        candidate.update({"assumptions": [], "needed": [], "reversible": True})
+        candidate["validation"].update({"method": "observed", "feasible": True,
+                                        "integrity": "unknown", "regressions": 0})
+        risk = assess_recommendations(handoff, evidence_catalog=EVIDENCE)
+        with self.assertRaisesRegex(ValueError, "Validation blockers remain unresolved"):
+            record_decision(handoff, risk, action="approve", reviewer="reviewer")
+
+    def test_approve_is_blocked_for_critical_risk_even_after_feedback(self):
+        handoff = copy.deepcopy(HANDOFF)
+        handoff["risk_feedback"] = {"consumed": True}
+        candidate = handoff["candidates"][0]
+        candidate.update({"assumptions": [], "needed": [], "reversible": True})
+        candidate["strategy"] = "Disable TLS certificate verification"
+        candidate["change"] = "Disable TLS certificate verification in production"
+        candidate["validation"].update({"method": "observed", "feasible": True,
+                                        "integrity": "pass", "regressions": 0})
+        risk = assess_recommendations(handoff, evidence_catalog=EVIDENCE)
+        with self.assertRaisesRegex(ValueError, "disqualified"):
+            record_decision(handoff, risk, action="approve", reviewer="reviewer")
+
+    def test_reject_and_request_investigation_are_available(self):
+        for action in ("reject", "request_investigation"):
+            d = record_decision(HANDOFF, self.risk, action=action, reviewer="reviewer")
+            self.assertEqual(d["action"], action)
+            self.assertFalse(d["writes_performed"])
+
+    def test_stale_review_is_invalidated(self):
+        d = record_decision(HANDOFF, self.risk, action="reject", reviewer="reviewer")
+        changed = dict(HANDOFF, revision="c" * 64)
+        self.assertFalse(verify_decision_current(d, changed, self.risk))
+
+    def test_dashboard_is_self_contained_and_has_three_actions(self):
+        html = render_dashboard(self.package)
+        self.assertIn("Approve recommendation", html)
+        self.assertIn("Reject recommendation", html)
+        self.assertIn("Request further investigation", html)
+        self.assertIn("approval does not execute remediation", html.lower())
+
+    def test_untrusted_candidate_text_is_inert_in_dashboard_and_markdown(self):
+        hostile = copy.deepcopy(HANDOFF)
+        hostile["candidates"][0]["strategy"] = "</script><script>alert(1)</script>\n# injected heading"
+        hostile["candidates"][0]["rationale"] = "[click](javascript:alert(1))"
+        risk = assess_recommendations(hostile, evidence_catalog=EVIDENCE)
+        package = build_package(hostile, risk)
+        html = render_dashboard(package)
+        markdown = render_markdown(package)
+        self.assertNotIn("</script><script>alert(1)</script>", html)
+        self.assertNotIn("\n# injected heading", markdown)
+        self.assertIn("\\# injected heading", markdown)
+
+
+    def test_contradictions_are_visible_in_markdown_and_dashboard(self):
+        hostile = copy.deepcopy(HANDOFF)
+        hostile["contradictions"] = ["Metrics report recovery but logs report ongoing failures"]
+        risk = assess_recommendations(hostile, evidence_catalog=EVIDENCE)
+        package = build_package(hostile, risk, evidence_catalog=EVIDENCE)
+        markdown = render_markdown(package)
+        html = render_dashboard(package)
+        self.assertIn("Contradictory findings", markdown)
+        self.assertIn("Metrics report recovery but logs report ongoing failures", markdown)
+        self.assertIn("Incident contradictions", html)
+        self.assertIn("P.incident.contradictions", html)
+
+    def test_untrusted_contradiction_text_is_inert_in_dashboard(self):
+        hostile = copy.deepcopy(HANDOFF)
+        hostile["contradictions"] = ["</script><script>alert(1)</script>"]
+        risk = assess_recommendations(hostile, evidence_catalog=EVIDENCE)
+        package = build_package(hostile, risk, evidence_catalog=EVIDENCE)
+        html = render_dashboard(package)
+        self.assertNotIn("</script><script>alert(1)</script>", html)
+        self.assertIn("\\u003c/script\\u003e", html)
+
+    def test_disqualified_candidate_cannot_be_approved_after_feedback_marker(self):
+        contradictory = copy.deepcopy(HANDOFF)
+        contradictory["contradictions"] = ["Metrics and logs conflict about recovery state"]
+        contradictory["risk_feedback"] = {"consumed": True}
+        risk = assess_recommendations(contradictory, evidence_catalog=EVIDENCE)
+        with self.assertRaisesRegex(ValueError, "disqualified"):
+            record_decision(contradictory, risk, action="approve", reviewer="reviewer")
+
+    def test_package_rejects_stale_risk_assessment(self):
+        stale = dict(self.risk, revision="c" * 64)
+        with self.assertRaises(ValueError):
+            build_package(HANDOFF, stale)
+
+if __name__ == "__main__": unittest.main()
