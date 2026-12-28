@@ -113,20 +113,36 @@ def render_markdown(package: dict) -> str:
                   f"- Rationale: {_md(c['rationale'])}"]
     else:
         lines += ["No candidate is selected. The system abstains; do not advance to approval."]
+    if package["recommendation_state"]["abstention"]:
+        lines.append(_md(package["recommendation_state"]["abstention"]))
     for item in package["candidates"]:
         c, r = item["recommendation"], item["risk_assessment"]
+        v = c["validation"]
         lines += ["", f"## Candidate {_md(c['id'])}", "", f"- Disposition/rank: {_md(c['disposition'])} / {_md(c['rank'])}",
+                  f"- Target and strategy: {_md(c['target'])} / {_md(c['strategy'])}",
+                  f"- Proposed change: {_md(c['change'])}", f"- Reason: {_md(c['rationale'])}",
+                  f"- Expected effect: {_md(c['expected_effect'])}",
+                  f"- Validation: {_md(v['method'])} · Integrity {_md(v['integrity'])} · Regressions {_md(v['regressions'])}",
                   f"- Risk: {_md(r['risk_level'])} (confidence: {_md(r['confidence'])})",
                   f"- Supporting evidence: {_md(', '.join(c['evidence_refs']))}",
                   f"- Risk references: {_md(', '.join(c['risk_refs']))}", "", "### Risk factors"]
         lines += [f"- {_md(f['code'])} [{_md(f['level'])}]: {_md(f['reason'])}" for f in r["factors"]] or ["- No deterministic screening factor triggered; this is not proof of safety."]
         lines += ["", "### Downstream impact", f"- Status: {_md(item['downstream_impact']['status'])}"]
         lines += [f"- {_md(d['component'])} (depth {d['depth']}; evidence: {_md(', '.join(d['evidence_refs']))})" for d in item['downstream_impact']['downstream_components']] or ["- No downstream edge established."]
+        if v.get("predicted_rows") is not None:
+            lines.append(f"- Observed rows {v['observed_rows']} · Predicted rows {v['predicted_rows']} · "
+                         f"Duplicates {_md(v.get('duplicates'))} · Unintended {_md(v.get('unintended'))}")
+        for label in ("assumptions", "preconditions", "needed", "limitations"):
+            lines.extend(f"- {label.capitalize()}: {_md(note)}" for note in c.get(label, []))
+        lines += [f"- Untested or remaining: {_md(t)}" for t in v.get("remaining", [])]
         lines += ["", "### Validation plan"]
         lines += [f"- {s['step']}. {_md(s['check'])} — {_md(s['success_criteria'])}" for s in item['validation_plan']['steps']]
         lines += [f"- BLOCKER: {_md(b)}" for b in item['validation_plan']['blockers']]
         lines += ["", "### Rollback plan", f"- Status: {_md(item['rollback_plan']['status'])}", f"- {_md(item['rollback_plan']['summary'])}"]
         lines += [f"- Prerequisite: {_md(p)}" for p in item['rollback_plan']['prerequisites']]
+        for label in ("suggested_triggers", "recovery_steps", "limitations"):
+            lines.extend(f"- {label.replace('_', ' ').capitalize()}: {_md(note)}"
+                         for note in item["rollback_plan"][label])
     review = package["human_review"]
     lines += ["", "## Human review", "", "- Required: Yes", f"- Status: {_md(review['status'])}",
               f"- Approval ready: {_md(review['approval_ready'])}"]
@@ -138,7 +154,47 @@ def render_markdown(package: dict) -> str:
     lines += ["- Approve / Reject / Request further investigation: human decision only.",
               "", "## Safety boundary", "", "- No code, configuration, database or infrastructure changes were performed.",
               "- No remediation is executed after approval.", "- All uncertain or unresolved evidence must be reviewed by the responsible engineer.", ""]
+    if "evidence_catalog" in package:
+        lines.extend(_review_details(package))
     return "\n".join(lines)
+
+
+def _review_details(package):
+    incident = package["incident"]
+    lines = ["## Review record", f"- Source: {_md(package['origin'])} · {_md(package['title'])}",
+             f"- Recommendation confidence: {_md(package['recommendation_state']['confidence'])}",
+             f"- Revision: {_md(package['binding']['revision'])}",
+             f"- Risk assessment: {_md(package['assessment_digest'])}"]
+    for key in ("verified_causes", "contributors"):
+        for cause in incident[key]:
+            lines.append(f"- {key.replace('_', ' ')}: {_md(cause['component'])} / {_md(cause['mechanism'])}"
+                         f" · {_md(', '.join(cause['evidence_refs']))}")
+    for decision in package["history"]:
+        state = "Current" if decision["current"] else "Invalidated"
+        lines += [f"- {state} · {_md(decision['decided_at'])} · {_md(decision['reviewer'])} · {_md(decision['action'])}",
+                  f"- Reviewed revision: {_md(decision['binding']['revision'])}",
+                  f"- Reviewed evidence: {_md(', '.join(decision['evidence_refs']))}"]
+        lines.extend(f"- Confirmed: {_md(c)}" for c in decision["confirmed_preconditions"])
+    lines += ["", "## Limitations and missing evidence"]
+    lines.extend(f"- {_md(s)}" for s in package["limitations"] + incident["missing"] + incident["uncertainty"])
+    lines += ["", "## Diagnostic hypotheses"]
+    for h in package["diagnosis"]["hypotheses"]:
+        lines.append(f"- {_md(h['hypothesis_id'])} · {_md(h['assessment'])}"
+                     f" · Support {_md(h.get('support', []))} · Counterevidence {_md(h.get('counterevidence', []))}")
+    lines += ["", "## Incident timeline"]
+    for event in package["timeline"]:
+        lines.append(f"- {_md(event['at'])} · {_md(event['component'])} · {_md(event['source'])} · {_md(event['evidence_ref'])}")
+    lines += ["", "## Investigation and validation"]
+    lines.extend(f"- {_md(step)}" for step in package["decisions"])
+    for ref, row in package["evidence_catalog"].items():
+        lines.append(f"- {_md(ref)} · {_md(row['kind'])} · {_md(row['source'])} · {_md(row['component'])} "
+                     f"· {_md(row['at'] or 'No timestamp')} · {_md(json.dumps(row['facts'], ensure_ascii=False))}")
+    lines += ["", "## Resource usage"]
+    for key in ("investigation_usage", "planning_usage", "review_usage"):
+        fields = ", ".join(f"{k} = {v if v is not None else 'unknown'}" for k, v in package[key].items())
+        lines.append(f"- {key.replace('_', ' ').capitalize()}: {_md(fields or 'Not recorded')}")
+    lines.append("- Review timing includes planning. No additional provider requests were made for the decision.")
+    return lines
 
 
 def write_package(package: dict, output_prefix: str) -> tuple[str, str]:

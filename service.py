@@ -17,6 +17,9 @@ from time import perf_counter
 from types import SimpleNamespace
 
 import dashboard
+from level2.integration import sources
+from level2.integration.desk import ReviewDesk, StaleReview
+from level2.integration.export import render_html as review_html
 from tracepilot import demo, reports, telemetry_api
 from otel_adapter import make_receiver
 import runs
@@ -92,15 +95,18 @@ def execute(options, planner, send):
     return bundle
 
 
-def console(enabled):
+def console(enabled, recorded=None, gallery_keys=None):
     # Only the service shell gets a same-origin connection. Exported HTML remains offline.
-    page = demo.render(dashboard.build()).replace("connect-src 'none'", "connect-src 'self'", 1)
+    recorded = recorded or dashboard.build()
+    page = demo.render(recorded).replace("connect-src 'none'", "connect-src 'self'", 1)
     controls = (HERE / "web" / "console.html").read_text(encoding="utf8")
     controls = controls.replace("__MODEL_ENABLED__", json.dumps(enabled))
     live = (HERE / "web" / "monitor.html").read_text(encoding="utf8")
     live = live.replace("__FAULTS__", json.dumps(FAULTS))
     intake = (HERE / "web" / "intake.html").read_text(encoding="utf8")
-    return page.replace("</body>", controls+live+intake+"\n</body>").encode()
+    review = (HERE / "web" / "review.html").read_text(encoding="utf8")
+    review = review.replace("__GALLERY_KEYS__", json.dumps(gallery_keys or []))
+    return page.replace("</body>", controls+live+intake+review+"\n</body>").encode()
 
 
 class Console(ThreadingHTTPServer):
@@ -115,7 +121,9 @@ class Console(ThreadingHTTPServer):
         self.remaining = attempts
         self.lock = threading.Lock()
         self.files = samples()
-        self.files["/"] = console(bool(attempts))
+        recorded = dashboard.build()
+        self.reviews = ReviewDesk([recorded, *recorded["gallery"]])
+        self.files["/"] = console(bool(attempts), recorded, self.reviews.keys)
         super().__init__(("127.0.0.1", port), Handler)
         self.monitor = Monitor()
 
@@ -285,6 +293,30 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             self.server.lock.release()
 
+    def review_source(self, key):
+        if re.fullmatch("live/[0-9a-f]{16}", key):
+            bundle = self.server.monitor.report(key.split("/")[1])
+            if bundle:
+                return sources.shipment("Live incident", "Autonomous simulation", bundle)
+        if re.fullmatch("profile/RUN-[0-9a-f]{12}", key):
+            saved = runs.get(key.split("/")[1])
+            if saved:
+                result = saved["result"]
+                return sources.source("Telemetry investigation", "Metric profile", result,
+                                      result["planner"].get("usage") or {})
+        return None
+
+    def review(self, raw):
+        require(len(raw) <= 2048)
+        request = strict_json(raw.decode("utf8"))
+        response = self.server.reviews.handle(request, self.review_source)
+        if request["op"] == "export":
+            response["html"] = review_html(response["package"])
+        key = os.getenv("GEMINI_API_KEY")
+        if key and key in json.dumps(response):
+            raise ValueError("Unsafe response")
+        return self.respond(response)
+
     def do_POST(self):
         generic = self.path == "/api/generic-investigation"
         if self.command != "POST" and not self.headers.get("Content-Length"):
@@ -306,20 +338,30 @@ class Handler(BaseHTTPRequestHandler):
             if self.command != "POST" or self.path == "/v1/metrics" or (self.path.startswith("/api/") and
                                           self.path != "/api/profile-plan" and not generic):
                 return self.fail(405, "Method not allowed.")
-            if not generic and (self.path not in ("/investigate", "/simulation", "/api/profile-plan") or
+            if not generic and (self.path not in ("/investigate", "/simulation", "/api/profile-plan", "/review") or
                                 not hasattr(self.server, "monitor") or
                                 self.headers.get_all("Origin") != ["http://"+self.headers["Host"]] or
                                 self.headers.get_all("X-TracePilot") != ["investigate"]):
                 return self.fail(403, "Only the local dashboard can start a run.")
             require(self.headers.get_content_type() == "application/json")
             if generic:
-                return self.respond(telemetry_api.analyse(raw))
+                response = telemetry_api.analyse(raw)
+                if (hasattr(self.server, "reviews") and self.headers.get_all("X-TracePilot") == ["investigate"]
+                        and self.headers.get_all("Origin") == ["http://"+self.headers["Host"]]):
+                    key, data = sources.generic_source(response["investigation"])
+                    self.server.reviews.remember(key, data)
+                    response["review_source"] = key
+                return self.respond(response)
+            if self.path == "/review":
+                return self.review(raw)
             if self.path == "/api/profile-plan":
                 return self.profile_plan(raw)
             if self.path == "/simulation":
                 require(size <= 256)
                 return self.simulation(raw)
             options = parse_request(raw)
+        except StaleReview:
+            return self.fail(409, "Review changed or expired. Reopen the current evidence before deciding.")
         except (ValueError, TypeError, KeyError, AttributeError, RecursionError, OverflowError, OSError):
             return self.fail(400, "Invalid JSON or unsupported fields, counts, IDs or times.")
         if not self.server.lock.acquire(blocking=False):
@@ -333,6 +375,10 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 policy = Planner("gemini", limit=self.server.remaining) if options[3] else Planner()
                 bundle = execute(options, policy, self.stream)
+                if hasattr(self.server, "reviews"):
+                    origin = "External snapshot" if options[2] else "Randomized lab"
+                    self.server.reviews.remember("manual/" + bundle["run_id"],
+                                                 sources.shipment("Manual investigation", origin, bundle))
                 remaining = self.server.remaining - len(policy.calls)
                 self.stream(dict(result=bundle, html=demo.render(bundle), remaining=remaining))
             except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):

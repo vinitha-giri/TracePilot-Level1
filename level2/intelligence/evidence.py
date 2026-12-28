@@ -7,6 +7,7 @@ import re
 import signature
 from generic_investigator import INJECTION
 from tracepilot import diagnostics, engine
+from tracepilot.investigation import assess_hypotheses
 from tracepilot.providers import strict_json
 
 
@@ -41,7 +42,7 @@ def base(target, domain, severity, summary, refs):
                 missing=[], decisions=[], abstention=None)
 
 
-def shipment(report, observations, removed, reader, budget, usage):
+def shipment(report, observations, removed, reader, budget, usage, diagnosis):
     alert = diagnostics.normalize_alert(report["alert"])
     legacy = alert["metric"] == "reported_lag_minutes"
     verifier = engine if legacy else diagnostics
@@ -82,6 +83,10 @@ def shipment(report, observations, removed, reader, budget, usage):
             steps.append(f"Could not validate {key}. Stopped additional reads.")
             break
 
+    hypotheses = assess_hypotheses(checked, data) if legacy else checked["hypotheses"]
+    diagnosis.update(outcome=checked["verdict"], hypotheses=hypotheses,
+                     episodes=[{key: event[key] for key in ("at", "component", "role", "causes", "evidence_ids")}
+                               for event in checked["episodes"]])
     index = {r["id"]: r for rows in data.values() for r in rows}
     out = base(alert["target"], checked["domain"], checked["severity"],
                checked["finding"]["statement"], ["alert", *index])
@@ -152,7 +157,7 @@ def shipment(report, observations, removed, reader, budget, usage):
     return out, episodes, dict(alert=alert, data=data)
 
 
-def profile(report, removed):
+def profile(report, removed, diagnosis):
     name = report["assessment"]["scenario"]
     now = report.get("as_of")
     if now is None:
@@ -164,6 +169,10 @@ def profile(report, removed):
     if len({r["id"] for r in rows}) != len(rows):
         raise ValueError("Ambiguous observation")
     verified = signature.assess(name, rows, now)
+    diagnosis.update(outcome=verified["outcome"], hypotheses=[
+        dict(hypothesis_id=h["cause"], assessment=h["status"],
+             conditions=[dict(condition=c["condition"], state=c["state"]) for c in h["conditions"]])
+        for h in verified["hypotheses"]])
     target = signature.SERVICES[name]
     out = base(target, "Service", "unknown", "Metric profile " + verified["outcome"],
                [opaque(r["id"]) for r in rows])
@@ -189,11 +198,17 @@ def profile(report, removed):
     return out, episodes, dict(profile=name, as_of=now, rows=rows)
 
 
-def generic(report, removed, observations):
+def generic(report, removed, observations, diagnosis):
     # Correlation alone cannot qualify a proposed edit. Accept only structural tags for investigation.
     root = report.get("root_cause") or {}
     target = opaque(root.get("component", "unknown"))
     rows = [r for r in report.get("evidence", []) if r["id"] not in removed and r["source"] not in removed]
+    diagnosis.update(outcome="correlation_only", hypotheses=[
+        dict(hypothesis_id=tag, assessment="unverified",
+             support=[opaque(r["id"]) for r in rows if tag in r.get("tags", []) and
+                      not r.get("untrusted_instruction_detected")])
+        for tag in sorted({t for r in rows if not r.get("untrusted_instruction_detected")
+                           for t in r.get("tags", []) if opaque(t) == t})])
     out = base(target, "Generic", "unknown", "Generic incident requires independent verification.",
                [opaque(r["id"]) for r in rows])
     if report.get("classification", {}).get("severity") in ("low", "medium", "high", "critical"):
@@ -244,13 +259,14 @@ def generic(report, removed, observations):
     return out, [], rows
 
 
-def diagnose(report, observations, removed, reader, budget, usage):
+def diagnose(report, observations, removed, reader, budget, usage, diagnosis=None):
+    diagnosis = {} if diagnosis is None else diagnosis
     if "assessment" in report and "observations" in report:
-        result = profile(report, removed)
+        result = profile(report, removed, diagnosis)
     elif "classification" in report:
-        result = generic(report, removed, observations)
+        result = generic(report, removed, observations, diagnosis)
     else:
-        result = shipment(report, observations, removed, reader, budget, usage)
+        result = shipment(report, observations, removed, reader, budget, usage, diagnosis)
     out = result[0]
     if any(INJECTION.search(t) or '"untrusted_instruction_detected":true' in t
            for t in (encode(report.get("evidence", [])), encode(observations), encode(report.get("alert")))):
