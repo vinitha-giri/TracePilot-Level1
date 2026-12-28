@@ -34,8 +34,15 @@ def build_package(handoff: dict, risk_bundle: dict, *, evidence_catalog: dict[st
     validation_blockers = list(selected_validation["blockers"]) if selected_validation else ["No candidate is selected; the system abstains."]
     critical_risk_blocker = bool(selected_risk and selected_risk.get("risk_level") == "CRITICAL")
     disqualified_blocker = bool(selected_risk and selected_risk.get("disqualify_recommendation"))
-    approval_ready = bool(feedback is None and selected is not None and not validation_blockers
-                          and not critical_risk_blocker and not disqualified_blocker)
+    if selected_risk and selected_risk["unresolved_evidence_refs"]:
+        validation_blockers.append("Resolve all cited evidence before approval.")
+    eligible = bool(feedback is None and selected and not handoff.get("abstention")
+                    and selected["recommendation"]["rank"] == 1
+                    and sum(c.get("rank") == 1 for c in handoff["candidates"]) == 1
+                    and not selected_risk["unresolved_evidence_refs"]
+                    and not selected_validation["hard_blockers"]
+                    and not critical_risk_blocker and not disqualified_blocker)
+    approval_ready = eligible and not validation_blockers
     if feedback is not None:
         review_status = "PENDING_REPLAN"
     elif not approval_ready:
@@ -59,6 +66,7 @@ def build_package(handoff: dict, risk_bundle: dict, *, evidence_catalog: dict[st
         "assessment_digest": assessment_digest,
         "risk_feedback_for_planner": feedback,
         "human_review": {"required": True, "status": review_status,
+                         "can_confirm": eligible and not approval_ready,
                          "approval_ready": approval_ready, "blockers": validation_blockers,
                          "critical_risk_blocker": critical_risk_blocker,
                          "disqualified_candidate": disqualified_blocker,

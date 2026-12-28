@@ -8,7 +8,7 @@ from tracepilot.providers import strict_json
 from .assisted import run_synthetic
 from .comparison import compare_external, compare_five
 from .demo import OUTPUT
-from .gemini import DEFAULT, Session, totals
+from .gemini import DEFAULT, Session, token_coverage, totals
 
 FOLDER = OUTPUT / "phase4c"
 LIMITS = {"smoke": 1, "joint": 2, "unsafe": 2, "pool": 2, "compare": 10}
@@ -90,7 +90,7 @@ def main(argv=None):
     calls = session.calls if session else []
     usage = dict(mode=mode, model=session.model if session else None, cap=session.cap if session else 0,
                  requests=len(calls), external_requests=len(calls) if mode == "live" else 0,
-                 tokens=totals(calls), calls=calls)
+                 tokens=totals(calls), token_coverage=token_coverage(calls), calls=calls)
     if step == "smoke":
         success = len(calls) == 1 and calls[0]["status"] == "structured"
         if mode == "live":

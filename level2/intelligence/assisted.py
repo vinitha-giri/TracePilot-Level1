@@ -191,7 +191,7 @@ def _run(inputs, session, budget, smoke, *, validate=True):
             break
     calls = session.calls[begin:] if session else []
     usage = out["usage"]
-    audit.update(calls=calls, tokens=gemini.totals(calls), tool_calls=len(reads))
+    audit.update(calls=calls, tokens=gemini.totals(calls), token_coverage=gemini.token_coverage(calls), tool_calls=len(reads))
     if session and not calls and not audit["blocked"]:
         audit["result"] = "skipped"
     elif session:
@@ -209,8 +209,6 @@ def _run(inputs, session, budget, smoke, *, validate=True):
     usage.update(evidence_reads=len(reads), model_attempts=len(calls), tokens=audit["tokens"]["total"],
                  external_calls=len(calls) if session and session.mode == "live" else 0,
                  elapsed_ms=round((perf_counter() - start) * 1000, 4), cpu_ms=round((process_time() - cpu) * 1000, 4))
-    if details["queue"]:
-        out["decisions"].append("Checkout measurements " + digest(details["queue"]))
     out["revision"] = revision(out)
     return out, dict(**details, planning=audit)
 

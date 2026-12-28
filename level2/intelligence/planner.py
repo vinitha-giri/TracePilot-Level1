@@ -42,7 +42,7 @@ def plan(report, *, incident_id=None, investigation_id=None, observations=None, 
 def analyze(report, *, workload=None, **options):
     """Detailed offline planning with optional measured checkout trace. Preserve the v1 handoff."""
     if set(options) - {"incident_id", "investigation_id", "observations", "policies", "withdraw",
-                       "previous", "reader", "read_budget", "risk_feedback"}:
+                       "previous", "reader", "read_budget", "risk_feedback", "mock_transport"}:
         raise ValueError("Unexpected planner option")
     details = {}
     result = _plan(report, workload=workload, details=details, **options)
@@ -183,6 +183,8 @@ def _plan(report, *, incident_id=None, investigation_id=None, observations=None,
         current = {c["id"] for c in out["candidates"] if c["disposition"] == "eligible"}
         out["invalidated_ids"] = sorted(c["id"] for c in previous["candidates"]
                                         if c["disposition"] == "eligible" and c["id"] not in current)
+    if queue:
+        out["decisions"].append("Checkout measurements " + digest(queue))
     rank(out, {}, queue)
     out["decisions"].append(out["abstention"] or "Selected " + out["selected_id"] + " for independent review only.")
     out["revision"] = revision(out)

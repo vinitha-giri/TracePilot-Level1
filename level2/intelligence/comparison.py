@@ -8,7 +8,7 @@ import tracemalloc
 from .assisted import _run, local, run_synthetic, synthetic
 from .evaluate import simple
 from .evidence import freeze, opaque
-from .gemini import totals
+from .gemini import token_coverage, totals
 from .strategies import PLAYBOOK
 
 FIVE = ("single", "joint", "unsafe", "pool", "sql")
@@ -119,7 +119,7 @@ def score(predictions, labels):
                 recommendation_coverage=[selected, len(predictions)], citation_resolution=[valid, cited],
                 mae={k: dict(pairs=len(v), mean=sum(v)/len(v) if v else None) for k, v in errors.items()},
                 rejection_reasons=dict(rejected), model_discoveries=discoveries, model_reads=model_reads,
-                evidence_reads=reads, provider_attempts=len(calls), tokens=totals(calls), outcomes=dict(modes),
+                evidence_reads=reads, provider_attempts=len(calls), tokens=totals(calls), token_coverage=token_coverage(calls), outcomes=dict(modes),
                 fallback_cases=modes["partial"] + modes["fallback"],
                 median_ms=median(latencies), p95_ms=latencies[ceil(.95 * len(latencies)) - 1])
 

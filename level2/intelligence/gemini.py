@@ -165,6 +165,16 @@ class Session:
                 sleep(1)
 
 
+def token_coverage(calls):
+    """Partial subtotals never substitute for a missing all-attempt total."""
+    fields = {}
+    for name in ("input", "output", "thinking", "total"):
+        values = [call[name] for call in calls if call[name] is not None]
+        fields[name] = dict(known=sum(values) if values or not calls else None,
+                            reported=len(values), unknown=len(calls) - len(values))
+    return fields
+
+
 def totals(calls):
     return {name: sum(c[name] for c in calls) if all(c[name] is not None for c in calls) else None
             for name in ("input", "output", "thinking", "total")}
