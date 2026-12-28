@@ -1,16 +1,22 @@
 """Bounded loopback review desk. Only server-held observations can produce a decision."""
+
+import re
 from collections import OrderedDict
 from copy import deepcopy
 from datetime import datetime, timezone
-import re
 from secrets import token_hex
 from threading import RLock
 from time import perf_counter, process_time
 
-from level2.approval.approval_workflow import record_decision, review_binding, verify_decision_current
+from level2.approval.approval_workflow import (
+    record_decision,
+    review_binding,
+    verify_decision_current,
+)
 from level2.intelligence import analyze, handoff_key
 from level2.intelligence.evidence import digest, opaque
 from level2.risk.risk_analyzer import assess_recommendations
+
 from .review_pipeline import review_frozen
 from .sources import EXAMPLES, citations, example, gallery_sources, withdrawal_refs
 
@@ -35,8 +41,9 @@ class Review:
     def rebuild(self, removed):
         start, cpu = perf_counter(), process_time()
         data = self.inputs
-        options = dict(data["options"], investigation_id="inv-" + digest(self.key)[:12],
-                       withdraw=sorted(removed))
+        options = dict(
+            data["options"], investigation_id="inv-" + digest(self.key)[:12], withdraw=sorted(removed)
+        )
         if self.number and removed.issuperset(self.removed):
             options["previous"] = self.result["handoff"]
         initial, details = analyze(data["report"], **options)
@@ -45,26 +52,48 @@ class Review:
         result = review_frozen(initial, details, evidence_catalog=catalog)
         package = result["package"]
         package["diagnosis"] = package["measurements"].pop("diagnosis")
-        package["timeline"] = sorted((dict(at=row["at"], evidence_ref=ref, source=row["source"],
-                                           component=row["component"])
-                                      for ref, row in catalog.items() if row["at"]), key=lambda e: e["at"])
-        package.update(title=data["title"], origin=data["origin"], evidence_catalog=catalog,
-                       investigation_usage=data["investigation_usage"], review_number=self.number + 1,
-                       review_usage=dict(elapsed_ms=round(1000 * (perf_counter() - start), 3),
-                                         cpu_ms=round(1000 * (process_time() - cpu), 3),
-                                         peak_bytes=None, mode="offline", external_calls=0, estimated_usd=0))
+        package["timeline"] = sorted(
+            (
+                dict(at=row["at"], evidence_ref=ref, source=row["source"], component=row["component"])
+                for ref, row in catalog.items()
+                if row["at"]
+            ),
+            key=lambda e: e["at"],
+        )
+        package["signal"] = data["report"].get("alert") or dict(
+            profile=data["report"]["assessment"]["scenario"], as_of=data["report"]["as_of"]
+        )
+        package.update(
+            title=data["title"],
+            origin=data["origin"],
+            evidence_catalog=catalog,
+            investigation_usage=data["investigation_usage"],
+            review_number=self.number + 1,
+            review_usage=dict(
+                elapsed_ms=round(1000 * (perf_counter() - start), 3),
+                cpu_ms=round(1000 * (process_time() - cpu), 3),
+                peak_bytes=None,
+                mode="offline",
+                external_calls=0,
+                estimated_usd=0,
+            ),
+        )
         package["limitations"] = [
             "Advice only. No change, deployment or rollback has been run.",
             "Predictions are conditional on the retained inputs. End-to-end recovery is unmeasured.",
             "Risk screening is heuristic. Only dependencies with retained evidence are shown.",
-            "Reviewer aliases are self-reported. This local history lasts for the review session."]
+            "Reviewer aliases are self-reported. This local history lasts for the review session.",
+        ]
         if any(e["kind"] == "Synthetic" for e in catalog.values()):
             package["limitations"].append("Lab supplements are synthetic and apply only to this example.")
         if self.number:
             for item in self.history:
                 if item["current"]:
-                    item.update(current=False, invalidated_at=datetime.now(timezone.utc).isoformat(),
-                                reason="Evidence or assessment changed. A new decision is required.")
+                    item.update(
+                        current=False,
+                        invalidated_at=datetime.now(timezone.utc).isoformat(),
+                        reason="Evidence or assessment changed. A new decision is required.",
+                    )
         self.removed, self.result = removed, result
         self.number += 1
         self.nonce = token_hex(16)
@@ -81,9 +110,16 @@ class Review:
     def refresh_risk(self):
         result = self.result
         catalog = result["package"]["evidence_catalog"]
-        if any(assess_recommendations(result[prefix + "handoff"], evidence_catalog=catalog)
-               != result[prefix + "assessment"] for prefix in ("initial_", "")):
+        if any(
+            assess_recommendations(result[prefix + "handoff"], evidence_catalog=catalog)
+            != result[prefix + "assessment"]
+            for prefix in ("initial_", "")
+        ):
             self.rebuild(self.removed)
+
+    def previously_rejected(self):
+        binding = review_binding(self.result["handoff"], self.result["assessment"])
+        return any(item["action"] == "reject" and item["binding"] == binding for item in self.history)
 
     def change(self, request):
         if request.get("version") != self.version():
@@ -103,15 +139,19 @@ class Review:
             if self.current():
                 raise StaleReview()
             reviewer = request["reviewer"]
-            require(isinstance(reviewer, str) and re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{1,23}", reviewer)
-                    and reviewer == opaque(reviewer))
+            require(
+                isinstance(reviewer, str)
+                and re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{1,23}", reviewer)
+                and reviewer == opaque(reviewer)
+            )
             confirmed = request["confirmed"]
             require(isinstance(confirmed, list) and all(isinstance(c, str) for c in confirmed))
             h, risk = self.result["handoff"], self.result["assessment"]
             if request["action"] == "approve":
-                require(handoff_key(h) and not any(item["action"] == "reject" and
-                        verify_decision_current(item, h, risk) for item in self.history))
-            decision = record_decision(h, risk, action=request["action"], reviewer=reviewer, confirmed=confirmed)
+                require(handoff_key(h) and not self.previously_rejected())
+            decision = record_decision(
+                h, risk, action=request["action"], reviewer=reviewer, confirmed=confirmed
+            )
             self.history.append(dict(decision, current=True, review_number=self.number))
 
     def snapshot_status(self):
@@ -125,18 +165,28 @@ class Review:
         if current:
             if not verify_decision_current(current, self.result["handoff"], self.result["assessment"]):
                 raise StaleReview()
-            review.update(status=STATUS[current["action"]], reviewer=current["reviewer"],
-                          decision_at=current["decided_at"], approval_ready=False, can_confirm=False,
-                          confirmed_preconditions=current["confirmed_preconditions"])
+            review.update(
+                status=STATUS[current["action"]],
+                reviewer=current["reviewer"],
+                decision_at=current["decided_at"],
+                approval_ready=False,
+                can_confirm=False,
+                confirmed_preconditions=current["confirmed_preconditions"],
+            )
             if current["action"] == "approve":
                 review.update(blockers=[])
-                package["selected_candidate"]["validation_plan"].update(blockers=[], required_before_approval=False,
-                                                                        confirmed_by=current["reviewer"])
+                package["selected_candidate"]["validation_plan"].update(
+                    blockers=[], required_before_approval=False, confirmed_by=current["reviewer"]
+                )
+        elif self.previously_rejected():
+            review.update(can_confirm=False, approval_ready=False)
+            review["blockers"].append("This recommendation was previously rejected on the same evidence.")
         return dict(key=self.key, version=self.version(), package=package)
 
 
 class ReviewDesk:
     """Serialize compare-and-record. An evicted review token can never address a new review."""
+
     def __init__(self, bundles=(), limit=32):
         self.lock, self.limit = RLock(), limit
         self.inputs, self.reviews = OrderedDict(), OrderedDict()
@@ -163,9 +213,14 @@ class ReviewDesk:
 
     def handle(self, request, resolve=None):
         require(isinstance(request, dict))
-        fields = {"open": {"hidden"}, "withdraw_source": {"hidden"}, "withdraw": {"version", "ref"},
-                  "restore": {"version"}, "export": {"version"},
-                  "decide": {"version", "action", "reviewer", "confirmed"}}
+        fields = {
+            "open": {"hidden"},
+            "withdraw_source": {"hidden"},
+            "withdraw": {"version", "ref"},
+            "restore": {"version"},
+            "export": {"version"},
+            "decide": {"version", "action", "reviewer", "confirmed"},
+        }
         op, key = request["op"], request["key"]
         require(op in fields and set(request) == {"op", "key"} | fields[op])
         require(isinstance(key, str) and re.fullmatch(r"[a-z]+/[a-zA-Z0-9_-]{1,48}", key))
@@ -195,7 +250,11 @@ class ReviewDesk:
             self.reviews.move_to_end(key)
             snapshot = review.snapshot()
             if op != "export":
-                snapshot.update(examples=EXAMPLES, recent=[
-                    dict(key=k, title=r.inputs["title"], status=r.snapshot_status())
-                    for k, r in reversed(self.reviews.items())])
+                snapshot.update(
+                    examples=EXAMPLES,
+                    recent=[
+                        dict(key=k, title=r.inputs["title"], status=r.snapshot_status())
+                        for k, r in reversed(self.reviews.items())
+                    ],
+                )
             return snapshot

@@ -1,9 +1,10 @@
 """Advisory review of one frozen investigation. No executor or model access here."""
+
+from level2.approval.approval_package import build_package
 from level2.intelligence import analyze, handoff_key
 from level2.intelligence.assisted import restrict
 from level2.intelligence.evidence import freeze
 from level2.risk.risk_analyzer import assess_recommendations, build_risk_feedback
-from level2.approval.approval_package import build_package
 
 
 def review_frozen(handoff, details, *, evidence_catalog=None):
@@ -18,14 +19,30 @@ def review_frozen(handoff, details, *, evidence_catalog=None):
     handoff_key(final)
     assessment = assess_recommendations(final, evidence_catalog=evidence_catalog)
     package = build_package(final, assessment, evidence_catalog=evidence_catalog)
-    package.update(planning_usage=final["usage"], measurements=details, decisions=final["decisions"],
-                   restrictions_applied=feedback, initial_assessment=first, assessment=assessment,
-                   invalidated_ids=final["invalidated_ids"], withdrawn_refs=final["withdrawn_refs"])
-    package["incident"].update(affected_components=final["affected_components"],
-                               relationships=final["relationships"])
-    return dict(initial_handoff=initial, initial_assessment=first, risk_feedback=feedback,
-                handoff=final, assessment=assessment, package=package, read_only=True,
-                writes_performed=False, remediation_executed=False)
+    package.update(
+        planning_usage=final["usage"],
+        measurements=details,
+        decisions=final["decisions"],
+        restrictions_applied=feedback,
+        initial_assessment=first,
+        assessment=assessment,
+        invalidated_ids=final["invalidated_ids"],
+        withdrawn_refs=final["withdrawn_refs"],
+    )
+    package["incident"].update(
+        affected_components=final["affected_components"], relationships=final["relationships"]
+    )
+    return dict(
+        initial_handoff=initial,
+        initial_assessment=first,
+        risk_feedback=feedback,
+        handoff=final,
+        assessment=assessment,
+        package=package,
+        read_only=True,
+        writes_performed=False,
+        remediation_executed=False,
+    )
 
 
 def run_review_pipeline(report, *, evidence_catalog=None, planner_options=None):

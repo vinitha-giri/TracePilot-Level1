@@ -162,6 +162,7 @@ def render_markdown(package: dict) -> str:
 def _review_details(package):
     incident = package["incident"]
     lines = ["## Review record", f"- Source: {_md(package['origin'])} · {_md(package['title'])}",
+             f"- Signal: {_md(json.dumps(package['signal'], ensure_ascii=False))}",
              f"- Recommendation confidence: {_md(package['recommendation_state']['confidence'])}",
              f"- Revision: {_md(package['binding']['revision'])}",
              f"- Risk assessment: {_md(package['assessment_digest'])}"]
@@ -181,6 +182,9 @@ def _review_details(package):
     for h in package["diagnosis"]["hypotheses"]:
         lines.append(f"- {_md(h['hypothesis_id'])} · {_md(h['assessment'])}"
                      f" · Support {_md(h.get('support', []))} · Counterevidence {_md(h.get('counterevidence', []))}")
+    for episode in package["diagnosis"].get("episodes", []):
+        lines.append(f"- {_md(episode['at'])} · {_md(episode['role'])} · {_md(episode['component'])} "
+                     f"· {_md(', '.join(episode['causes']))}")
     lines += ["", "## Incident timeline"]
     for event in package["timeline"]:
         lines.append(f"- {_md(event['at'])} · {_md(event['component'])} · {_md(event['source'])} · {_md(event['evidence_ref'])}")

@@ -146,6 +146,7 @@
     <div class="panel rv-summary"><div>
       <div class="line">${pill(a.domain,'blue')}<small>${nice(a.severity)} severity · ${nice(a.diagnosis_confidence)} diagnosis confidence</small></div>
       <p>${a.summary}</p>
+      ${a.domain==='Generic'&&p.signal.observed!=null?html`<p>Observed ${p.signal.observed} · Threshold ${p.signal.threshold} · ${p.signal.target}</p>`:''}
       <p><strong>${a.verified_causes.length?'Verified cause':causes.length?'Contributors':'Finding'}</strong> &nbsp;${causes.length?uniq(causes.map(c=>nice(c.mechanism))).join(' + '):p.recommendation_state.abstention}</p>
     </div>${edge?flow(edge):html`<div><span class="eyebrow">Affected components</span><p>${a.affected_components.join(' · ')}</p>
       <small>No further downstream path verified</small></div>`}</div>
@@ -158,7 +159,7 @@
     const pool=Object.keys(q).length>0
     const max=Math.max(1,...p.candidates.map(i=>pool?q[i.recommendation.id]?.baseline.timeouts||0:i.recommendation.validation.predicted_rows||0))
     const rows=[...p.candidates].sort((a,b)=>(a.recommendation.rank??99)-(b.recommendation.rank??99))
-    const body=html`<div class="rv-row rv-label"><span>Intervention</span><span>${pool?'Timeouts':'Predicted output'}</span><span>Integrity</span><span>Decision</span></div>
+    const body=html`<div class="rv-row rv-label"><span>Intervention</span><span>${pool?'Timeouts':'Predicted output'}</span><span>Integrity</span><span>Disposition</span></div>
       ${rows.map(({recommendation:x})=>{
         const check=x.validation, winner=x.id===p.recommendation_state.selected_id, sim=q[x.id]
         const after=pool?sim?.intervention.timeouts:check.predicted_rows
@@ -173,7 +174,7 @@
           <span class="rv-more">${icon('right')}</span></button>`
       })}
       <div class="rv-detail"><div class="spread"><h3>${strategy(c)} · ${c.target}</h3>${pill(label(item.risk_assessment.risk_level)+' risk',riskTone(item.risk_assessment.risk_level))}</div>
-        <p>${c.change}</p><p>${c.rationale}</p>
+        <p>${c.change.split('. Use the rule from ')[0].replace(/\.$/,'')}.</p><p>${c.rationale}</p>
         ${q[c.id]?html`<p>${c.expected_effect}</p>`:''}
         ${v.predicted_rows!=null?stats([['Recovered',v.recovered_rows??'Unverified'],['Unintended',v.unintended??'Unknown',v.unintended?'red':''],['Duplicates',v.duplicates],['Healthy batches',v.healthy_batches]]):''}
         ${nav('Plan','Validation and rollback')}
@@ -228,6 +229,7 @@
     return html`${hypotheses.length?card('Diagnostic hypotheses','search',html`<div class="rv-item line">
       ${hypotheses.map(h=>html`<span class="pill ${['supported','VERIFIED'].includes(h.assessment)?'teal':'neutral'}">${nice(h.hypothesis_id)} · ${label(h.assessment)}</span>`)}
     </div>`):''}${card('Retained observations','layers',html`<div class="rv-item">${choose(p,item)}
+      ${(p.diagnosis.episodes||[]).map(e=>html`<p><strong>${nice(e.role)}</strong> · ${time(e.at)} UTC · ${e.component} · ${e.causes.map(nice).join(' + ')}</p>`)}
       <p>Supporting records appear first. Withdrawing evidence reruns verification and invalidates any current decision.</p></div>
       <div class="rv-list">${rows.map(([id,e])=>html`<div class="rv-item">
         <div class="spread"><div class="line">${pill(e.kind,e.kind==='Synthetic'?'amber':'blue')}<strong>${nice(e.source)} · ${e.component}</strong></div>
@@ -236,6 +238,19 @@
         <div class="spread"><small>${refs.has(id)?'Cited · ':''}${id}</small>
           ${id==='alert'?'':html`<button class="link" data-remove-ref="${id}">${icon('remove')}Withdraw</button>`}</div></div>`)}</div>`,pill(rows.length+' retained','neutral'))}
       ${gaps(p)}`
+  }
+  function historical(){
+    const {model,runs,comparison:{C,D}}=__HISTORICAL__
+    const usage=runs.compare.token_coverage
+    return card('Recorded Gemini comparison','flask',html`<div class="rv-item">
+      <p>Historical Phase 4C test · ${model} · ${D.incidents} synthetic incidents before independent risk review</p>
+      <p>Offline and assisted planning matched on the measured outcomes. This run showed no accuracy gain.</p>
+      ${stats([['Supported',D.supported_accuracy.join('/')],['Unsafe',D.unsafe_per_selection.join('/')],['Abstentions',D.appropriate_abstention.join('/')],['Citations',D.citation_resolution.join('/')]])}
+      <p>${D.provider_attempts} attempts · ${runs.compare.status.structured} structured responses · ${runs.compare.status.http_503} HTTP 503</p>
+      <p>${D.outcomes.assisted} fully assisted · ${D.outcomes.partial} partially assisted · ${D.outcomes.fallback} fallback · ${D.model_discoveries} new discoveries · ${D.model_reads} model-selected reads</p>
+      <p>${num(usage.total.known)} known tokens (${num(usage.input.known)} input + ${num(usage.output.known)} output). Usage for the failed attempt and separate thinking counts are unknown.</p>
+      <p class="rv-caption">Median elapsed time · ${num(C.median_ms)} ms offline · ${num(D.median_ms)} ms assisted. No model requests are made by this view.</p>
+    </div>`,pill('Historical','blue'))
   }
   function activity(p){
     const u=p.planning_usage,l=p.investigation_usage,w=p.review_usage
@@ -256,6 +271,7 @@
         ${Object.keys(l).length?html`<p>${nice(l.mode||'Recorded')} · ${l.requested_model||'No model selected'}</p>
           ${stats([['Tool reads',count(l.tool_calls)],['Model attempts',count(l.provider_attempts??l.model_calls)],['Tokens',count(l.total_tokens)],['Est. USD',count(l.estimated_usd)]])}`:'Timing and usage were not recorded for this fixture.'}
         </div>`)}
+      ${historical()}
       ${card('Planner trace','layers',html`<div class="rv-item">${list(p.decisions)}</div>
         <div class="rv-item"><h3>Limitations</h3>${list(p.limitations)}</div>`)}`
   }
@@ -266,17 +282,17 @@
     return html`<section class="panel rv-gate">${heading('read','Human decision',pill('Advisory only','teal'))}
       <div class="pad">
         ${sel?html`<div><div class="eyebrow">Selected intervention</div><h2 style="margin-top:6px">${strategy(c)} · ${c.target}</h2>
-          <p class="rv-caption">${c.change.split('. ')[0]}.</p></div>
+          <p class="rv-caption">${c.change.split('. ')[0].replace(/\.$/,'')}.</p></div>
           <div class="spread">${pill(label(a.risk_level)+' risk',riskTone(a.risk_level))}<span class="meta">${nice(c.confidence)} action confidence</span></div>
           ${nav('Risk & impact','Inspect independent assessment')}`:
           html`<div><h3>No eligible recommendation</h3><p class="rv-caption">${p.recommendation_state.abstention}</p></div>`}
         ${r.decision_at?html`<div><h2>${label(r.status)}</h2><p>${r.reviewer} · ${time(r.decision_at)} UTC</p>
           <p>No operational change was made.</p>${nav('Activity','View decision record')}</div>`:html`
           ${!can&&sel?list(r.blockers):''}
-          <label class="meta">Reviewer alias<input type="text" id="rv-reviewer" maxlength="24" autocomplete="off" placeholder="e.g. engineer-1"></label>
+          <label class="meta">Reviewer alias · 2–24 characters<input type="text" id="rv-reviewer" maxlength="24" autocomplete="off" placeholder="e.g. engineer-1"></label>
           ${r.can_confirm?html`<div>
-            ${values?html`<small>${nice(values.field)} policy · ${values.permitted.join(', ')} · ${values.identities} batch IDs</small>`:''}
-            <label class="rv-confirm"><input type="checkbox" id="rv-confirm"><span>I verified the cited evidence and these preconditions<br>${c.preconditions.join(' ')}</span></label>
+            ${values?html`<small>${nice(values.field)} policy · ${values.permitted.join(', ')} · ${values.identities} row identities</small>`:''}
+            <label class="rv-confirm"><input type="checkbox" id="rv-confirm"><span>I checked the cited evidence and verified ${c.preconditions.map(s=>s.replace(/^Confirm /,'')).join(' ')}</span></label>
             ${nav('Evidence','Check evidence')}</div>`:''}
           <div class="rv-decisions">
             <button class="primary" data-rv-decision="approve" disabled>${icon('check')}Approve</button>

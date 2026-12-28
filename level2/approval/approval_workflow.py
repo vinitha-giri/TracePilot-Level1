@@ -77,6 +77,7 @@ def record_decision(handoff: dict, assessment_bundle: dict, *, action: str, revi
 def verify_decision_current(decision: dict, handoff: dict, assessment_bundle: dict) -> bool:
     """Reject decisions made against any stale handoff or assessment revision."""
     try:
-        return decision.get("binding") == review_binding(handoff, assessment_bundle)
+        return (decision.get("current", True) is True
+                and decision.get("binding") == review_binding(handoff, assessment_bundle))
     except (KeyError, ValueError, TypeError):
         return False

@@ -17,7 +17,7 @@ from time import perf_counter
 from types import SimpleNamespace
 
 import dashboard
-from level2.integration import sources
+from level2.integration import historical, sources
 from level2.integration.desk import ReviewDesk, StaleReview
 from level2.integration.export import render_html as review_html
 from tracepilot import demo, reports, telemetry_api
@@ -106,6 +106,8 @@ def console(enabled, recorded=None, gallery_keys=None):
     intake = (HERE / "web" / "intake.html").read_text(encoding="utf8")
     review = (HERE / "web" / "review.html").read_text(encoding="utf8")
     review = review.replace("__GALLERY_KEYS__", json.dumps(gallery_keys or []))
+    measured = json.loads(historical.PUBLIC.read_bytes())
+    review = review.replace("__HISTORICAL__", json.dumps(measured).replace("<", "\\u003c"))
     return page.replace("</body>", controls+live+intake+review+"\n</body>").encode()
 
 
