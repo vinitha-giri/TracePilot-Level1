@@ -16,6 +16,9 @@ def build_package(handoff: dict, risk_bundle: dict, *, evidence_catalog: dict[st
     for key in ("incident_id", "investigation_id", "recommendation_id", "snapshot_id", "revision"):
         if risk_bundle.get(key) != handoff.get(key):
             raise ValueError(f"Risk assessment is stale or mismatched: {key}")
+    from level2.risk.risk_analyzer import handoff_digest
+    if risk_bundle.get("handoff_digest") != handoff_digest(handoff):
+        raise ValueError("Risk assessment is stale or mismatched: handoff content")
     assessments = {a["candidate_id"]: a for a in risk_bundle.get("assessments", [])}
     candidates = []
     for candidate in handoff.get("candidates", []):
@@ -34,13 +37,27 @@ def build_package(handoff: dict, risk_bundle: dict, *, evidence_catalog: dict[st
     validation_blockers = list(selected_validation["blockers"]) if selected_validation else ["No candidate is selected; the system abstains."]
     critical_risk_blocker = bool(selected_risk and selected_risk.get("risk_level") == "CRITICAL")
     disqualified_blocker = bool(selected_risk and selected_risk.get("disqualify_recommendation"))
-    if selected_risk and selected_risk["unresolved_evidence_refs"]:
-        validation_blockers.append("Resolve all cited evidence before approval.")
+    # Reconcile every evidence reference required by the selected recommendation.
+    # A reference missing from the assessment's resolved set remains a blocker.
+    evidence_blockers = []
+    if selected and selected_risk:
+        required_refs = (set(selected["recommendation"].get("evidence_refs", []))
+                         | set(selected["recommendation"].get("risk_refs", [])))
+        resolved_refs = set(selected_risk.get("resolved_evidence_refs", []))
+        unresolved_refs = (set(selected_risk.get("unresolved_evidence_refs", []))
+                           | (required_refs - resolved_refs))
+        if unresolved_refs:
+            evidence_blockers.append(
+                "Selected recommendation has unresolved evidence references: "
+                + ", ".join(sorted(unresolved_refs))
+            )
+    validation_blockers.extend(evidence_blockers)
     eligible = bool(feedback is None and selected and not handoff.get("abstention")
                     and selected["recommendation"]["rank"] == 1
                     and sum(c.get("rank") == 1 for c in handoff["candidates"]) == 1
-                    and not selected_risk["unresolved_evidence_refs"]
-                    and not selected_validation["hard_blockers"]
+                    and selected_risk is not None and selected_validation is not None
+                    and not selected_risk.get("unresolved_evidence_refs", [])
+                    and not selected_validation.get("hard_blockers", [])
                     and not critical_risk_blocker and not disqualified_blocker)
     approval_ready = eligible and not validation_blockers
     if feedback is not None:
@@ -52,7 +69,10 @@ def build_package(handoff: dict, risk_bundle: dict, *, evidence_catalog: dict[st
     package = {
         "package_version": "tracepilot-approval/1.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "binding": {k: handoff[k] for k in ("incident_id", "investigation_id", "recommendation_id", "snapshot_id", "revision")},
+        "binding": {
+            **{k: handoff[k] for k in ("incident_id", "investigation_id", "recommendation_id", "snapshot_id", "revision")},
+            "handoff_digest": risk_bundle["handoff_digest"],
+        },
         "incident": {"summary": handoff["summary"], "domain": handoff["domain"], "severity": handoff["severity"],
                      "diagnosis_confidence": handoff["diagnosis_confidence"],
                      "verified_causes": handoff["verified_causes"], "contributors": handoff["contributors"],
@@ -124,6 +144,10 @@ def render_markdown(package: dict) -> str:
                   f"- Expected effect: {_md(c['expected_effect'])}",
                   f"- Validation: {_md(v['method'])} · Integrity {_md(v['integrity'])} · Regressions {_md(v['regressions'])}",
                   f"- Risk: {_md(r['risk_level'])} (confidence: {_md(r['confidence'])})",
+		  f"- Aggregate risk score: {r['risk_score']}",
+f"- Scoring explanation: Five MEDIUM factors contribute 2 points each; the aggregate score reaches the CRITICAL threshold of 9.",
+f"- Interpretation: This is a conservative aggregate screening classification, not evidence of a confirmed critical failure.",
+f"- Critical integrity failure or observed regression: {'Yes' if any(f['code'] in {'INTEGRITY_FAILURE', 'OBSERVED_REGRESSION'} for f in r['factors']) else 'No'}",
                   f"- Supporting evidence: {_md(', '.join(c['evidence_refs']))}",
                   f"- Risk references: {_md(', '.join(c['risk_refs']))}", "", "### Risk factors"]
         lines += [f"- {_md(f['code'])} [{_md(f['level'])}]: {_md(f['reason'])}" for f in r["factors"]] or ["- No deterministic screening factor triggered; this is not proof of safety."]

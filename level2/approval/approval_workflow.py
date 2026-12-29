@@ -21,7 +21,8 @@ def review_binding(handoff: dict, assessment_bundle: dict) -> dict:
             raise ValueError("Risk assessment does not match the latest handoff")
     if assessment_bundle.get("handoff_digest") != handoff_digest(handoff):
         raise ValueError("Risk assessment does not match the recommendation content")
-    return {"handoff_digest": assessment_bundle["handoff_digest"], "incident_id": handoff["incident_id"], "investigation_id": handoff["investigation_id"],
+    return {"handoff_digest": assessment_bundle["handoff_digest"],
+            "incident_id": handoff["incident_id"], "investigation_id": handoff["investigation_id"],
             "recommendation_id": handoff["recommendation_id"], "snapshot_id": handoff["snapshot_id"],
             "revision": handoff["revision"], "selected_id": handoff["selected_id"],
             "assessment_version": assessment_bundle["assessment_version"],
@@ -37,26 +38,40 @@ def record_decision(handoff: dict, assessment_bundle: dict, *, action: str, revi
     binding = review_binding(handoff, assessment_bundle)
     selected = next((c for c in handoff.get("candidates", []) if c["id"] == handoff.get("selected_id")), None)
     selected_assessment = next((a for a in assessment_bundle.get("assessments", []) if a["candidate_id"] == handoff.get("selected_id")), None)
-    if confirmed and (action != "approve" or not selected or list(confirmed) != selected["preconditions"]):
+    if confirmed and (action != "approve" or not selected
+                      or list(confirmed) != list(selected.get("preconditions", []))):
         raise ValueError("Confirm only the exact preconditions for this selection")
     if action == "approve":
         if build_risk_feedback(handoff, assessment_bundle) is not None:
             raise ValueError("Risk feedback is pending: send it to the planner, replan, and reassess before approval")
         if not selected or selected.get("disposition") != "eligible" or selected.get("rank") != 1:
             raise ValueError("Only the current eligible rank-1 selected candidate can be approved")
-        if not selected_assessment or selected_assessment.get("disqualify_recommendation"):
+        if not selected_assessment:
+            raise ValueError("Selected candidate is missing risk review or has been disqualified")
+        # Independently enforce evidence integrity at the final decision
+        # boundary. Reconcile the handoff's required refs with the assessment
+        # rather than trusting a low confidence label or package readiness.
+        required_refs = set(selected.get("evidence_refs", [])) | set(selected.get("risk_refs", []))
+        resolved_refs = set(selected_assessment.get("resolved_evidence_refs", []))
+        unresolved_refs = set(selected_assessment.get("unresolved_evidence_refs", []))
+        unresolved_refs |= required_refs - resolved_refs
+        if unresolved_refs:
+            raise ValueError("Selected candidate has unresolved evidence references: " + ", ".join(sorted(unresolved_refs)))
+        if selected_assessment.get("disqualify_recommendation"):
             raise ValueError("Selected candidate is missing risk review or has been disqualified")
         if selected_assessment.get("risk_level") == "CRITICAL":
             raise ValueError("Critical risk remains unresolved; approval is blocked")
-        if (selected_assessment["unresolved_evidence_refs"] or handoff.get("abstention") or
-                sum(c.get("rank") == 1 for c in handoff["candidates"]) != 1):
+        if (selected_assessment.get("unresolved_evidence_refs")
+                or handoff.get("abstention")
+                or sum(c.get("rank") == 1 for c in handoff.get("candidates", [])) != 1):
             raise ValueError("A single evidence-backed recommendation is required")
         validation_plan = build_validation_plan(handoff, selected, confirmed=confirmed)
         if validation_plan.get("required_before_approval") or validation_plan.get("blockers"):
             raise ValueError("Validation blockers remain unresolved; complete validation requirements before approval")
     decision = {"decision_id": "decision-" + _digest({"binding": binding, "action": action, "reviewer": reviewer,
                                                          "comments": comments, "at": datetime.now(timezone.utc).isoformat()})[:24],
-                "evidence_refs": list(handoff["evidence_refs"]), "confirmed_preconditions": list(confirmed),
+                "evidence_refs": list(handoff.get("evidence_refs", [])),
+                "confirmed_preconditions": list(confirmed),
                 "binding": binding, "action": action, "reviewer": reviewer.strip(),
                 "comments": comments, "decided_at": datetime.now(timezone.utc).isoformat(),
                 "execution_authorized": False, "remediation_executed": False,
