@@ -1,7 +1,7 @@
 """Hash-bound human decision recording. Decisions never call an executor."""
 from __future__ import annotations
 import hashlib, json, os
-from level2.risk.risk_analyzer import build_risk_feedback
+from level2.risk.risk_analyzer import build_risk_feedback, handoff_digest
 from level2.approval.validation_planner import build_validation_plan
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,6 +19,8 @@ def review_binding(handoff: dict, assessment_bundle: dict) -> dict:
     for key in ("incident_id", "investigation_id", "recommendation_id", "snapshot_id", "revision"):
         if assessment_bundle.get(key) != handoff.get(key):
             raise ValueError("Risk assessment does not match the latest handoff")
+    if assessment_bundle.get("handoff_digest") != handoff_digest(handoff):
+        raise ValueError("Risk assessment does not match the recommendation content")
     return {"incident_id": handoff["incident_id"], "investigation_id": handoff["investigation_id"],
             "recommendation_id": handoff["recommendation_id"], "snapshot_id": handoff["snapshot_id"],
             "revision": handoff["revision"], "selected_id": handoff["selected_id"],
@@ -27,7 +29,7 @@ def review_binding(handoff: dict, assessment_bundle: dict) -> dict:
 
 
 def record_decision(handoff: dict, assessment_bundle: dict, *, action: str, reviewer: str,
-                    comments: str = "", ledger_path: str | None = None) -> dict:
+                    comments: str = "", ledger_path: str | None = None, confirmed=()) -> dict:
     if action not in ACTIONS:
         raise ValueError("action must be approve, reject, or request_investigation")
     if not isinstance(reviewer, str) or not reviewer.strip():
@@ -35,6 +37,8 @@ def record_decision(handoff: dict, assessment_bundle: dict, *, action: str, revi
     binding = review_binding(handoff, assessment_bundle)
     selected = next((c for c in handoff.get("candidates", []) if c["id"] == handoff.get("selected_id")), None)
     selected_assessment = next((a for a in assessment_bundle.get("assessments", []) if a["candidate_id"] == handoff.get("selected_id")), None)
+    if confirmed and (action != "approve" or not selected or list(confirmed) != list(selected.get("preconditions", []))):
+        raise ValueError("Confirm only the exact preconditions for this selection")
     if action == "approve":
         if build_risk_feedback(handoff, assessment_bundle) is not None:
             raise ValueError("Risk feedback is pending: send it to the planner, replan, and reassess before approval")
@@ -55,11 +59,13 @@ def record_decision(handoff: dict, assessment_bundle: dict, *, action: str, revi
             raise ValueError("Selected candidate is missing risk review or has been disqualified")
         if selected_assessment.get("risk_level") == "CRITICAL":
             raise ValueError("Critical risk remains unresolved; approval is blocked")
-        validation_plan = build_validation_plan(handoff, selected)
+        validation_plan = build_validation_plan(handoff, selected, confirmed=confirmed)
         if validation_plan.get("required_before_approval") or validation_plan.get("blockers"):
             raise ValueError("Validation blockers remain unresolved; complete validation requirements before approval")
     decision = {"decision_id": "decision-" + _digest({"binding": binding, "action": action, "reviewer": reviewer,
                                                          "comments": comments, "at": datetime.now(timezone.utc).isoformat()})[:24],
+                "evidence_refs": list(handoff.get("evidence_refs", [])),
+                "confirmed_preconditions": list(confirmed),
                 "binding": binding, "action": action, "reviewer": reviewer.strip(),
                 "comments": comments, "decided_at": datetime.now(timezone.utc).isoformat(),
                 "execution_authorized": False, "remediation_executed": False,
@@ -80,6 +86,7 @@ def record_decision(handoff: dict, assessment_bundle: dict, *, action: str, revi
 def verify_decision_current(decision: dict, handoff: dict, assessment_bundle: dict) -> bool:
     """Reject decisions made against any stale handoff or assessment revision."""
     try:
-        return decision.get("binding") == review_binding(handoff, assessment_bundle)
+        return (decision.get("current", True) is True
+                and decision.get("binding") == review_binding(handoff, assessment_bundle))
     except (KeyError, ValueError, TypeError):
         return False

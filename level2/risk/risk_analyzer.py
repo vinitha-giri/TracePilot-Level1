@@ -189,6 +189,16 @@ def assess_candidate(handoff: dict, candidate: dict, *, evidence_catalog: dict[s
     return assessment
 
 
+def handoff_digest(handoff: dict) -> str:
+    """Bind an assessment to the complete recommendation, not only its revision label.
+
+    Usage counters are excluded because they do not alter the recommendation,
+    evidence, risk or proposed actions.
+    """
+    payload = {key: value for key, value in handoff.items() if key != "usage"}
+    return hashlib.sha256(_canonical(payload)).hexdigest()
+
+
 def assess_recommendations(handoff: dict, *, evidence_catalog: dict[str, Any] | None = None) -> dict:
     """Return an independent assessment for every candidate in a handoff."""
     if handoff.get("schema_version") != "1.0" or handoff.get("executed") is not False:
@@ -197,6 +207,7 @@ def assess_recommendations(handoff: dict, *, evidence_catalog: dict[str, Any] | 
     return {"assessment_version": "risk-assessment/1.0", "incident_id": handoff["incident_id"],
             "investigation_id": handoff["investigation_id"], "recommendation_id": handoff["recommendation_id"],
             "snapshot_id": handoff["snapshot_id"], "revision": handoff["revision"],
+            "handoff_digest": handoff_digest(handoff),
             "assessments": results, "read_only": True, "writes_performed": False}
 
 
@@ -206,9 +217,10 @@ def build_risk_feedback(handoff: dict, assessment_bundle: dict) -> dict | None:
     Feedback is advisory and must be submitted to the planner by the trusted
     integration layer. It never mutates the handoff or stores approval state.
     """
-    if (assessment_bundle.get("snapshot_id") != handoff.get("snapshot_id") or
+    if (assessment_bundle.get("handoff_digest") != handoff_digest(handoff) or
+        assessment_bundle.get("snapshot_id") != handoff.get("snapshot_id") or
         assessment_bundle.get("revision") != handoff.get("revision")):
-        raise ValueError("Stale risk assessment: snapshot/revision mismatch")
+        raise ValueError("Stale risk assessment: handoff content/snapshot/revision mismatch")
     # The planner's latest handoff records the feedback it already consumed.
     # Do not resend that same restriction on every downstream review pass.
     if handoff.get("risk_feedback") is not None:
