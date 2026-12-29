@@ -37,7 +37,33 @@ for(const item of P.candidates){const c=item.recommendation,r=item.risk_assessme
 const preconditions=(P.selected_candidate?.recommendation?.preconditions)||[];
 if(preconditions.length){add(el('preconditions'),'h3','Human precondition confirmation');add(el('preconditions'),'p','Confirm each statement only after independently checking it. These confirmations are recorded in the decision draft; TracePilot does not perform the checks.','muted small');preconditions.forEach((item,i)=>{const row=add(el('preconditions'),'label','', 'small');row.style.display='block';row.style.margin='8px 0';const input=document.createElement('input');input.type='checkbox';input.id=`precondition-${i}`;input.style.width='auto';input.style.marginRight='8px';row.appendChild(input);row.appendChild(document.createTextNode(item));});}
 let decision=null;
-function choose(action){const reviewer=el('reviewer').value.trim();if(!reviewer){el('status').textContent='Enter reviewer identity first.';return;}if(action==='approve'&&!P.human_review.approval_ready&&!P.human_review.can_confirm){el('status').textContent='Approval is blocked. Check the independent risk assessment and validation requirements.';return;}if(action==='approve'&&!P.selected_candidate){el('status').textContent='Cannot approve: no selected candidate.';return;}if(action==='approve'&&(P.selected_candidate.recommendation.disposition!=='eligible'||P.selected_candidate.recommendation.rank!==1)){el('status').textContent='Cannot approve: selected candidate is not eligible rank 1.';return;}if(action==='approve'&&P.selected_candidate.risk_assessment.disqualify_recommendation){el('status').textContent='Cannot approve: independent risk review disqualified this candidate.';return;}const confirmed=preconditions.filter((item,i)=>el(`precondition-${i}`)?.checked);if(action==='approve'&&confirmed.length!==preconditions.length){el('status').textContent='Confirm every listed precondition after independent verification, or do not approve.';return;}const assessmentVersion=P.assessment_version||'risk-assessment/1.0';const binding={...b,selected_id:P.recommendation_state.selected_id,assessment_version:assessmentVersion,assessment_digest:P.assessment_digest};decision={package_version:P.package_version,binding,selected_id:P.recommendation_state.selected_id,evidence_refs:P.incident.evidence_refs||[],confirmed_preconditions:action==='approve'?confirmed:[],assessment_version:assessmentVersion,assessment_digest:P.assessment_digest,action,reviewer,comments:el('comments').value,decided_at:new Date().toISOString(),decision_status:'DRAFT_NOT_VERIFIED',execution_authorized:false,remediation_executed:false,writes_performed:false};el('status').textContent=`Decision draft generated locally: ${action}. It has not been verified or recorded by the Python approval workflow. No remediation was executed.`;el('download').disabled=false;}
+function choose(action){
+ const reviewer=el('reviewer').value.trim();
+ if(!reviewer){el('status').textContent='Enter reviewer identity first.';return;}
+ if(action==='approve'&&!P.human_review.approval_ready&&!P.human_review.can_confirm){
+  el('status').textContent='Approval is blocked. Check the independent risk assessment and validation requirements.';return;
+ }
+ if(action==='approve'&&!P.selected_candidate){el('status').textContent='Cannot approve: no selected candidate.';return;}
+ if(action==='approve'&&(P.selected_candidate.recommendation.disposition!=='eligible'||P.selected_candidate.recommendation.rank!==1)){
+  el('status').textContent='Cannot approve: selected candidate is not eligible rank 1.';return;
+ }
+ if(action==='approve'&&P.selected_candidate.risk_assessment.disqualify_recommendation){
+  el('status').textContent='Cannot approve: independent risk review disqualified this candidate.';return;
+ }
+ if(action==='approve'&&(P.recommendation_state.abstention||P.candidates.filter(x=>x.recommendation.rank===1).length!==1)){
+  el('status').textContent='Cannot approve: exactly one evidence-backed rank-1 recommendation is required.';return;
+ }
+ const confirmed=preconditions.filter((item,i)=>el(`precondition-${i}`)?.checked);
+ if(action==='approve'&&confirmed.length!==preconditions.length){
+  el('status').textContent='Confirm every listed precondition after independent verification, or do not approve.';return;
+ }
+ const assessmentVersion=P.assessment_version||'risk-assessment/1.0';
+ // P.binding includes handoff_digest; the backend compares this complete binding.
+ const binding={...b,selected_id:P.recommendation_state.selected_id,assessment_version:assessmentVersion,assessment_digest:P.assessment_digest};
+ decision={package_version:P.package_version,binding,selected_id:P.recommendation_state.selected_id,evidence_refs:P.incident.evidence_refs||[],confirmed_preconditions:action==='approve'?confirmed:[],assessment_version:assessmentVersion,assessment_digest:P.assessment_digest,action,reviewer,comments:el('comments').value,decided_at:new Date().toISOString(),decision_status:'DRAFT_NOT_VERIFIED',execution_authorized:false,remediation_executed:false,writes_performed:false};
+ el('status').textContent=`Decision draft generated locally: ${action}. It has not been verified or recorded by the Python approval workflow. No remediation was executed.`;
+ el('download').disabled=false;
+}
 el('approve').onclick=()=>choose('approve');el('reject').onclick=()=>choose('reject');el('request').onclick=()=>choose('request_investigation');
 el('download').onclick=()=>{if(!decision)return;const blob=new Blob([JSON.stringify(decision,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${b.incident_id}-human-decision.json`;a.click();URL.revokeObjectURL(a.href);};
 </script></body></html>'''.replace("__PACKAGE__", data)

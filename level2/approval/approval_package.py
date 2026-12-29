@@ -37,11 +37,15 @@ def build_package(handoff: dict, risk_bundle: dict, *, evidence_catalog: dict[st
     validation_blockers = list(selected_validation["blockers"]) if selected_validation else ["No candidate is selected; the system abstains."]
     critical_risk_blocker = bool(selected_risk and selected_risk.get("risk_level") == "CRITICAL")
     disqualified_blocker = bool(selected_risk and selected_risk.get("disqualify_recommendation"))
+    # Reconcile every evidence reference required by the selected recommendation.
+    # A reference missing from the assessment's resolved set remains a blocker.
     evidence_blockers = []
     if selected and selected_risk:
-        required_refs = set(selected["recommendation"].get("evidence_refs", [])) | set(selected["recommendation"].get("risk_refs", []))
+        required_refs = (set(selected["recommendation"].get("evidence_refs", []))
+                         | set(selected["recommendation"].get("risk_refs", [])))
         resolved_refs = set(selected_risk.get("resolved_evidence_refs", []))
-        unresolved_refs = set(selected_risk.get("unresolved_evidence_refs", [])) | (required_refs - resolved_refs)
+        unresolved_refs = (set(selected_risk.get("unresolved_evidence_refs", []))
+                           | (required_refs - resolved_refs))
         if unresolved_refs:
             evidence_blockers.append(
                 "Selected recommendation has unresolved evidence references: "
@@ -51,8 +55,9 @@ def build_package(handoff: dict, risk_bundle: dict, *, evidence_catalog: dict[st
     eligible = bool(feedback is None and selected and not handoff.get("abstention")
                     and selected["recommendation"]["rank"] == 1
                     and sum(c.get("rank") == 1 for c in handoff["candidates"]) == 1
-                    and not selected_risk["unresolved_evidence_refs"]
-                    and not selected_validation["hard_blockers"]
+                    and selected_risk is not None and selected_validation is not None
+                    and not selected_risk.get("unresolved_evidence_refs", [])
+                    and not selected_validation.get("hard_blockers", [])
                     and not critical_risk_blocker and not disqualified_blocker)
     approval_ready = eligible and not validation_blockers
     if feedback is not None:
@@ -64,7 +69,10 @@ def build_package(handoff: dict, risk_bundle: dict, *, evidence_catalog: dict[st
     package = {
         "package_version": "tracepilot-approval/1.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "binding": {k: handoff[k] for k in ("incident_id", "investigation_id", "recommendation_id", "snapshot_id", "revision")},
+        "binding": {
+            **{k: handoff[k] for k in ("incident_id", "investigation_id", "recommendation_id", "snapshot_id", "revision")},
+            "handoff_digest": risk_bundle["handoff_digest"],
+        },
         "incident": {"summary": handoff["summary"], "domain": handoff["domain"], "severity": handoff["severity"],
                      "diagnosis_confidence": handoff["diagnosis_confidence"],
                      "verified_causes": handoff["verified_causes"], "contributors": handoff["contributors"],

@@ -1,5 +1,4 @@
-"""TracePilot Level 2 downstream review components.
+"""TracePilot Level 2 intelligence, independent risk assessment and human review.
 
-These modules consume advisory recommendation handoffs. They do not execute
-remediations or connect to systems under investigation.
+These modules exchange advisory handoffs and never execute remediations.
 """

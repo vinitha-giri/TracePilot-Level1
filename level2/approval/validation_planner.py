@@ -35,7 +35,10 @@ def build_validation_plan(handoff: dict, candidate: dict, *, confirmed=()) -> di
         blockers.append("The proposed change is unvalidated or unsupported; define a safe validation method before any operational change.")
     if validation.get("integrity") != "pass":
         blockers.append("Data integrity is not recorded as passing in the planner handoff.")
-    if validation.get("regressions") != 0 or validation.get("duplicates") not in (0, None) or validation.get("unintended") not in (0, None):
+    if (validation.get("regressions") != 0
+            or validation.get("duplicates") not in (0, None)
+            or validation.get("unintended") not in (0, None)):
+
         blockers.append("Regression checks are missing or an integrity regression was detected.")
     if method == "simulated" and (not validation.get("healthy_batches") or
                                   validation.get("duplicates") != 0 or validation.get("unintended") != 0):
