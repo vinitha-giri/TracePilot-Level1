@@ -40,7 +40,18 @@ def record_decision(handoff: dict, assessment_bundle: dict, *, action: str, revi
             raise ValueError("Risk feedback is pending: send it to the planner, replan, and reassess before approval")
         if not selected or selected.get("disposition") != "eligible" or selected.get("rank") != 1:
             raise ValueError("Only the current eligible rank-1 selected candidate can be approved")
-        if not selected_assessment or selected_assessment.get("disqualify_recommendation"):
+        if not selected_assessment:
+            raise ValueError("Selected candidate is missing risk review or has been disqualified")
+        # Independently enforce evidence integrity at the final decision
+        # boundary. Reconcile the handoff's required refs with the assessment
+        # rather than trusting a low confidence label or package readiness.
+        required_refs = set(selected.get("evidence_refs", [])) | set(selected.get("risk_refs", []))
+        resolved_refs = set(selected_assessment.get("resolved_evidence_refs", []))
+        unresolved_refs = set(selected_assessment.get("unresolved_evidence_refs", []))
+        unresolved_refs |= required_refs - resolved_refs
+        if unresolved_refs:
+            raise ValueError("Selected candidate has unresolved evidence references: " + ", ".join(sorted(unresolved_refs)))
+        if selected_assessment.get("disqualify_recommendation"):
             raise ValueError("Selected candidate is missing risk review or has been disqualified")
         if selected_assessment.get("risk_level") == "CRITICAL":
             raise ValueError("Critical risk remains unresolved; approval is blocked")

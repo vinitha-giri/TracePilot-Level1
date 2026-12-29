@@ -32,6 +32,21 @@ def build_package(handoff: dict, risk_bundle: dict, *, evidence_catalog: dict[st
     selected_validation = build_validation_plan(handoff, selected["recommendation"]) if selected else None
     selected_risk = selected["risk_assessment"] if selected else None
     validation_blockers = list(selected_validation["blockers"]) if selected_validation else ["No candidate is selected; the system abstains."]
+    # Reconcile every citation required by the selected handoff against the
+    # independently resolved references in the risk assessment. Do not rely
+    # only on a confidence score or a planner-provided rejection annotation.
+    evidence_blockers = []
+    if selected:
+        selected_candidate = selected["recommendation"]
+        required_refs = set(selected_candidate.get("evidence_refs", [])) | set(selected_candidate.get("risk_refs", []))
+        resolved_refs = set(selected_risk.get("resolved_evidence_refs", [])) if selected_risk else set()
+        unresolved_refs = (set(selected_risk.get("unresolved_evidence_refs", [])) if selected_risk else set())
+        unresolved_refs |= required_refs - resolved_refs
+        if unresolved_refs:
+            evidence_blockers.append(
+                "Selected recommendation has unresolved evidence references: " + ", ".join(sorted(unresolved_refs))
+            )
+    validation_blockers.extend(evidence_blockers)
     critical_risk_blocker = bool(selected_risk and selected_risk.get("risk_level") == "CRITICAL")
     disqualified_blocker = bool(selected_risk and selected_risk.get("disqualify_recommendation"))
     approval_ready = bool(feedback is None and selected is not None and not validation_blockers

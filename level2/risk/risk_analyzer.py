@@ -169,6 +169,10 @@ def assess_candidate(handoff: dict, candidate: dict, *, evidence_catalog: dict[s
     disqualify = (any(f["code"] in {"OBSERVED_REGRESSION", "INTEGRITY_FAILURE"} for f in factors)
                   or bool(hard_hazard_codes)
                   or bool(contradictions)
+                  # An unresolved citation is not merely low confidence: it
+                  # means the recommendation's claimed support cannot be
+                  # independently verified, so it must not enter approval.
+                  or bool(unresolved)
                   or (candidate.get("reversible") is False and level in {"HIGH", "CRITICAL"})
                   or level == "CRITICAL")
     assessment = {

@@ -139,6 +139,41 @@ class ApprovalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "disqualified"):
             record_decision(contradictory, risk, action="approve", reviewer="reviewer")
 
+    def test_unresolved_citation_blocks_risk_package_and_approval(self):
+        handoff = copy.deepcopy(HANDOFF)
+        handoff["risk_feedback"] = {"consumed": True}
+        candidate = handoff["candidates"][0]
+        candidate.update({"assumptions": [], "needed": [], "preconditions": [], "reversible": True})
+        candidate["evidence_refs"] = ["EV-001", "FAKE-EV-999"]
+        candidate["validation"].update({"method": "observed", "feasible": True,
+                                         "integrity": "pass", "regressions": 0})
+        risk = assess_recommendations(handoff, evidence_catalog=EVIDENCE)
+        assessment = risk["assessments"][0]
+        self.assertEqual(assessment["unresolved_evidence_refs"], ["FAKE-EV-999"])
+        self.assertTrue(assessment["disqualify_recommendation"])
+
+        package = build_package(handoff, risk, evidence_catalog=EVIDENCE)
+        self.assertFalse(package["human_review"]["approval_ready"])
+        self.assertTrue(any("FAKE-EV-999" in b for b in package["human_review"]["blockers"]))
+        self.assertIn("FAKE-EV-999", render_markdown(package))
+
+        with self.assertRaisesRegex(ValueError, "unresolved evidence references"):
+            record_decision(handoff, risk, action="approve", reviewer="reviewer")
+
+    def test_partially_resolved_citations_also_block_approval(self):
+        handoff = copy.deepcopy(HANDOFF)
+        handoff["risk_feedback"] = {"consumed": True}
+        candidate = handoff["candidates"][0]
+        candidate.update({"assumptions": [], "needed": [], "preconditions": [], "reversible": True})
+        candidate["risk_refs"] = ["EV-002", "FAKE-RISK-404"]
+        candidate["validation"].update({"method": "observed", "feasible": True,
+                                         "integrity": "pass", "regressions": 0})
+        risk = assess_recommendations(handoff, evidence_catalog=EVIDENCE)
+        package = build_package(handoff, risk, evidence_catalog=EVIDENCE)
+        self.assertFalse(package["human_review"]["approval_ready"])
+        with self.assertRaisesRegex(ValueError, "unresolved evidence references"):
+            record_decision(handoff, risk, action="approve", reviewer="reviewer")
+
     def test_package_rejects_stale_risk_assessment(self):
         stale = dict(self.risk, revision="c" * 64)
         with self.assertRaises(ValueError):
