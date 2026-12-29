@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "example-6",
+  "investigation_id": "sample-6",
+  "recommendation_id": "rec-6",
+  "snapshot_id": "600e3e57f966b0590eb9baed19ca1f628bc290e32290e90ed2b1cf705c61633c",
+  "executed": false,
+  "summary": "Unrecognized mechanism",
+  "domain": "Pipeline",
+  "severity": "medium",
+  "affected_components": [
+    "loader"
+  ],
+  "verified_causes": [],
+  "contributors": [],
+  "relationships": [],
+  "evidence_refs": [
+    "obs"
+  ],
+  "contradictions": [],
+  "diagnosis_confidence": "none",
+  "candidates": [],
+  "selected_id": null,
+  "abstention": "Unrecognized mechanism",
+  "recommendation_confidence": "none",
+  "uncertainty": [],
+  "missing": [
+    "Unrecognized mechanism"
+  ],
+  "withdrawn_refs": [],
+  "invalidated_ids": [],
+  "decisions": [
+    "Unrecognized mechanism"
+  ],
+  "risk_feedback": null,
+  "usage": {
+    "evidence_reads": 0,
+    "model_attempts": 0,
+    "tokens": 0,
+    "elapsed_ms": 0,
+    "cpu_ms": null,
+    "peak_bytes": null,
+    "external_calls": 0
+  },
+  "revision": "98c5d9520bfbb3d0fe674b0bcb43d84f39a453cfde6c2be1a0ce4b16c9804d61"
+}

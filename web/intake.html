@@ -125,7 +125,8 @@
     <div class="spread" id="intake-actions">
       <button id="intake-back">Back to source</button>
       <div class="line">
-        <button id="intake-markdown">Review package</button>
+        <button id="intake-review" class="primary">Review remediation</button>
+        <button id="intake-markdown">Diagnosis notes</button>
         <button id="intake-json">Export JSON</button>
       </div>
     </div>
@@ -336,6 +337,7 @@
 
   function renderReport(data){
     response=data
+    $('intake-review').dataset.reviewSource=data.review_source||'profile/'+data.result?.run_id
     const {alert:a,verdict,diagnosis,domain,severity,usage,evidence}=data.unified
     const recorded=data.result
     const theme=diagnosis.verified||noAlert()?'teal':'amber'

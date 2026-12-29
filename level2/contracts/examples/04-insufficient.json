@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "example-4",
+  "investigation_id": "sample-4",
+  "recommendation_id": "rec-4",
+  "snapshot_id": "501a72671e812b8f4dd1b82b79f0f74f8165d9a5191b89ffcc5bc1a1aa44cbbe",
+  "executed": false,
+  "summary": "Missing history",
+  "domain": "Pipeline",
+  "severity": "medium",
+  "affected_components": [
+    "loader"
+  ],
+  "verified_causes": [],
+  "contributors": [],
+  "relationships": [],
+  "evidence_refs": [
+    "obs"
+  ],
+  "contradictions": [],
+  "diagnosis_confidence": "none",
+  "candidates": [],
+  "selected_id": null,
+  "abstention": "Missing history",
+  "recommendation_confidence": "none",
+  "uncertainty": [],
+  "missing": [
+    "Missing history"
+  ],
+  "withdrawn_refs": [],
+  "invalidated_ids": [],
+  "decisions": [
+    "Missing history"
+  ],
+  "risk_feedback": null,
+  "usage": {
+    "evidence_reads": 0,
+    "model_attempts": 0,
+    "tokens": 0,
+    "elapsed_ms": 0,
+    "cpu_ms": null,
+    "peak_bytes": null,
+    "external_calls": 0
+  },
+  "revision": "db8d46ffda7d62fdae89ca48e87ce108adb742314e3c486af82276126f7f55b0"
+}

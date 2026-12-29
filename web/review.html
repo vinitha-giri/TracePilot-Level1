@@ -1,0 +1,420 @@
+<style>
+#review{padding-block:22px 42px}
+#review .rv-heading{margin-bottom:18px}
+#review h1{font-size:clamp(24px,2.1vw,33px)}
+#review h1+.pill{margin-left:2px}
+#review .rv-source{max-width:100%}
+#review .rv-source select{width:300px;max-width:100%;text-overflow:ellipsis}
+#review .rv-heading .eyebrow{margin-bottom:4px}
+#review .rv-summary{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;padding:17px 21px;gap:18px}
+#review .rv-summary p{margin-top:5px}
+#review .rv-flow{display:flex;gap:10px;align-items:center;justify-content:center}
+#review .rv-flow>span{background:#172331;padding:12px;border-radius:8px;border:1px solid #314359;flex:1;min-width:0}
+#review .rv-flow>span:first-child{background:#252320;border-color:#524333}
+#review .rv-flow b,#review .rv-flow small{display:block}
+#review .rv-flow .icon{color:var(--blue)}
+#review .rv-tabs{margin:9px 0 16px}
+#review .rv-tabs .navlinks{display:flex;gap:clamp(10px,2vw,32px)}
+#review .rv-tabs button{white-space:nowrap}
+#review .rv-cols{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(320px,1fr);align-items:start;gap:var(--gap)}
+#review .rv-row{display:grid;grid-template-columns:1.35fr 1.15fr .86fr .9fr 15px;align-items:center;gap:12px;padding:12px 20px;text-align:left;width:100%;min-width:0}
+#review button.rv-row{border:0;border-top:1px solid var(--fine);border-radius:0;background:transparent;font-weight:500}
+#review button.rv-row:hover{background:var(--raised)}
+#review button.rv-row[aria-pressed=true]{background:#13272a;box-shadow:inset 3px 0 0 var(--teal)}
+#review .rv-row small{display:block;font-weight:400;font-size:12px;margin-top:3px}
+#review .rv-row .pill{justify-self:start;font-size:11px}
+#review .rv-row .icon{width:15px;color:var(--muted)}
+#review .rv-label{color:var(--muted);font-size:12px;padding-block:10px}
+#review .rv-bar{display:block;height:5px;margin-top:6px;background:#2c3949;border-radius:6px;overflow:hidden}
+#review .rv-bar i{height:100%;display:block;background:var(--tone)}
+#review .rv-detail{border-top:1px solid var(--edge);background:#0f151d;padding:18px 20px;border-radius:0 0 12px 12px}
+#review .rv-detail p{font-size:13px;margin:8px 0}
+#review .rv-gate{border-top:2px solid var(--teal)}
+#review .rv-gate .pad{padding:18px 20px;display:grid;gap:13px}
+#review .rv-gate input[type=text]{display:block;width:100%;margin-top:6px;font-size:14px}
+#review .rv-gate input[type=checkbox]{min-height:17px;width:17px;height:17px;margin:2px 0 0;accent-color:var(--teal);flex:none}
+#review .rv-confirm{display:flex;gap:10px;color:var(--body);font-size:13px;align-items:flex-start;cursor:pointer}
+#review .rv-gate button{width:100%}
+#review .rv-decisions{display:grid;grid-template-columns:1.15fr 1fr;gap:9px}
+#review .rv-decisions button:last-child{grid-column:1/-1}
+#review .rv-decisions button:disabled{opacity:.5}
+#review .rv-foot{font-size:12px;color:var(--muted);text-align:center}
+#review .rv-stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}
+#review .rv-stats b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+#review .rv-stats+.rv-stats{margin-top:14px}
+#review .rv-facts{font:12px/1.6 var(--mono);color:var(--body);margin-block:8px}
+#review .rv-item{padding:14px 20px}
+#review .rv-item+.rv-item{border-top:1px solid var(--fine)}
+#review .rv-item p{margin-top:6px}
+#review .rv-item .rv-flow+.rv-flow{margin-top:10px}
+#review ol,#review ul{margin:9px 0 0;padding-left:19px;color:var(--body)}
+#review li+li{margin-top:7px}
+#review .rv-alert{border:1px solid #594631;background:#29231d;padding:12px 16px;color:var(--amber);border-radius:9px;margin-bottom:14px}
+#review .rv-tight{gap:10px}
+#review .rv-list{max-height:710px;overflow:auto}
+#review .rv-exports button{flex:1}
+#review .rv-footnote{margin-top:20px}
+#review .rv-caption{margin:6px 0 0;font-size:13px;color:var(--muted)}
+#review .rv-select{max-width:100%;margin-bottom:12px}
+#review .rv-report{font-size:13px}
+#review code{color:var(--blue)}
+#review-mode{margin-left:auto}
+.intro .action{flex-wrap:wrap}
+@media(max-width:1080px){
+ #review .rv-row{gap:7px;padding-inline:12px;grid-template-columns:1.25fr 1fr .84fr .97fr 12px}
+ #review .rv-cols{grid-template-columns:minmax(0,1fr) 300px}
+ #review .rv-row .pill{padding:4px}
+ #review .rv-gate .pad{padding:15px}
+}
+@media(max-width:900px){
+ #review .rv-cols,#review .rv-summary{grid-template-columns:minmax(0,1fr)}
+ #review .rv-summary{gap:12px}
+ #review .rv-tabs .navlinks{gap:0 17px}
+ #review-mode{margin-left:0}
+}
+@media(max-width:640px){
+ #review{padding-top:14px}
+ #review .rv-heading{gap:12px;margin-bottom:12px}
+ #review .rv-source,#review .rv-source select{width:100%}
+ #review .rv-tabs button{font-size:12px;min-height:39px}
+ #review .rv-tabs button .icon{display:none}
+ #review .rv-tabs .navlinks{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 9px}
+ #review .rv-summary,#review .rv-detail,#review .rv-item{padding:14px}
+ #review .rv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px 12px;padding:12px 14px}
+ #review .rv-row .rv-result{grid-column:1}
+ #review .rv-row .rv-effect{grid-column:2/4;grid-row:1}
+ #review .rv-row .rv-outcome{grid-column:2;grid-row:2}
+ #review .rv-row .rv-more{grid-column:3;grid-row:2}
+ #review .rv-row small{font-size:11px}
+ #review .rv-label{display:none}
+ #review .rv-tabs{margin-bottom:12px}
+ #review .rv-flow>span{padding:9px;font-size:13px}
+ #review .rv-flow{gap:6px}
+ .intro .action [data-review-source]{flex:1 1 100%}
+ #intake-actions .line{flex-wrap:wrap}
+}
+</style>
+<section id="review" hidden aria-label="Remediation review">
+  <div id="rv-message" role="status" aria-live="polite"></div>
+  <div id="rv-body"></div>
+</section>
+<script>
+;(()=>{
+  const panel=$('review'), gallery=__GALLERY_KEYS__
+  $('intake').after(panel)
+  let snapshot=null, next=null, activeKey='example/joint', section='Compare', focusId=null, busy=false
+  let generation=0
+  const post=async body=>{
+    const res=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json','X-TracePilot':'investigate'},
+      cache:'no-store',redirect:'error',body:JSON.stringify(body)})
+    const data=await res.json()
+    if(!res.ok)throw Error(data.error||'Unable to load the investigation.')
+    return data
+  }
+  const status=(s,err=false)=>put('rv-message',s?html`<div class="${err?'rv-alert':'muted'}">${s}
+    ${err?html`<button class="link" data-rv="reload">Reload latest review</button>`:''}</div>`:'')
+  const list=items=>items.length?html`<ul>${items.map(s=>html`<li>${s}</li>`)}</ul>`:''
+  const label=s=>nice((s||'').toLowerCase())
+  const card=(title,glyph,body,badge='')=>html`<section class="panel">${heading(glyph,title,badge)}${body}</section>`
+  const stats=rows=>html`<div class="rv-stats">${rows.map(([name,value,tone])=>html`<div><small>${name}</small>
+    <b class="tint ${tone||''}">${value??'Unknown'}</b></div>`)}</div>`
+  const strategy=c=>({combined:'Combined repair',restore_filter:'Restore filter',historical_input:'Historical input',
+    normalize:'Normalize input',extend_filter:'Extend filter'}[c.strategy]||nice(c.strategy))
+  const riskTone=r=>r==='CRITICAL'?'red':r==='HIGH'?'amber':'blue'
+  const tone=v=>v==='pass'?'teal':v==='fail'?'red':'neutral'
+  const menu=[['Compare','rank'],['Risk & impact','map'],['Plan','check'],['Evidence','layers'],['Activity','timeline']]
+  const nav=(name,text)=>html`<button class="link" data-rv-tab="${name}">${text}${icon('arrow')}</button>`
+  const flow=e=>html`<div class="rv-flow"><span><small>Upstream</small><b>${e.source}</b></span>
+    ${icon('arrow')}<span><small>Downstream</small><b>${e.target}</b></span></div>`
+  function sourcePicker(){
+    const choices=snapshot.recent.filter(e=>!e.key.startsWith('example/'))
+    return html`<div class="select rv-source">${icon('layers')}<select id="rv-source" aria-label="Review investigation">
+      ${choices.length?html`<optgroup label="This session">${choices.map(e=>html`<option value="${e.key}">${e.title} · ${e.key.slice(-5)}</option>`)}</optgroup>`:''}
+      <optgroup label="Synthetic review examples">${Object.entries(snapshot.examples).map(([key,title])=>html`<option value="example/${key}">${title}</option>`)}</optgroup>
+    </select>${icon('down')}</div>`
+  }
+  function header(p){
+    const a=p.incident,r=p.human_review,causes=[...a.verified_causes,...a.contributors], edge=a.relationships[0]
+    const flagged=p.decisions.some(d=>d.startsWith('Flagged'))
+    return html`<div class="spread rv-heading"><div>
+      <div class="eyebrow">Review &nbsp; / &nbsp; ${p.origin} &nbsp; / &nbsp; Revision ${p.review_number}</div>
+      <div class="line"><h1>${p.title}</h1>${pill(r.decision_at?label(r.status):p.selected_candidate?'Review required':'Abstained',r.status==='APPROVED'?'teal':r.status==='REJECTED'?'red':'amber')}</div>
+    </div>${sourcePicker()}</div>
+    ${flagged?html`<div class="rv-alert">Instruction-like evidence detected. Free text was excluded from decisions.</div>`:''}
+    ${p.withdrawn_refs.length?html`<div class="rv-alert spread">Evidence withdrawn · ${p.withdrawn_refs.join(', ')}
+      <button class="link" data-rv="restore">Restore and reassess</button></div>`:''}
+    <div class="panel rv-summary"><div>
+      <div class="line">${pill(a.domain,'blue')}<small>${nice(a.severity)} severity · ${nice(a.diagnosis_confidence)} diagnosis confidence</small></div>
+      <p>${a.summary}</p>
+      ${a.domain==='Generic'&&p.signal.observed!=null?html`<p>Observed ${p.signal.observed} · Threshold ${p.signal.threshold} · ${p.signal.target}</p>`:''}
+      <p><strong>${a.verified_causes.length?'Verified cause':causes.length?'Contributors':'Finding'}</strong> &nbsp;${causes.length?uniq(causes.map(c=>nice(c.mechanism))).join(' + '):p.recommendation_state.abstention}</p>
+    </div>${edge?flow(edge):html`<div><span class="eyebrow">Affected components</span><p>${a.affected_components.join(' · ')}</p>
+      <small>No further downstream path verified</small></div>`}</div>
+    <nav class="tabs rv-tabs" aria-label="Review sections"><div class="navlinks">${menu.map(([name,glyph])=>html`<button data-rv-tab="${name}">${icon(glyph)}${name}</button>`)}</div></nav>`
+  }
+  function current(p){return p.candidates.find(i=>i.recommendation.id===focusId)||p.selected_candidate||p.candidates[0]}
+  function compare(p,item){
+    if(!item)return gaps(p)
+    const c=item.recommendation, v=c.validation, q=p.measurements.queue
+    const pool=Object.keys(q).length>0
+    const max=Math.max(1,...p.candidates.map(i=>pool?q[i.recommendation.id]?.baseline.timeouts||0:i.recommendation.validation.predicted_rows||0))
+    const rows=[...p.candidates].sort((a,b)=>(a.recommendation.rank??99)-(b.recommendation.rank??99))
+    const body=html`<div class="rv-row rv-label"><span>Intervention</span><span>${pool?'Timeouts':'Predicted output'}</span><span>Integrity</span><span>Disposition</span></div>
+      ${rows.map(({recommendation:x})=>{
+        const check=x.validation, winner=x.id===p.recommendation_state.selected_id, sim=q[x.id]
+        const after=pool?sim?.intervention.timeouts:check.predicted_rows
+        const before=pool?sim?.baseline.timeouts:check.observed_rows
+        const color=x.disposition==='rejected'?'red':winner?'teal':'blue'
+        return html`<button class="rv-row" data-candidate="${x.id}" aria-pressed="${x.id===c.id}">
+          <span>${strategy(x)}<small>${nice(check.method)}</small></span>
+          <span class="rv-effect">${after==null?'Unmeasured':html`${before??'—'} → ${after} ${pool?'timeouts':'rows'}
+            <span class="rv-bar ${color}"><i style="width:${100*after/max}%"></i></span>`}</span>
+          <span class="rv-result tint ${tone(check.integrity)}">${nice(check.integrity)}<small>${check.healthy_batches?check.regressions+(check.regressions===1?' regression':' regressions'):'No healthy replay'}</small></span>
+          <span class="rv-outcome">${pill(winner?'Selected':nice(x.disposition),color)}</span>
+          <span class="rv-more">${icon('right')}</span></button>`
+      })}
+      <div class="rv-detail"><div class="spread"><h3>${strategy(c)} · ${c.target}</h3>${pill(label(item.risk_assessment.risk_level)+' risk',riskTone(item.risk_assessment.risk_level))}</div>
+        <p>${c.change.split('. Use the rule from ')[0].replace(/\.$/,'')}.</p><p>${c.rationale}</p>
+        ${q[c.id]?html`<p>${c.expected_effect}</p>`:''}
+        ${v.predicted_rows!=null?stats([['Recovered',v.recovered_rows??'Unverified'],['Unintended',v.unintended??'Unknown',v.unintended?'red':''],['Duplicates',v.duplicates],['Healthy batches',v.healthy_batches]]):''}
+        ${nav('Plan','Validation and rollback')}
+      </div>`
+    return html`${card('Intervention comparison','rank',body,pill(pool?'Queue simulation':rows.some(i=>i.recommendation.validation.predicted_rows!=null)?'Counterfactual':'Unvalidated','blue','flask'))}
+      ${pool?queueCard(q):''}${gaps(p)}`
+  }
+  function queueCard(q){
+    const baseline=Object.values(q)[0].baseline
+    return card('Database checkout simulation','db',html`<div class="rv-item"><p>Observed ${baseline.timeouts} checkout expirations at ${baseline.capacity} leases. Alternative results are simulated.</p></div>
+      ${Object.values(q).map(({intervention:i})=>html`<div class="rv-item">${stats([['Leases',i.capacity],['Timeouts',i.timeouts],['Mean wait',i.mean_wait_ms+' ms'],['Completed',i.throughput_per_s+'/s']])}</div>`)}
+      <div class="rv-item"><small>Write success, database contention and transaction integrity remain unverified.</small></div>`)
+  }
+  function gaps(p){
+    const a=p.incident,notes=uniq([...a.contradictions,...a.missing,...a.uncertainty])
+    return card('Evidence gaps & limitations','search',html`<div class="rv-item">
+      ${list(notes.length?notes:p.limitations.slice(1,3))}${nav('Evidence','Inspect retained evidence')}</div>`)
+  }
+  function choose(p,item){
+    if(!item)return ''
+    return html`<label class="select rv-select">${icon('layers')}<select id="rv-focus" aria-label="Inspect intervention">
+      ${p.candidates.map(({recommendation:c})=>html`<option value="${c.id}">${strategy(c)} · ${nice(c.disposition)}</option>`)}
+    </select>${icon('down')}</label>`
+  }
+  function risks(p,item){
+    if(!item)return gaps(p)
+    const a=item.risk_assessment,d=item.downstream_impact
+    return html`${card('Independent risk assessment','read',html`<div class="rv-item">${choose(p,item)}
+      ${stats([['Risk',label(a.risk_level),riskTone(a.risk_level)],['Score',a.risk_score],['Confidence',label(a.confidence)],['Unresolved refs',a.unresolved_evidence_refs.length]])}</div>
+      ${a.factors.map(f=>html`<div class="rv-item"><div class="line">${pill(label(f.level),riskTone(f.level))}${label(f.code)}</div><p>${f.reason}</p></div>`)}
+      <div class="rv-item">${list(a.limitations)}</div>`)}
+      ${card('Downstream impact','map',html`<div class="rv-item">${d.edges_used.map(e=>html`${flow(e)}<p class="rv-caption">${nice(e.relation)} · ${e.evidence_refs.join(', ')}</p>`)}
+      ${list(d.unresolved)}<p class="rv-caption">Only evidenced dependencies are traced. Other consumers may be affected.</p></div>`,pill(label(d.status),'blue'))}`
+  }
+  function plan(p,item){
+    if(!item)return gaps(p)
+    const c=item.recommendation,v=c.validation,roll=item.rollback_plan,validation=item.validation_plan
+    return html`${card('Operational validation','check',html`<div class="rv-item">${choose(p,item)}
+      <h3>${c.change}</h3><p>${c.justification}</p>
+      <p>Validation method · ${nice(v.method)} · Integrity ${v.integrity}</p>
+      ${list([...validation.blockers,...c.assumptions,...c.limitations,...v.remaining])}</div>
+      ${validation.steps.map(s=>html`<div class="rv-item"><h3>${s.step}. ${s.check}</h3><p>${s.success_criteria}</p><small>${s.execution}</small></div>`)}`)}
+      ${card('Rollback plan','restart',html`<div class="rv-item"><p>${roll.summary}</p>${list(roll.prerequisites)}</div>
+        <div class="rv-item"><h3>Stop conditions</h3>${list(roll.suggested_triggers)}</div>
+        <div class="rv-item"><h3>Owner recovery procedure</h3><ol>${roll.recovery_steps.map(s=>html`<li>${s}</li>`)}</ol>${list(roll.limitations)}</div>`,pill(label(roll.status),'amber'))}`
+  }
+  function evidence(p,item){
+    const refs=new Set(item?.recommendation.evidence_refs||[])
+    const rows=Object.entries(p.evidence_catalog).sort(([i,a],[j,b])=>Number(refs.has(j))-Number(refs.has(i))||String(a.at).localeCompare(String(b.at)))
+    const facts=row=>Object.entries(row.facts).map(([name,v])=>nice(name)+' '+(typeof v==='object'?JSON.stringify(v):v)).join(' · ')
+    const hypotheses=p.diagnosis.hypotheses
+    return html`${hypotheses.length?card('Diagnostic hypotheses','search',html`<div class="rv-item line">
+      ${hypotheses.map(h=>html`<span class="pill ${['supported','VERIFIED'].includes(h.assessment)?'teal':'neutral'}">${nice(h.hypothesis_id)} · ${label(h.assessment)}</span>`)}
+    </div>`):''}${card('Retained observations','layers',html`<div class="rv-item">${choose(p,item)}
+      ${(p.diagnosis.episodes||[]).map(e=>html`<p><strong>${nice(e.role)}</strong> · ${time(e.at)} UTC · ${e.component} · ${e.causes.map(nice).join(' + ')}</p>`)}
+      <p>Supporting records appear first. Withdrawing evidence reruns verification and invalidates any current decision.</p></div>
+      <div class="rv-list">${rows.map(([id,e])=>html`<div class="rv-item">
+        <div class="spread"><div class="line">${pill(e.kind,e.kind==='Synthetic'?'amber':'blue')}<strong>${nice(e.source)} · ${e.component}</strong></div>
+          <small>${e.at||'Supplement'}</small></div>
+        <div class="rv-facts">${facts(e)}</div>
+        <div class="spread"><small>${refs.has(id)?'Cited · ':''}${id}</small>
+          ${id==='alert'?'':html`<button class="link" data-remove-ref="${id}">${icon('remove')}Withdraw</button>`}</div></div>`)}</div>`,pill(rows.length+' retained','neutral'))}
+      ${gaps(p)}`
+  }
+  function historical(){
+    const {model,runs,comparison:{C,D}}=__HISTORICAL__
+    const usage=runs.compare.token_coverage
+    return card('Recorded Gemini comparison','flask',html`<div class="rv-item">
+      <p>Historical Phase 4C test · ${model} · ${D.incidents} synthetic incidents before independent risk review</p>
+      <p>Offline and assisted planning matched on the measured outcomes. This run showed no accuracy gain.</p>
+      ${stats([['Supported',D.supported_accuracy.join('/')],['Unsafe',D.unsafe_per_selection.join('/')],['Abstentions',D.appropriate_abstention.join('/')],['Citations',D.citation_resolution.join('/')]])}
+      <p>${D.provider_attempts} attempts · ${runs.compare.status.structured} structured responses · ${runs.compare.status.http_503} HTTP 503</p>
+      <p>${D.outcomes.assisted} fully assisted · ${D.outcomes.partial} partially assisted · ${D.outcomes.fallback} fallback · ${D.model_discoveries} new discoveries · ${D.model_reads} model-selected reads</p>
+      <p>${num(usage.total.known)} known tokens (${num(usage.input.known)} input + ${num(usage.output.known)} output). Usage for the failed attempt and separate thinking counts are unknown.</p>
+      <p class="rv-caption">Median elapsed time · ${num(C.median_ms)} ms offline · ${num(D.median_ms)} ms assisted. No model requests are made by this view.</p>
+    </div>`,pill('Historical','blue'))
+  }
+  function activity(p){
+    const u=p.planning_usage,l=p.investigation_usage,w=p.review_usage
+    const count=m=>m==null?'Unknown':num(m)
+    return html`${card('Decision history','timeline',html`<div class="rv-item">
+      ${p.history.length?'':'No reviewer decision recorded.'}
+      <p class="rv-caption">Local session only · Export a package to keep this record.</p></div>
+      ${[...p.history].reverse().map(h=>html`<div class="rv-item">
+        <div class="spread"><h3>${nice(h.action)} · ${h.reviewer}</h3>${pill(h.current?'Current':'Invalidated',h.current?'blue':'amber')}</div>
+        <p>Revision ${h.review_number} · ${h.decided_at}</p>
+        <p>${h.reason||'Advisory decision. No execution authorized.'}</p>${list(h.confirmed_preconditions)}
+        <details><summary>Binding and citations</summary><p>${h.binding.revision}</p><p>${h.evidence_refs.join(', ')}</p></details></div>`)}`)}
+      ${card('Model & tool usage','pulse',html`<div class="rv-item">
+        <h3>Review · Offline</h3><p class="rv-caption">Planning, validation and risk review</p>
+        ${stats([['Provider calls',u.external_calls],['Tokens',count(u.tokens)],['Extra reads',u.evidence_reads],['Provider cost','$0']])}
+        ${stats([['Review time',w.elapsed_ms+' ms'],['Planning time',u.elapsed_ms+' ms'],['CPU time',w.cpu_ms+' ms'],['Peak memory','Unmeasured']])}
+        </div><div class="rv-item"><h3>Original investigation</h3>
+        ${Object.keys(l).length?html`<p>${nice(l.mode||'Recorded')} · ${l.requested_model||'No model selected'}</p>
+          ${stats([['Tool reads',count(l.tool_calls)],['Model attempts',count(l.provider_attempts??l.model_calls)],['Tokens',count(l.total_tokens)],['Est. USD',count(l.estimated_usd)]])}`:'Timing and usage were not recorded for this fixture.'}
+        </div>`)}
+      ${historical()}
+      ${card('Planner trace','layers',html`<div class="rv-item">${list(p.decisions)}</div>
+        <div class="rv-item"><h3>Limitations</h3>${list(p.limitations)}</div>`)}`
+  }
+  function gate(p){
+    const r=p.human_review, sel=p.selected_candidate, c=sel?.recommendation, a=sel?.risk_assessment
+    const can=r.can_confirm||r.approval_ready, support=c?.evidence_refs.map(id=>p.evidence_catalog[id]).find(e=>e?.source==='policy')
+    const values=support?.facts
+    return html`<section class="panel rv-gate">${heading('read','Human decision',pill('Advisory only','teal'))}
+      <div class="pad">
+        ${sel?html`<div><div class="eyebrow">Selected intervention</div><h2 style="margin-top:6px">${strategy(c)} · ${c.target}</h2>
+          <p class="rv-caption">${c.change.split('. ')[0].replace(/\.$/,'')}.</p></div>
+          <div class="spread">${pill(label(a.risk_level)+' risk',riskTone(a.risk_level))}<span class="meta">${nice(c.confidence)} action confidence</span></div>
+          ${nav('Risk & impact','Inspect independent assessment')}`:
+          html`<div><h3>No eligible recommendation</h3><p class="rv-caption">${p.recommendation_state.abstention}</p></div>`}
+        ${r.decision_at?html`<div><h2>${label(r.status)}</h2><p>${r.reviewer} · ${time(r.decision_at)} UTC</p>
+          <p>No operational change was made.</p>${nav('Activity','View decision record')}</div>`:html`
+          ${!can&&sel?list(r.blockers):''}
+          <label class="meta">Reviewer alias · 2–24 characters<input type="text" id="rv-reviewer" maxlength="24" autocomplete="off" placeholder="e.g. engineer-1"></label>
+          ${r.can_confirm?html`<div>
+            ${values?html`<small>${nice(values.field)} policy · ${values.permitted.join(', ')} · ${values.identities} row identities</small>`:''}
+            <label class="rv-confirm"><input type="checkbox" id="rv-confirm"><span>I checked the cited evidence and verified ${c.preconditions.map(s=>s.replace(/^Confirm /,'')).join(' ')}</span></label>
+            ${nav('Evidence','Check evidence')}</div>`:''}
+          <div class="rv-decisions">
+            <button class="primary" data-rv-decision="approve" disabled>${icon('check')}Approve</button>
+            <button data-rv-decision="reject" disabled>${icon('x')}Reject</button>
+            <button data-rv-decision="request_investigation" disabled>Request further investigation</button>
+          </div>`}
+        <div class="rv-foot">Decisions are recorded locally. Approval never executes a change.</div>
+      </div></section>
+      <section class="panel rv-item"><div class="spread"><h3>Approval package</h3><small>Revision ${p.review_number}</small></div>
+        <div class="line rv-exports" style="margin-top:12px"><button data-rv-export="json">${icon('code')}JSON</button><button data-rv-export="html">${icon('file')}HTML report</button></div>
+        <div class="spread">${nav('Activity','History and usage')}<small>${p.history.length} recorded</small></div>
+      </section>`
+  }
+  function renderTab(){
+    const p=snapshot.package,item=current(p)
+    for(const b of panel.querySelectorAll('.rv-tabs button')){
+      if(b.dataset.rvTab===section)b.setAttribute('aria-current','page')
+      else b.removeAttribute('aria-current')
+    }
+    put('rv-main',({Compare:compare,'Risk & impact':risks,Plan:plan,Evidence:evidence,Activity:activity})[section](p,item))
+    if($('rv-focus'))$('rv-focus').value=item.recommendation.id
+  }
+  function controls(){
+    const alias=$('rv-reviewer')?.value.trim()||'',r=snapshot.package.human_review
+    const valid=/^[A-Za-z][A-Za-z0-9_-]{1,23}$/.test(alias)
+    for(const b of panel.querySelectorAll('[data-rv-decision]')){
+      b.disabled=busy||!valid||(b.dataset.rvDecision==='approve'&&!(r.approval_ready||r.can_confirm&&$('rv-confirm')?.checked))
+    }
+  }
+  function render(){
+    const p=snapshot.package
+    put('rv-body',html`${header(p)}
+      <div class="rv-cols"><div class="stack" id="rv-main"></div><aside class="stack">${gate(p)}</aside></div>
+      <div class="spread rv-footnote meta"><span>Local session · Read-only investigation · No remediation executor</span>
+      <span>Review ${p.review_usage.elapsed_ms} ms · ${p.planning_usage.model_attempts} model attempts</span></div>`)
+    $('rv-source').value=activeKey
+    renderTab()
+    controls()
+  }
+  function download(data,type){
+    const blob=new Blob([type==='html'?data.html:JSON.stringify(data.package,null,2)],{type:type==='html'?'text/html':'application/json'})
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(blob)
+    a.download='tracepilot-review-'+data.package.binding.revision.slice(0,10)+'.'+type
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+  async function request(body,type){
+    if(busy)return
+    const gen=++generation
+    busy=true
+    status(body.op==='open'?'Reviewing frozen evidence…':'')
+    panel.setAttribute('aria-busy','true')
+    if(body.op==='open'){put('rv-body','');snapshot=null}
+    else controls()
+    try{
+      const data=await post(body)
+      if(gen!==generation)return
+      status('')
+      if(type){download(data,type);return}
+      snapshot=data
+      activeKey=data.key
+      focusId=null
+      section=body.op==='decide'?'Activity':'Compare'
+      render()
+      window.scrollTo(0,0)
+    }catch(err){
+      if(gen!==generation)return
+      status(err.message,true)
+      put('rv-body','')
+      snapshot=null
+      window.scrollTo(0,0)
+    }finally{
+      if(gen===generation){
+        busy=false
+        panel.removeAttribute('aria-busy')
+        if(snapshot)controls()
+      }
+    }
+  }
+  function openReview(key,hidden=''){
+    request({op:'open',key,hidden})
+  }
+  document.addEventListener('intake-mode',e=>{
+    panel.hidden=e.detail!=='review-mode'
+    generation++
+    busy=false
+    if(!panel.hidden)openReview(next?.key||activeKey,next?.hidden||'')
+    next=null
+  })
+  document.addEventListener('report-loaded',()=>{
+    const key=base.run_id?'manual/'+base.run_id:gallery[cases.indexOf(base)]
+    const action=document.querySelector('#intro .action')
+    if(!key||!action)return
+    action.insertAdjacentHTML('beforeend',html`<button data-review-source="${key}" data-hidden="${hidden}">${icon('read')}Review remediation</button>`.value)
+    if(hidden)post({op:'withdraw_source',key,hidden}).catch(()=>{
+      action.insertAdjacentHTML('afterend','<p role="alert">Review sync failed. Reopen the evidence before deciding.</p>')
+    })
+  })
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-review-source]')
+    if(b){next={key:b.dataset.reviewSource,hidden:b.dataset.hidden};$('review-mode').click()}
+  })
+  panel.addEventListener('input',()=>{if(snapshot)controls()})
+  panel.addEventListener('change',e=>{
+    if(e.target.id==='rv-source')openReview(e.target.value)
+    if(e.target.id==='rv-focus'){focusId=e.target.value;renderTab()}
+  })
+  panel.addEventListener('click',e=>{
+    const b=e.target.closest('button')
+    if(!b||b.disabled||busy)return
+    const d=b.dataset
+    if(d.rv==='reload')return openReview(activeKey)
+    if(!snapshot)return
+    if(d.rvTab){section=d.rvTab;renderTab();return}
+    if(d.candidate){focusId=d.candidate;renderTab();return}
+    const bound={key:snapshot.key,version:snapshot.version}
+    if(d.rvExport)return request({...bound,op:'export'},d.rvExport)
+    if(d.removeRef)return request({...bound,op:'withdraw',ref:d.removeRef})
+    if(d.rv==='restore')return request({...bound,op:'restore'})
+    if(d.rvDecision)return request({...bound,op:'decide',action:d.rvDecision,reviewer:$('rv-reviewer').value.trim(),
+      confirmed:d.rvDecision==='approve'&&$('rv-confirm')?.checked?snapshot.package.selected_candidate.recommendation.preconditions:[]})
+  })
+})()
+</script>

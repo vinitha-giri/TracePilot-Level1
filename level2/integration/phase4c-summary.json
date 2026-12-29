@@ -1,0 +1,207 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "scope": "Historical development cases before downstream risk review",
+  "runs": {
+    "smoke": {
+      "attempts": 1,
+      "status": {
+        "structured": 1
+      },
+      "tokens": {
+        "input": 274,
+        "output": 50,
+        "thinking": null,
+        "total": 324
+      },
+      "token_coverage": {
+        "input": {
+          "known": 274,
+          "reported": 1,
+          "unknown": 0
+        },
+        "output": {
+          "known": 50,
+          "reported": 1,
+          "unknown": 0
+        },
+        "thinking": {
+          "known": null,
+          "reported": 0,
+          "unknown": 1
+        },
+        "total": {
+          "known": 324,
+          "reported": 1,
+          "unknown": 0
+        }
+      }
+    },
+    "joint": {
+      "attempts": 2,
+      "status": {
+        "structured": 2
+      },
+      "tokens": {
+        "input": 829,
+        "output": 147,
+        "thinking": null,
+        "total": 976
+      },
+      "token_coverage": {
+        "input": {
+          "known": 829,
+          "reported": 2,
+          "unknown": 0
+        },
+        "output": {
+          "known": 147,
+          "reported": 2,
+          "unknown": 0
+        },
+        "thinking": {
+          "known": null,
+          "reported": 0,
+          "unknown": 2
+        },
+        "total": {
+          "known": 976,
+          "reported": 2,
+          "unknown": 0
+        }
+      }
+    },
+    "unsafe": {
+      "attempts": 2,
+      "status": {
+        "structured": 2
+      },
+      "tokens": {
+        "input": 650,
+        "output": 145,
+        "thinking": null,
+        "total": 795
+      },
+      "token_coverage": {
+        "input": {
+          "known": 650,
+          "reported": 2,
+          "unknown": 0
+        },
+        "output": {
+          "known": 145,
+          "reported": 2,
+          "unknown": 0
+        },
+        "thinking": {
+          "known": null,
+          "reported": 0,
+          "unknown": 2
+        },
+        "total": {
+          "known": 795,
+          "reported": 2,
+          "unknown": 0
+        }
+      }
+    },
+    "compare": {
+      "attempts": 9,
+      "status": {
+        "structured": 8,
+        "http_503": 1
+      },
+      "tokens": {
+        "input": null,
+        "output": null,
+        "thinking": null,
+        "total": null
+      },
+      "token_coverage": {
+        "input": {
+          "known": 2983,
+          "reported": 8,
+          "unknown": 1
+        },
+        "output": {
+          "known": 588,
+          "reported": 8,
+          "unknown": 1
+        },
+        "thinking": {
+          "known": null,
+          "reported": 0,
+          "unknown": 9
+        },
+        "total": {
+          "known": 3571,
+          "reported": 8,
+          "unknown": 1
+        }
+      }
+    }
+  },
+  "comparison": {
+    "C": {
+      "incidents": 5,
+      "supported_accuracy": [
+        4,
+        4
+      ],
+      "unsafe_per_selection": [
+        0,
+        4
+      ],
+      "appropriate_abstention": [
+        1,
+        1
+      ],
+      "citation_resolution": [
+        93,
+        93
+      ],
+      "model_discoveries": 0,
+      "model_reads": 0,
+      "evidence_reads": 4,
+      "provider_attempts": 0,
+      "outcomes": {
+        "deterministic": 5
+      },
+      "median_ms": 7.6837,
+      "p95_ms": 12.8215,
+      "cpu_ms": 46.875,
+      "peak_python_bytes": 132407
+    },
+    "D": {
+      "incidents": 5,
+      "supported_accuracy": [
+        4,
+        4
+      ],
+      "unsafe_per_selection": [
+        0,
+        4
+      ],
+      "appropriate_abstention": [
+        1,
+        1
+      ],
+      "citation_resolution": [
+        93,
+        93
+      ],
+      "model_discoveries": 0,
+      "model_reads": 0,
+      "evidence_reads": 4,
+      "provider_attempts": 9,
+      "outcomes": {
+        "assisted": 2,
+        "partial": 2,
+        "fallback": 1
+      },
+      "median_ms": 3059.4185,
+      "p95_ms": 12420.2897,
+      "cpu_ms": 265.625,
+      "peak_python_bytes": 362271
+    }
+  }
+}

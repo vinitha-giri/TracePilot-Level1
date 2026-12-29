@@ -82,6 +82,7 @@
     <button id="telemetry-mode" aria-label="External telemetry"><span class="long">External telemetry</span><span class="short">Telemetry</span></button>
     <button id="generic-mode" aria-label="Generic JSON"><span class="long">Generic JSON</span><span class="short">JSON</span></button>
     <button id="demo-mode" aria-label="Recorded demonstration"><span class="long">Recorded demonstration</span><span class="short">Gallery</span></button>
+    <button id="review-mode" aria-label="Remediation review"><span class="long">Remediation</span><span class="short">Review</span></button>
   </nav>
   <span class="compact meta" id="local"><small>Local service · </small>Read only</span>
   <div id="launch">
@@ -178,7 +179,7 @@
     ['throttle','Throttling'],['missing','Missing telemetry'],['retry','Failure and retry'],['monitor','Stale monitor']]
   let current=null, running=false, budget=5, active=true
   function prepend(id,symbol){$(id).insertAdjacentHTML('afterbegin',icon(symbol).value)}
-  for(const [id,symbol] of Object.entries({fresh:'pulse','demo-mode':'play','live-mode':'output',start:'play','log-heading':'timeline',local:'read',
+  for(const [id,symbol] of Object.entries({fresh:'pulse','review-mode':'read','demo-mode':'play','live-mode':'output',start:'play','log-heading':'timeline',local:'read',
       'generic-mode':'code','telemetry-mode':'db',again:'restart',history:'timeline','save-json':'file','save-html':'code'}))prepend(id,symbol)
   put('setup-title',heading('change','Investigation settings'))
   put('input-origin',select('origin','Evidence source',[['lab','Synthetic lab'],['file','External JSON snapshot']],'lab','layers'))

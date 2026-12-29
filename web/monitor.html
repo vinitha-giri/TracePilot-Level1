@@ -248,7 +248,8 @@
       <p>${c.alert.target} · ${signalText(c.alert)}</p>
       ${finished?html`<p>${c.statement}</p>${!c.diagnosis.causes.length&&c.missing.length?html`<p>${c.missing[0]}</p>`:''}
         <div class="spread"><a class="report-link" href="/incidents/${c.id}.html" target="_blank" rel="noopener">Inspect report ${icon('arrow')}</a>
-          <small>${c.reads} reads · ${num(c.elapsed_ms)} ms</small></div>`:html`<p>${step?.detail||'No completed investigation'}</p>`}
+          <small>${c.reads} reads · ${num(c.elapsed_ms)} ms</small></div>
+          <button class="link" data-review-source="live/${c.id}">${icon('read')} Review remediation ${icon('arrow')}</button>`:html`<p>${step?.detail||'No completed investigation'}</p>`}
       <details><summary>Execution log · ${c.events.length} steps</summary>
         <small>Wall clock UTC · Alert at ${time(c.alert.at)} simulation UTC</small>
         ${c.events.map(e=>html`<p>${nice(e.stage)} <time>${e.at.slice(11,23)}</time><small>${e.detail}</small></p>`)}
