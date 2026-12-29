@@ -1,0 +1,50 @@
+{
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-15ecff77af84",
+    "recommendation_id": "rec-7c9fb1deda930a4a",
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+    "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191"
+  },
+  "measurements": {
+    "experiments": [
+      {
+        "matrix": [
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "role": "initiating"
+      }
+    ],
+    "queue": {}
+  },
+  "candidate_validations": [
+    {
+      "candidate_id": "restore_filter-4ccef74b9d22",
+      "strategy": "restore_filter",
+      "validation": {
+        "confidence": "high",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 10,
+        "recovered_rows": 10,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested."
+        ],
+        "residual_rows": 0,
+        "unintended": 0
+      }
+    }
+  ]
+}

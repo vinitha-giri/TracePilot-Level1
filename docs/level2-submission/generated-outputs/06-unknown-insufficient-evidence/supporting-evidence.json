@@ -1,0 +1,111 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-0e1ea6a751dd",
+    "recommendation_id": "rec-c9c9ee536384b9ec",
+    "snapshot_id": "e78f4c8166586d13ba6665eaf36e3e199695e3f3376ab5a7e934eb43ac518304",
+    "revision": "55976ee68cfdbfa7323c6b10c503f4d2ee33cc03a0932444477c4e98ad35d632"
+  },
+  "withdrawn_refs": [],
+  "evidence_catalog": {
+    "E-061816a3e976": {
+      "source": "lineage",
+      "kind": "Observed",
+      "at": "2027-01-05T09:00:00Z",
+      "component": "warehouse",
+      "facts": {
+        "downstream": "analytics"
+      }
+    },
+    "E-6fe414b89b8b": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:00Z"
+      }
+    },
+    "E-80177c992779": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "rows_in": 108,
+        "rows_out": 0,
+        "outcome": "blocked"
+      }
+    },
+    "E-8c3d86157b93": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:15Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:00Z"
+      }
+    },
+    "E-b31294b8efce": {
+      "source": "resources",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "workers",
+      "facts": {
+        "deadline_ms": 5000
+      }
+    },
+    "E-b9b6dbc495a3": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "warehouse",
+      "facts": {
+        "rows_in": 0,
+        "rows_out": 0,
+        "outcome": "blocked"
+      }
+    },
+    "E-dfe6b062e38e": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "workers",
+      "facts": {
+        "rows_in": 108,
+        "rows_out": 0,
+        "outcome": "failed"
+      }
+    },
+    "E-e475dc054cb6": {
+      "source": "lineage",
+      "kind": "Observed",
+      "at": "2027-01-05T09:00:00Z",
+      "component": "workers",
+      "facts": {
+        "downstream": "warehouse"
+      }
+    },
+    "E-fb6e212faabd": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:10Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:00Z"
+      }
+    },
+    "alert": {
+      "source": "alert",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "observed": 20,
+        "threshold": 10,
+        "metric": "delivery_delay_seconds",
+        "comparator": ">="
+      }
+    }
+  }
+}

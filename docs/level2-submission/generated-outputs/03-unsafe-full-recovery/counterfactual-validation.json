@@ -1,0 +1,74 @@
+{
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-2da107cf18a1",
+    "recommendation_id": "rec-653ebfdfba7ffe87",
+    "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb",
+    "revision": "9612467aa92819321cffbe1720d8f7c5e9f048834e32a3b9b36c07898d3f97c1"
+  },
+  "measurements": {
+    "experiments": [
+      {
+        "matrix": [
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "role": "initiating"
+      }
+    ],
+    "queue": {}
+  },
+  "candidate_validations": [
+    {
+      "candidate_id": "restore_filter-4ccef74b9d22",
+      "strategy": "restore_filter",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "fail",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 10,
+        "recovered_rows": 10,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "Accepted rows violate the supplied contract or key uniqueness."
+        ],
+        "residual_rows": 0,
+        "unintended": 4
+      }
+    },
+    {
+      "candidate_id": "extend_filter-70c69b643cc5",
+      "strategy": "extend_filter",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 6,
+        "recovered_rows": 6,
+        "regressions": 1,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "4 rows below the historical output.",
+          "A healthy batch would change accepted categories or values."
+        ],
+        "residual_rows": 4,
+        "unintended": 0
+      }
+    }
+  ]
+}

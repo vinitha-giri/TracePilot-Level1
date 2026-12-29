@@ -1,0 +1,178 @@
+{
+  "title": "Configuration regression",
+  "origin": "Synthetic lab",
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-15ecff77af84",
+    "recommendation_id": "rec-7c9fb1deda930a4a",
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+    "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191"
+  },
+  "signal": {
+    "at": "2026-12-17T12:00:00Z",
+    "comparator": ">=",
+    "metric": "reported_lag_minutes",
+    "observed": 15,
+    "target": "aggregate",
+    "threshold": 15
+  },
+  "incident": {
+    "summary": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+    "domain": "Configuration",
+    "severity": "medium",
+    "diagnosis_confidence": "medium",
+    "verified_causes": [
+      {
+        "component": "stage",
+        "evidence_refs": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002",
+          "E-000000000001",
+          "alert"
+        ],
+        "mechanism": "configuration"
+      }
+    ],
+    "contributors": [],
+    "contradictions": [],
+    "uncertainty": [
+      "Simulation confidence covers counts under fixed input and rules. Business semantics depend on independent policy evidence."
+    ],
+    "missing": [],
+    "evidence_refs": [
+      "E-000000000001",
+      "E-000000000002",
+      "E-000000000003",
+      "E-000000000004",
+      "E-000000000005",
+      "E-000000000006",
+      "alert",
+      "consumer-policy"
+    ],
+    "affected_components": [
+      "aggregate",
+      "stage"
+    ],
+    "relationships": [
+      {
+        "evidence_refs": [
+          "E-000000000002"
+        ],
+        "relation": "feeds",
+        "source": "stage",
+        "target": "aggregate"
+      }
+    ]
+  },
+  "diagnosis": {
+    "episodes": [
+      {
+        "at": "2026-12-17T11:46:00Z",
+        "causes": [
+          "configuration"
+        ],
+        "component": "stage",
+        "evidence_ids": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002"
+        ],
+        "role": "initiating"
+      }
+    ],
+    "hypotheses": [
+      {
+        "assessment": "supported",
+        "counterevidence": [],
+        "hypothesis_id": "configuration",
+        "support": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002"
+        ]
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "refusal",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "throughput",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-000000000004",
+          "E-000000000006"
+        ],
+        "hypothesis_id": "input_shift",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-000000000006"
+        ],
+        "hypothesis_id": "contract",
+        "support": []
+      }
+    ],
+    "outcome": "incident"
+  },
+  "timeline": [
+    {
+      "at": "2026-12-17T11:35:00Z",
+      "evidence_ref": "E-000000000002",
+      "source": "lineage",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:44:00Z",
+      "evidence_ref": "E-000000000003",
+      "source": "changes",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:45:00Z",
+      "evidence_ref": "E-000000000004",
+      "source": "runs",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:45:30Z",
+      "evidence_ref": "E-000000000005",
+      "source": "changes",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:46:00Z",
+      "evidence_ref": "E-000000000006",
+      "source": "runs",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T12:00:00Z",
+      "evidence_ref": "E-000000000001",
+      "source": "metrics",
+      "component": "aggregate"
+    },
+    {
+      "at": "2026-12-17T12:00:00Z",
+      "evidence_ref": "alert",
+      "source": "alert",
+      "component": "aggregate"
+    }
+  ],
+  "note": "Verified 10-row configuration regression. Synthetic policy confirms filter restoration."
+}

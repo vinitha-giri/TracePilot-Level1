@@ -1,0 +1,189 @@
+{
+  "title": "Database pool exhaustion",
+  "origin": "Synthetic lab",
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "masked-21339edd97b9",
+    "recommendation_id": "rec-05c9933e957c6c9a",
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0"
+  },
+  "signal": {
+    "at": "2027-01-05T09:01:20Z",
+    "comparator": ">=",
+    "metric": "delivery_delay_seconds",
+    "observed": 20,
+    "target": "analytics",
+    "threshold": 10,
+    "window_start": "2027-01-05T09:01:10Z"
+  },
+  "incident": {
+    "summary": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10–09:01:20 UTC.",
+    "domain": "Database",
+    "severity": "high",
+    "diagnosis_confidence": "medium",
+    "verified_causes": [
+      {
+        "component": "warehouse",
+        "evidence_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "mechanism": "pool_exhaustion"
+      }
+    ],
+    "contributors": [],
+    "contradictions": [],
+    "uncertainty": [
+      "Integrity or intervention effect remains unverified for some alternatives."
+    ],
+    "missing": [],
+    "evidence_refs": [
+      "E-061816a3e976",
+      "E-06e7bfa6de2b",
+      "E-6fe414b89b8b",
+      "E-80177c992779",
+      "E-890df4009615",
+      "E-8c3d86157b93",
+      "E-fb6e212faabd",
+      "alert",
+      "checkout-sample"
+    ],
+    "affected_components": [
+      "analytics",
+      "warehouse"
+    ],
+    "relationships": [
+      {
+        "evidence_refs": [
+          "E-061816a3e976"
+        ],
+        "relation": "feeds",
+        "source": "warehouse",
+        "target": "analytics"
+      }
+    ]
+  },
+  "diagnosis": {
+    "episodes": [
+      {
+        "at": "2027-01-05T09:01:20Z",
+        "causes": [
+          "pool_exhaustion"
+        ],
+        "component": "warehouse",
+        "evidence_ids": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615"
+        ],
+        "role": "contributing"
+      }
+    ],
+    "hypotheses": [
+      {
+        "assessment": "supported",
+        "counterevidence": [],
+        "hypothesis_id": "pool_exhaustion",
+        "support": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615"
+        ]
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "capacity",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "contract",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "cpu_saturation",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-06e7bfa6de2b",
+          "E-890df4009615"
+        ],
+        "hypothesis_id": "connection_failure",
+        "support": []
+      }
+    ],
+    "outcome": "incident"
+  },
+  "timeline": [
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "evidence_ref": "E-061816a3e976",
+      "source": "lineage",
+      "component": "warehouse"
+    },
+    {
+      "at": "2027-01-05T09:01:10Z",
+      "evidence_ref": "E-fb6e212faabd",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:15Z",
+      "evidence_ref": "E-8c3d86157b93",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-06e7bfa6de2b",
+      "source": "runs",
+      "component": "warehouse"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-6fe414b89b8b",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-80177c992779",
+      "source": "runs",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-890df4009615",
+      "source": "resources",
+      "component": "warehouse"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "alert",
+      "source": "alert",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "checkout-sample",
+      "source": "workload",
+      "component": "warehouse"
+    }
+  ],
+  "note": "Synthetic checkout trace supplements observed counters. Queue model reproduces 108 timeouts at 16 leases and predicts 93 at 17 and 0 at 26. Contention & commit integrity remain unknown → CRITICAL risk blocks approval."
+}

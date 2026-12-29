@@ -1,0 +1,228 @@
+{
+  "abstention": "No supported eligible intervention. Investigate further.",
+  "affected_components": [
+    "aggregate",
+    "stage"
+  ],
+  "candidates": [
+    {
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "change": "Restore the previous band allowlist. Use the rule from E-000000000003.",
+      "confidence": "none",
+      "disposition": "rejected",
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "id": "restore_filter-4ccef74b9d22",
+      "justification": "The band filter on stage reduced accepted rows from 10 to 0 on this batch.",
+      "limitations": [
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery.",
+        "The rule includes categories outside the supplied policy. Check future input."
+      ],
+      "needed": [
+        "Policy for additional allowlist categories"
+      ],
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "rank": null,
+      "rationale": "Integrity fail, healthy regressions 0, net rows +10.",
+      "reversible": null,
+      "risk_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "scope": 1,
+      "strategy": "restore_filter",
+      "target": "stage",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "fail",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 10,
+        "recovered_rows": 10,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "Accepted rows violate the supplied contract or key uniqueness."
+        ],
+        "residual_rows": 0,
+        "unintended": 4
+      }
+    },
+    {
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "change": "Admit the observed permitted band values missing from the rule.",
+      "confidence": "none",
+      "disposition": "rejected",
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "id": "extend_filter-70c69b643cc5",
+      "justification": "The band filter on stage reduced accepted rows from 10 to 0 on this batch.",
+      "limitations": [
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery.",
+        "The rule includes categories outside the supplied policy. Check future input."
+      ],
+      "needed": [
+        "Policy for additional allowlist categories"
+      ],
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "rank": null,
+      "rationale": "Integrity pass, healthy regressions 1, net rows +6.",
+      "reversible": null,
+      "risk_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "scope": 1,
+      "strategy": "extend_filter",
+      "target": "stage",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 6,
+        "recovered_rows": 6,
+        "regressions": 1,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "4 rows below the historical output.",
+          "A healthy batch would change accepted categories or values."
+        ],
+        "residual_rows": 4,
+        "unintended": 0
+      }
+    }
+  ],
+  "contradictions": [],
+  "contributors": [],
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Initiating at 2026-12-17T11:46:00Z on stage configuration",
+    "Verified previous/current input by previous/current filter [[10, 0], [10, 0]].",
+    "No supported eligible intervention. Investigate further.",
+    "No supported eligible intervention. Investigate further."
+  ],
+  "diagnosis_confidence": "medium",
+  "domain": "Configuration",
+  "evidence_refs": [
+    "E-000000000001",
+    "E-000000000002",
+    "E-000000000003",
+    "E-000000000004",
+    "E-000000000005",
+    "E-000000000006",
+    "alert",
+    "consumer-policy"
+  ],
+  "executed": false,
+  "incident_id": "inc-dffecd0173fc",
+  "invalidated_ids": [],
+  "investigation_id": "inv-2da107cf18a1",
+  "missing": [],
+  "recommendation_confidence": "none",
+  "recommendation_id": "rec-653ebfdfba7ffe87",
+  "relationships": [
+    {
+      "evidence_refs": [
+        "E-000000000002"
+      ],
+      "relation": "feeds",
+      "source": "stage",
+      "target": "aggregate"
+    }
+  ],
+  "revision": "9612467aa92819321cffbe1720d8f7c5e9f048834e32a3b9b36c07898d3f97c1",
+  "risk_feedback": {
+    "base_revision": "1ab1cc67c688a8d758bd0fee564daa64a0d53bd9f8be32a0f5329703bd11af35",
+    "decisions": [
+      {
+        "assessment_ref": "E-a67b94c145db",
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "effect": "disqualify"
+      },
+      {
+        "assessment_ref": "E-388627fcdd60",
+        "candidate_id": "extend_filter-70c69b643cc5",
+        "effect": "disqualify"
+      }
+    ],
+    "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb"
+  },
+  "schema_version": "1.0",
+  "selected_id": null,
+  "severity": "medium",
+  "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb",
+  "summary": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+  "uncertainty": [
+    "Simulation confidence covers counts under fixed input and rules. Business semantics depend on independent policy evidence."
+  ],
+  "usage": {
+    "cpu_ms": 0.0,
+    "elapsed_ms": 3.4767,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "verified_causes": [
+    {
+      "component": "stage",
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert"
+      ],
+      "mechanism": "configuration"
+    }
+  ],
+  "withdrawn_refs": []
+}

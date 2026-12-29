@@ -1,0 +1,36 @@
+{
+  "case_id": "05-evidence-withdrawal-invalidation",
+  "withdrawn_ref": "region-policy",
+  "before_approval": {
+    "review_number": 1,
+    "revision": "6fc828d6b24e64e3468359c8ce58cc79c96eb356a6f8520b0ef6e3a75c95be79",
+    "status": "APPROVED",
+    "selected_id": "combined-8299be330e87",
+    "history_current": true
+  },
+  "after_withdrawal": {
+    "review_number": 2,
+    "revision": "5b3497300f4fcf5e256aeb2007f7502615c0d45c2be3515e477557126afc7f0e",
+    "status": "PENDING_VALIDATION",
+    "selected_id": null,
+    "withdrawn_refs": [
+      "region-policy"
+    ],
+    "invalidated_ids": [
+      "combined-8299be330e87",
+      "restore_filter-1dc9c259e946"
+    ],
+    "prior_decision_current": false,
+    "prior_decision_invalidated_at": "2026-12-28T17:08:25.289820+00:00",
+    "prior_decision_reason": "Evidence or assessment changed. A new decision is required.",
+    "approval_ready": false
+  },
+  "after_restore": {
+    "review_number": 3,
+    "revision": "6fc828d6b24e64e3468359c8ce58cc79c96eb356a6f8520b0ef6e3a75c95be79",
+    "status": "PENDING_VALIDATION",
+    "selected_id": "combined-8299be330e87",
+    "prior_decision_current": false,
+    "prior_approval_reactivated": false
+  }
+}

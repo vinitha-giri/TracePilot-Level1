@@ -1,0 +1,175 @@
+{
+  "package_version": "tracepilot-approval/1.0",
+  "generated_at": "2026-12-28T17:08:25.175006+00:00",
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-9cabd6aa3b35",
+    "recommendation_id": "rec-2e5255303cf107f6",
+    "snapshot_id": "4078dc4d8320ce37df5ecfaeff673b61a36e260ae6c1550ff3617b844e764acb",
+    "revision": "6bd7e0fe30e8d379604fdc9a010fe92692df8d93ed73d782d99850f33bb0e223"
+  },
+  "incident": {
+    "summary": "Direct delivery delay seconds was 0.00 s against a 10 s limit. Signal window 09:01:10–09:01:20 UTC.",
+    "domain": "Monitoring",
+    "severity": "none",
+    "diagnosis_confidence": "high",
+    "verified_causes": [],
+    "contributors": [],
+    "contradictions": [],
+    "uncertainty": [],
+    "missing": [],
+    "evidence_refs": [
+      "E-6f187489d8e6",
+      "alert"
+    ],
+    "affected_components": [
+      "analytics"
+    ],
+    "relationships": []
+  },
+  "recommendation_state": {
+    "selected_id": null,
+    "abstention": "False alarm. No operational change.",
+    "confidence": "none"
+  },
+  "selected_candidate": null,
+  "candidates": [],
+  "assessment_version": "risk-assessment/1.0",
+  "assessment_digest": "5f113f1e626e1101cd539d57ad8767077adc8f3b223c34566bf5894b51312ee4",
+  "risk_feedback_for_planner": null,
+  "human_review": {
+    "required": true,
+    "status": "PENDING_VALIDATION",
+    "can_confirm": false,
+    "approval_ready": false,
+    "blockers": [
+      "No candidate is selected; the system abstains."
+    ],
+    "critical_risk_blocker": false,
+    "disqualified_candidate": false,
+    "reviewer": null,
+    "decision_at": null,
+    "comments": null,
+    "execution_authorized": false
+  },
+  "safety": {
+    "read_only": true,
+    "writes_performed": false,
+    "remediation_executed": false,
+    "approval_does_not_execute": true
+  },
+  "planning_usage": {
+    "cpu_ms": 0.0,
+    "elapsed_ms": 0.8581,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "measurements": {
+    "experiments": [],
+    "queue": {}
+  },
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "False alarm. No operational change."
+  ],
+  "restrictions_applied": null,
+  "initial_assessment": {
+    "assessment_version": "risk-assessment/1.0",
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-9cabd6aa3b35",
+    "recommendation_id": "rec-2e5255303cf107f6",
+    "snapshot_id": "4078dc4d8320ce37df5ecfaeff673b61a36e260ae6c1550ff3617b844e764acb",
+    "revision": "6bd7e0fe30e8d379604fdc9a010fe92692df8d93ed73d782d99850f33bb0e223",
+    "handoff_digest": "9e5e69fcdb5c285c60c27319ae03d66f578f893a0719366d720ac5b13900d732",
+    "assessments": [],
+    "read_only": true,
+    "writes_performed": false
+  },
+  "assessment": {
+    "assessment_version": "risk-assessment/1.0",
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-9cabd6aa3b35",
+    "recommendation_id": "rec-2e5255303cf107f6",
+    "snapshot_id": "4078dc4d8320ce37df5ecfaeff673b61a36e260ae6c1550ff3617b844e764acb",
+    "revision": "6bd7e0fe30e8d379604fdc9a010fe92692df8d93ed73d782d99850f33bb0e223",
+    "handoff_digest": "9e5e69fcdb5c285c60c27319ae03d66f578f893a0719366d720ac5b13900d732",
+    "assessments": [],
+    "read_only": true,
+    "writes_performed": false
+  },
+  "invalidated_ids": [],
+  "withdrawn_refs": [],
+  "diagnosis": {
+    "episodes": [],
+    "hypotheses": [],
+    "outcome": "false_alarm"
+  },
+  "timeline": [
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-6f187489d8e6",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "alert",
+      "source": "alert",
+      "component": "analytics"
+    }
+  ],
+  "signal": {
+    "at": "2027-01-05T09:01:20Z",
+    "comparator": ">=",
+    "metric": "delivery_delay_seconds",
+    "observed": 20,
+    "target": "analytics",
+    "threshold": 10,
+    "window_start": "2027-01-05T09:01:10Z"
+  },
+  "title": "False alarm",
+  "origin": "Synthetic lab",
+  "evidence_catalog": {
+    "E-6f187489d8e6": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:20Z"
+      }
+    },
+    "alert": {
+      "source": "alert",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "observed": 20,
+        "threshold": 10,
+        "metric": "delivery_delay_seconds",
+        "comparator": ">="
+      }
+    }
+  },
+  "investigation_usage": {},
+  "review_number": 1,
+  "review_usage": {
+    "elapsed_ms": 2.571,
+    "cpu_ms": 0.0,
+    "peak_bytes": null,
+    "mode": "offline",
+    "external_calls": 0,
+    "estimated_usd": 0
+  },
+  "limitations": [
+    "Advice only. No change, deployment or rollback has been run.",
+    "Predictions are conditional on the retained inputs. End-to-end recovery is unmeasured.",
+    "Risk screening is heuristic. Only dependencies with retained evidence are shown.",
+    "Reviewer aliases are self-reported. This local history lasts for the review session."
+  ],
+  "history": []
+}

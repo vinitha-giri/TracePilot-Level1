@@ -1,0 +1,45 @@
+{
+  "title": "False alarm",
+  "origin": "Synthetic lab",
+  "report": {
+    "alert": {
+      "at": "2027-01-05T09:01:20Z",
+      "comparator": ">=",
+      "metric": "delivery_delay_seconds",
+      "observed": 20,
+      "target": "analytics",
+      "threshold": 10,
+      "window_start": "2027-01-05T09:01:10Z"
+    },
+    "evidence": [
+      {
+        "record": {
+          "at": "2027-01-05T09:01:20Z",
+          "comparator": ">=",
+          "component": "analytics",
+          "id": "alert",
+          "metric": "delivery_delay_seconds",
+          "observed": 20,
+          "target": "analytics",
+          "threshold": 10,
+          "window_start": "2027-01-05T09:01:10Z"
+        },
+        "source": "alert"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:01:20Z",
+          "batch": "B-dedf0440a100",
+          "component": "analytics",
+          "delivered": 108,
+          "expected": 108,
+          "id": "E-6f187489d8e6",
+          "last_write_utc": "2027-01-05T09:01:20Z"
+        },
+        "source": "metrics"
+      }
+    ]
+  },
+  "options": {},
+  "investigation_usage": {}
+}

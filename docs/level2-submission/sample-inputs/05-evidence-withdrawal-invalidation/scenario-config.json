@@ -1,0 +1,15 @@
+{
+  "case_id": "05-evidence-withdrawal-invalidation",
+  "dashboard_key": "example/joint",
+  "title": "Joint contributors — Evidence withdrawal & approval invalidation",
+  "origin": "Synthetic lab",
+  "withdrawn_evidence_ref": "region-policy",
+  "simulated_reviewer_alias": "demo-reviewer-1",
+  "lifecycle_steps": [
+    "01-before-approval (approve combined repair)",
+    "02-after-policy-withdrawal (withdraw region-policy -> approval invalidated)",
+    "03-after-policy-restore (restore region-policy -> old approval stays invalidated)"
+  ],
+  "offline_mode": true,
+  "ai_provider_calls": 0
+}

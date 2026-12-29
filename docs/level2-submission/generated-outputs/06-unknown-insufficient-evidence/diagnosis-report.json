@@ -1,0 +1,151 @@
+{
+  "title": "Unknown incident",
+  "origin": "Synthetic lab",
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-0e1ea6a751dd",
+    "recommendation_id": "rec-c9c9ee536384b9ec",
+    "snapshot_id": "e78f4c8166586d13ba6665eaf36e3e199695e3f3376ab5a7e934eb43ac518304",
+    "revision": "55976ee68cfdbfa7323c6b10c503f4d2ee33cc03a0932444477c4e98ad35d632"
+  },
+  "signal": {
+    "at": "2027-01-05T09:01:20Z",
+    "comparator": ">=",
+    "metric": "delivery_delay_seconds",
+    "observed": 20,
+    "target": "analytics",
+    "threshold": 10,
+    "window_start": "2027-01-05T09:01:10Z"
+  },
+  "incident": {
+    "summary": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10–09:01:20 UTC.",
+    "domain": "Monitoring",
+    "severity": "high",
+    "diagnosis_confidence": "none",
+    "verified_causes": [],
+    "contributors": [],
+    "contradictions": [],
+    "uncertainty": [],
+    "missing": [
+      "Recover operation counters or versioned contracts and applied rules for workers. The trace alone cannot identify the mechanism."
+    ],
+    "evidence_refs": [
+      "E-061816a3e976",
+      "E-6fe414b89b8b",
+      "E-80177c992779",
+      "E-8c3d86157b93",
+      "E-b31294b8efce",
+      "E-b9b6dbc495a3",
+      "E-dfe6b062e38e",
+      "E-e475dc054cb6",
+      "E-fb6e212faabd",
+      "alert"
+    ],
+    "affected_components": [
+      "analytics"
+    ],
+    "relationships": []
+  },
+  "diagnosis": {
+    "episodes": [],
+    "hypotheses": [
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "capacity",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "contract",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-dfe6b062e38e",
+          "E-b31294b8efce"
+        ],
+        "hypothesis_id": "cpu_saturation",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "pool_exhaustion",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "connection_failure",
+        "support": []
+      }
+    ],
+    "outcome": "incident"
+  },
+  "timeline": [
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "evidence_ref": "E-061816a3e976",
+      "source": "lineage",
+      "component": "warehouse"
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "evidence_ref": "E-e475dc054cb6",
+      "source": "lineage",
+      "component": "workers"
+    },
+    {
+      "at": "2027-01-05T09:01:10Z",
+      "evidence_ref": "E-fb6e212faabd",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:15Z",
+      "evidence_ref": "E-8c3d86157b93",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-6fe414b89b8b",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-80177c992779",
+      "source": "runs",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-b31294b8efce",
+      "source": "resources",
+      "component": "workers"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-b9b6dbc495a3",
+      "source": "runs",
+      "component": "warehouse"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-dfe6b062e38e",
+      "source": "runs",
+      "component": "workers"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "alert",
+      "source": "alert",
+      "component": "analytics"
+    }
+  ],
+  "note": "Insufficient evidence prevents diagnosis or remediation selection. Planner abstains (selected_candidate = null, approval_ready = false). No change-authorizing approval package is produced."
+}

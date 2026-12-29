@@ -1,0 +1,154 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "masked-21339edd97b9",
+    "recommendation_id": "rec-05c9933e957c6c9a",
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0"
+  },
+  "measurements": {
+    "capacity": {
+      "current": 16,
+      "deadline_ms": 1500,
+      "first_release_ms": 2000,
+      "last_arrival_ms": 0,
+      "limit": 26,
+      "max_hold_ms": 100,
+      "min_hold_ms": 100,
+      "requests": 108
+    },
+    "experiments": [],
+    "queue": {
+      "pool_17-a3e6ddcc6c45": {
+        "baseline": {
+          "capacity": 16,
+          "completed": 0,
+          "elapsed_ms": 1500,
+          "mean_wait_ms": 1500.0,
+          "peak_wait_ms": 1500,
+          "throughput_per_s": 0.0,
+          "timeouts": 108
+        },
+        "intervention": {
+          "capacity": 17,
+          "completed": 15,
+          "elapsed_ms": 1500,
+          "mean_wait_ms": 1388.889,
+          "peak_wait_ms": 1500,
+          "throughput_per_s": 10.0,
+          "timeouts": 93
+        },
+        "observed_timeouts": 108
+      },
+      "pool_26-570584e2532c": {
+        "baseline": {
+          "capacity": 16,
+          "completed": 0,
+          "elapsed_ms": 1500,
+          "mean_wait_ms": 1500.0,
+          "peak_wait_ms": 1500,
+          "throughput_per_s": 0.0,
+          "timeouts": 108
+        },
+        "intervention": {
+          "capacity": 26,
+          "completed": 108,
+          "elapsed_ms": 1100,
+          "mean_wait_ms": 490.741,
+          "peak_wait_ms": 1000,
+          "throughput_per_s": 98.1818,
+          "timeouts": 0
+        },
+        "observed_timeouts": 108
+      }
+    }
+  },
+  "candidate_validations": [
+    {
+      "candidate_id": "pool_exhaustion-14f285d642ce",
+      "strategy": "pool_exhaustion",
+      "validation": {
+        "confidence": "none",
+        "duplicates": null,
+        "feasible": false,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "unvalidated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Effect on delivery is unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "candidate_id": "lease_lifetime-c200843fa07a",
+      "strategy": "lease_lifetime",
+      "validation": {
+        "confidence": "none",
+        "duplicates": null,
+        "feasible": false,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "unvalidated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Effect on delivery is unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "candidate_id": "pool_17-a3e6ddcc6c45",
+      "strategy": "pool_17",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "simulated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "93 checkout timeouts remain.",
+          "Database contention and write success remain unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "candidate_id": "pool_26-570584e2532c",
+      "strategy": "pool_26",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "simulated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "0 checkout timeouts remain.",
+          "Database contention and write success remain unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    }
+  ]
+}

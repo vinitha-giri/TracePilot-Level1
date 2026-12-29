@@ -1,0 +1,110 @@
+{
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-2da107cf18a1",
+    "recommendation_id": "rec-653ebfdfba7ffe87",
+    "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb",
+    "revision": "9612467aa92819321cffbe1720d8f7c5e9f048834e32a3b9b36c07898d3f97c1"
+  },
+  "selected_id": null,
+  "abstention": "No supported eligible intervention. Investigate further.",
+  "candidates": [
+    {
+      "id": "restore_filter-4ccef74b9d22",
+      "strategy": "restore_filter",
+      "target": "stage",
+      "change": "Restore the previous band allowlist. Use the rule from E-000000000003.",
+      "disposition": "rejected",
+      "rank": null,
+      "rationale": "Integrity fail, healthy regressions 0, net rows +10.",
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "fail",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 10,
+        "recovered_rows": 10,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "Accepted rows violate the supplied contract or key uniqueness."
+        ],
+        "residual_rows": 0,
+        "unintended": 4
+      },
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "risk_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ]
+    },
+    {
+      "id": "extend_filter-70c69b643cc5",
+      "strategy": "extend_filter",
+      "target": "stage",
+      "change": "Admit the observed permitted band values missing from the rule.",
+      "disposition": "rejected",
+      "rank": null,
+      "rationale": "Integrity pass, healthy regressions 1, net rows +6.",
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 6,
+        "recovered_rows": 6,
+        "regressions": 1,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "4 rows below the historical output.",
+          "A healthy batch would change accepted categories or values."
+        ],
+        "residual_rows": 4,
+        "unintended": 0
+      },
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "risk_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ]
+    }
+  ]
+}

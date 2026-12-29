@@ -1,0 +1,2699 @@
+{
+  "package_version": "tracepilot-approval/1.0",
+  "generated_at": "2026-12-28T17:08:25.082581+00:00",
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "masked-21339edd97b9",
+    "recommendation_id": "rec-05c9933e957c6c9a",
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0"
+  },
+  "incident": {
+    "summary": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10–09:01:20 UTC.",
+    "domain": "Database",
+    "severity": "high",
+    "diagnosis_confidence": "medium",
+    "verified_causes": [
+      {
+        "component": "warehouse",
+        "evidence_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "mechanism": "pool_exhaustion"
+      }
+    ],
+    "contributors": [],
+    "contradictions": [],
+    "uncertainty": [
+      "Integrity or intervention effect remains unverified for some alternatives."
+    ],
+    "missing": [],
+    "evidence_refs": [
+      "E-061816a3e976",
+      "E-06e7bfa6de2b",
+      "E-6fe414b89b8b",
+      "E-80177c992779",
+      "E-890df4009615",
+      "E-8c3d86157b93",
+      "E-fb6e212faabd",
+      "alert",
+      "checkout-sample"
+    ],
+    "affected_components": [
+      "analytics",
+      "warehouse"
+    ],
+    "relationships": [
+      {
+        "evidence_refs": [
+          "E-061816a3e976"
+        ],
+        "relation": "feeds",
+        "source": "warehouse",
+        "target": "analytics"
+      }
+    ]
+  },
+  "recommendation_state": {
+    "selected_id": null,
+    "abstention": "No supported eligible intervention. Investigate further.",
+    "confidence": "none"
+  },
+  "selected_candidate": null,
+  "candidates": [
+    {
+      "recommendation": {
+        "assumptions": [
+          "Observed constraint persists."
+        ],
+        "change": "Bound concurrent lease demand at the client pool.",
+        "confidence": "none",
+        "disposition": "rejected",
+        "evidence_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "expected_effect": "Reduce acquisition waits.",
+        "id": "pool_exhaustion-14f285d642ce",
+        "justification": "warehouse · all 16 leases held past the 1,500 ms checkout deadline.",
+        "limitations": [
+          "No quantitative intervention model."
+        ],
+        "needed": [
+          "Lease hold times and queue depth"
+        ],
+        "preconditions": [
+          "Queueing must fit the request deadline."
+        ],
+        "rank": null,
+        "rationale": "Disqualified by independent assessment.",
+        "reversible": null,
+        "risk_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "scope": 1,
+        "strategy": "pool_exhaustion",
+        "target": "warehouse",
+        "validation": {
+          "confidence": "none",
+          "duplicates": null,
+          "feasible": false,
+          "healthy_batches": 0,
+          "integrity": "unknown",
+          "method": "unvalidated",
+          "observed_rows": null,
+          "predicted_rows": null,
+          "recovered_rows": null,
+          "regressions": 0,
+          "remaining": [
+            "Effect on delivery is unmeasured."
+          ],
+          "residual_rows": null,
+          "unintended": null
+        }
+      },
+      "risk_assessment": {
+        "candidate_id": "pool_exhaustion-14f285d642ce",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 11,
+        "dimensions": [
+          {
+            "dimension": "availability",
+            "basis": "candidate wording indicates a possible exposure; confirm against source evidence"
+          }
+        ],
+        "factors": [
+          {
+            "code": "NO_VALIDATED_OUTCOME",
+            "level": "HIGH",
+            "reason": "The proposed intervention has no feasible observed or simulated validation in the handoff.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "REVIEW_DIMENSION_AVAILABILITY",
+            "level": "REVIEW",
+            "reason": "candidate wording indicates a possible exposure; confirm against source evidence",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-5149a05c0012"
+      },
+      "downstream_impact": {
+        "candidate_id": "pool_exhaustion-14f285d642ce",
+        "status": "PARTIAL",
+        "root_target": "warehouse",
+        "downstream_components": [
+          {
+            "component": "analytics",
+            "depth": 1,
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-061816a3e976"
+            ]
+          }
+        ],
+        "edges_used": [
+          {
+            "source": "warehouse",
+            "target": "analytics",
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-061816a3e976"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "unresolved_edges": [],
+        "evidence_refs": [
+          "E-061816a3e976"
+        ],
+        "read_only": true
+      },
+      "validation_plan": {
+        "candidate_id": "pool_exhaustion-14f285d642ce",
+        "method_reported": "unvalidated",
+        "preconditions": [
+          "Queueing must fit the request deadline."
+        ],
+        "hard_blockers": [
+          "The proposed change is unvalidated or unsupported; define a safe validation method before any operational change.",
+          "Data integrity is not recorded as passing in the planner handoff.",
+          "A supported intervention without conflicting evidence is required.",
+          "Resolve before review: Lease hold times and queue depth"
+        ],
+        "planner_validation": {
+          "confidence": "none",
+          "duplicates": null,
+          "feasible": false,
+          "healthy_batches": 0,
+          "integrity": "unknown",
+          "method": "unvalidated",
+          "observed_rows": null,
+          "predicted_rows": null,
+          "recovered_rows": null,
+          "regressions": 0,
+          "remaining": [
+            "Effect on delivery is unmeasured."
+          ],
+          "residual_rows": null,
+          "unintended": null
+        },
+        "steps": [
+          {
+            "step": 1,
+            "check": "Confirm the approved change scope and preconditions",
+            "success_criteria": "Every listed precondition is independently verified and the change scope matches the reviewed candidate.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ],
+            "execution": "human-operated; not run by TracePilot"
+          },
+          {
+            "step": 2,
+            "check": "Review the planner's validation basis",
+            "success_criteria": "The unvalidated result, feasibility, integrity, row counts and limitations are reviewed against the original evidence.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ],
+            "execution": "review existing evidence only"
+          },
+          {
+            "step": 3,
+            "check": "Observe service and data health after any separately authorized change",
+            "success_criteria": "Relevant service health, error rates, latency, throughput and data-quality indicators remain within the environment owner's documented thresholds.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ],
+            "execution": "human-operated; thresholds must be supplied by the service owner"
+          },
+          {
+            "step": 4,
+            "check": "Compare post-change behaviour with the pre-change baseline",
+            "success_criteria": "The diagnosed symptom is resolved without new regressions, integrity failures or unexpected downstream effects.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ],
+            "execution": "human-operated; no baseline is assumed by this plan"
+          }
+        ],
+        "blockers": [
+          "The proposed change is unvalidated or unsupported; define a safe validation method before any operational change.",
+          "Data integrity is not recorded as passing in the planner handoff.",
+          "A supported intervention without conflicting evidence is required.",
+          "Resolve before review: Lease hold times and queue depth",
+          "Verify precondition: Queueing must fit the request deadline."
+        ],
+        "required_before_approval": true,
+        "not_executed": true,
+        "writes_performed": false
+      },
+      "rollback_plan": {
+        "candidate_id": "pool_exhaustion-14f285d642ce",
+        "status": "UNKNOWN",
+        "summary": "Reversibility is unknown. A rollback procedure cannot be confirmed from the supplied handoff.",
+        "prerequisites": [
+          "Capture and verify the exact current configuration/state before any change.",
+          "Identify a tested restoration artifact and its owner.",
+          "Confirm whether data or external side effects can be reversed."
+        ],
+        "suggested_triggers": [
+          "A required validation criterion fails.",
+          "A new integrity, availability or security regression appears.",
+          "The observed blast radius exceeds the reviewed scope."
+        ],
+        "recovery_steps": [
+          "Stop further rollout through the separately authorized operational process.",
+          "Have the system owner restore the verified pre-change state, if a tested restoration path exists.",
+          "Re-check service health, data integrity and downstream dependencies.",
+          "Record the outcome and preserve evidence for follow-up investigation."
+        ],
+        "limitations": [
+          "No previous state, backup, snapshot, command or exact restoration value was inferred.",
+          "A rollback may not undo irreversible data or external side effects."
+        ],
+        "not_executed": true,
+        "writes_performed": false
+      }
+    },
+    {
+      "recommendation": {
+        "assumptions": [
+          "Observed constraint persists."
+        ],
+        "change": "Shorten lease occupancy by releasing idle checkouts.",
+        "confidence": "none",
+        "disposition": "investigate",
+        "evidence_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "expected_effect": "Free held leases.",
+        "id": "lease_lifetime-c200843fa07a",
+        "justification": "warehouse · all 16 leases held past the 1,500 ms checkout deadline.",
+        "limitations": [
+          "No quantitative intervention model."
+        ],
+        "needed": [
+          "Checkout and release trace"
+        ],
+        "preconditions": [
+          "Establish idle checkouts in a lease trace."
+        ],
+        "rank": null,
+        "rationale": "Saturation alone does not prove idle or leaked leases.",
+        "reversible": null,
+        "risk_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "scope": 1,
+        "strategy": "lease_lifetime",
+        "target": "warehouse",
+        "validation": {
+          "confidence": "none",
+          "duplicates": null,
+          "feasible": false,
+          "healthy_batches": 0,
+          "integrity": "unknown",
+          "method": "unvalidated",
+          "observed_rows": null,
+          "predicted_rows": null,
+          "recovered_rows": null,
+          "regressions": 0,
+          "remaining": [
+            "Effect on delivery is unmeasured."
+          ],
+          "residual_rows": null,
+          "unintended": null
+        }
+      },
+      "risk_assessment": {
+        "candidate_id": "lease_lifetime-c200843fa07a",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 11,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NO_VALIDATED_OUTCOME",
+            "level": "HIGH",
+            "reason": "The proposed intervention has no feasible observed or simulated validation in the handoff.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-5bfabcec7d21"
+      },
+      "downstream_impact": {
+        "candidate_id": "lease_lifetime-c200843fa07a",
+        "status": "PARTIAL",
+        "root_target": "warehouse",
+        "downstream_components": [
+          {
+            "component": "analytics",
+            "depth": 1,
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-061816a3e976"
+            ]
+          }
+        ],
+        "edges_used": [
+          {
+            "source": "warehouse",
+            "target": "analytics",
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-061816a3e976"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "unresolved_edges": [],
+        "evidence_refs": [
+          "E-061816a3e976"
+        ],
+        "read_only": true
+      },
+      "validation_plan": {
+        "candidate_id": "lease_lifetime-c200843fa07a",
+        "method_reported": "unvalidated",
+        "preconditions": [
+          "Establish idle checkouts in a lease trace."
+        ],
+        "hard_blockers": [
+          "The proposed change is unvalidated or unsupported; define a safe validation method before any operational change.",
+          "Data integrity is not recorded as passing in the planner handoff.",
+          "A supported intervention without conflicting evidence is required.",
+          "Resolve before review: Checkout and release trace"
+        ],
+        "planner_validation": {
+          "confidence": "none",
+          "duplicates": null,
+          "feasible": false,
+          "healthy_batches": 0,
+          "integrity": "unknown",
+          "method": "unvalidated",
+          "observed_rows": null,
+          "predicted_rows": null,
+          "recovered_rows": null,
+          "regressions": 0,
+          "remaining": [
+            "Effect on delivery is unmeasured."
+          ],
+          "residual_rows": null,
+          "unintended": null
+        },
+        "steps": [
+          {
+            "step": 1,
+            "check": "Confirm the approved change scope and preconditions",
+            "success_criteria": "Every listed precondition is independently verified and the change scope matches the reviewed candidate.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ],
+            "execution": "human-operated; not run by TracePilot"
+          },
+          {
+            "step": 2,
+            "check": "Review the planner's validation basis",
+            "success_criteria": "The unvalidated result, feasibility, integrity, row counts and limitations are reviewed against the original evidence.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ],
+            "execution": "review existing evidence only"
+          },
+          {
+            "step": 3,
+            "check": "Observe service and data health after any separately authorized change",
+            "success_criteria": "Relevant service health, error rates, latency, throughput and data-quality indicators remain within the environment owner's documented thresholds.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ],
+            "execution": "human-operated; thresholds must be supplied by the service owner"
+          },
+          {
+            "step": 4,
+            "check": "Compare post-change behaviour with the pre-change baseline",
+            "success_criteria": "The diagnosed symptom is resolved without new regressions, integrity failures or unexpected downstream effects.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ],
+            "execution": "human-operated; no baseline is assumed by this plan"
+          }
+        ],
+        "blockers": [
+          "The proposed change is unvalidated or unsupported; define a safe validation method before any operational change.",
+          "Data integrity is not recorded as passing in the planner handoff.",
+          "A supported intervention without conflicting evidence is required.",
+          "Resolve before review: Checkout and release trace",
+          "Verify precondition: Establish idle checkouts in a lease trace."
+        ],
+        "required_before_approval": true,
+        "not_executed": true,
+        "writes_performed": false
+      },
+      "rollback_plan": {
+        "candidate_id": "lease_lifetime-c200843fa07a",
+        "status": "UNKNOWN",
+        "summary": "Reversibility is unknown. A rollback procedure cannot be confirmed from the supplied handoff.",
+        "prerequisites": [
+          "Capture and verify the exact current configuration/state before any change.",
+          "Identify a tested restoration artifact and its owner.",
+          "Confirm whether data or external side effects can be reversed."
+        ],
+        "suggested_triggers": [
+          "A required validation criterion fails.",
+          "A new integrity, availability or security regression appears.",
+          "The observed blast radius exceeds the reviewed scope."
+        ],
+        "recovery_steps": [
+          "Stop further rollout through the separately authorized operational process.",
+          "Have the system owner restore the verified pre-change state, if a tested restoration path exists.",
+          "Re-check service health, data integrity and downstream dependencies.",
+          "Record the outcome and preserve evidence for follow-up investigation."
+        ],
+        "limitations": [
+          "No previous state, backup, snapshot, command or exact restoration value was inferred.",
+          "A rollback may not undo irreversible data or external side effects."
+        ],
+        "not_executed": true,
+        "writes_performed": false
+      }
+    },
+    {
+      "recommendation": {
+        "assumptions": [
+          "FCFS checkout, no retries, idle new leases and unchanged sampled hold times.",
+          "A checkout at its deadline expires. Each admitted operation releases one lease."
+        ],
+        "change": "Evaluate a client pool of 17 leases within the measured ceiling.",
+        "confidence": "none",
+        "disposition": "rejected",
+        "evidence_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "expected_effect": "Timeouts 108 to 93, mean wait 1500.0 to 1388.889 ms, completed holds 0.0 to 10.0/s.",
+        "id": "pool_17-a3e6ddcc6c45",
+        "justification": "warehouse · all 16 leases held past the 1,500 ms checkout deadline.",
+        "limitations": [
+          "Throughput counts completed lease holds, not successful database writes."
+        ],
+        "needed": [
+          "Validate contention under concurrent database work"
+        ],
+        "preconditions": [
+          "Confirm the session allocation and service-time trace still apply."
+        ],
+        "rank": null,
+        "rationale": "Disqualified by independent assessment.",
+        "reversible": null,
+        "risk_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "scope": 1,
+        "strategy": "pool_17",
+        "target": "warehouse",
+        "validation": {
+          "confidence": "medium",
+          "duplicates": null,
+          "feasible": true,
+          "healthy_batches": 0,
+          "integrity": "unknown",
+          "method": "simulated",
+          "observed_rows": null,
+          "predicted_rows": null,
+          "recovered_rows": null,
+          "regressions": 0,
+          "remaining": [
+            "93 checkout timeouts remain.",
+            "Database contention and write success remain unmeasured."
+          ],
+          "residual_rows": null,
+          "unintended": null
+        }
+      },
+      "risk_assessment": {
+        "candidate_id": "pool_17-a3e6ddcc6c45",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 10,
+        "dimensions": [
+          {
+            "dimension": "availability",
+            "basis": "candidate wording indicates a possible exposure; confirm against source evidence"
+          }
+        ],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVIEW_DIMENSION_AVAILABILITY",
+            "level": "REVIEW",
+            "reason": "candidate wording indicates a possible exposure; confirm against source evidence",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-59ccb3d5169d"
+      },
+      "downstream_impact": {
+        "candidate_id": "pool_17-a3e6ddcc6c45",
+        "status": "PARTIAL",
+        "root_target": "warehouse",
+        "downstream_components": [
+          {
+            "component": "analytics",
+            "depth": 1,
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-061816a3e976"
+            ]
+          }
+        ],
+        "edges_used": [
+          {
+            "source": "warehouse",
+            "target": "analytics",
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-061816a3e976"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "unresolved_edges": [],
+        "evidence_refs": [
+          "E-061816a3e976"
+        ],
+        "read_only": true
+      },
+      "validation_plan": {
+        "candidate_id": "pool_17-a3e6ddcc6c45",
+        "method_reported": "simulated",
+        "preconditions": [
+          "Confirm the session allocation and service-time trace still apply."
+        ],
+        "hard_blockers": [
+          "Data integrity is not recorded as passing in the planner handoff.",
+          "Simulation must cover healthy history, duplicates and unintended output.",
+          "A supported intervention without conflicting evidence is required.",
+          "Resolve before review: Validate contention under concurrent database work"
+        ],
+        "planner_validation": {
+          "confidence": "medium",
+          "duplicates": null,
+          "feasible": true,
+          "healthy_batches": 0,
+          "integrity": "unknown",
+          "method": "simulated",
+          "observed_rows": null,
+          "predicted_rows": null,
+          "recovered_rows": null,
+          "regressions": 0,
+          "remaining": [
+            "93 checkout timeouts remain.",
+            "Database contention and write success remain unmeasured."
+          ],
+          "residual_rows": null,
+          "unintended": null
+        },
+        "steps": [
+          {
+            "step": 1,
+            "check": "Confirm the approved change scope and preconditions",
+            "success_criteria": "Every listed precondition is independently verified and the change scope matches the reviewed candidate.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ],
+            "execution": "human-operated; not run by TracePilot"
+          },
+          {
+            "step": 2,
+            "check": "Review the planner's validation basis",
+            "success_criteria": "The simulated result, feasibility, integrity, row counts and limitations are reviewed against the original evidence.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ],
+            "execution": "review existing evidence only"
+          },
+          {
+            "step": 3,
+            "check": "Observe service and data health after any separately authorized change",
+            "success_criteria": "Relevant service health, error rates, latency, throughput and data-quality indicators remain within the environment owner's documented thresholds.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ],
+            "execution": "human-operated; thresholds must be supplied by the service owner"
+          },
+          {
+            "step": 4,
+            "check": "Compare post-change behaviour with the pre-change baseline",
+            "success_criteria": "The diagnosed symptom is resolved without new regressions, integrity failures or unexpected downstream effects.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ],
+            "execution": "human-operated; no baseline is assumed by this plan"
+          }
+        ],
+        "blockers": [
+          "Data integrity is not recorded as passing in the planner handoff.",
+          "Simulation must cover healthy history, duplicates and unintended output.",
+          "A supported intervention without conflicting evidence is required.",
+          "Resolve before review: Validate contention under concurrent database work",
+          "Verify precondition: Confirm the session allocation and service-time trace still apply."
+        ],
+        "required_before_approval": true,
+        "not_executed": true,
+        "writes_performed": false
+      },
+      "rollback_plan": {
+        "candidate_id": "pool_17-a3e6ddcc6c45",
+        "status": "UNKNOWN",
+        "summary": "Reversibility is unknown. A rollback procedure cannot be confirmed from the supplied handoff.",
+        "prerequisites": [
+          "Capture and verify the exact current configuration/state before any change.",
+          "Identify a tested restoration artifact and its owner.",
+          "Confirm whether data or external side effects can be reversed."
+        ],
+        "suggested_triggers": [
+          "A required validation criterion fails.",
+          "A new integrity, availability or security regression appears.",
+          "The observed blast radius exceeds the reviewed scope."
+        ],
+        "recovery_steps": [
+          "Stop further rollout through the separately authorized operational process.",
+          "Have the system owner restore the verified pre-change state, if a tested restoration path exists.",
+          "Re-check service health, data integrity and downstream dependencies.",
+          "Record the outcome and preserve evidence for follow-up investigation."
+        ],
+        "limitations": [
+          "No previous state, backup, snapshot, command or exact restoration value was inferred.",
+          "A rollback may not undo irreversible data or external side effects."
+        ],
+        "not_executed": true,
+        "writes_performed": false
+      }
+    },
+    {
+      "recommendation": {
+        "assumptions": [
+          "FCFS checkout, no retries, idle new leases and unchanged sampled hold times.",
+          "A checkout at its deadline expires. Each admitted operation releases one lease."
+        ],
+        "change": "Evaluate a client pool of 26 leases within the measured ceiling.",
+        "confidence": "none",
+        "disposition": "rejected",
+        "evidence_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "expected_effect": "Timeouts 108 to 0, mean wait 1500.0 to 490.741 ms, completed holds 0.0 to 98.1818/s.",
+        "id": "pool_26-570584e2532c",
+        "justification": "warehouse · all 16 leases held past the 1,500 ms checkout deadline.",
+        "limitations": [
+          "Throughput counts completed lease holds, not successful database writes."
+        ],
+        "needed": [
+          "Validate contention under concurrent database work"
+        ],
+        "preconditions": [
+          "Confirm the session allocation and service-time trace still apply."
+        ],
+        "rank": null,
+        "rationale": "Disqualified by independent assessment.",
+        "reversible": null,
+        "risk_refs": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "scope": 1,
+        "strategy": "pool_26",
+        "target": "warehouse",
+        "validation": {
+          "confidence": "medium",
+          "duplicates": null,
+          "feasible": true,
+          "healthy_batches": 0,
+          "integrity": "unknown",
+          "method": "simulated",
+          "observed_rows": null,
+          "predicted_rows": null,
+          "recovered_rows": null,
+          "regressions": 0,
+          "remaining": [
+            "0 checkout timeouts remain.",
+            "Database contention and write success remain unmeasured."
+          ],
+          "residual_rows": null,
+          "unintended": null
+        }
+      },
+      "risk_assessment": {
+        "candidate_id": "pool_26-570584e2532c",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 10,
+        "dimensions": [
+          {
+            "dimension": "availability",
+            "basis": "candidate wording indicates a possible exposure; confirm against source evidence"
+          }
+        ],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVIEW_DIMENSION_AVAILABILITY",
+            "level": "REVIEW",
+            "reason": "candidate wording indicates a possible exposure; confirm against source evidence",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-76e1067b3ab2"
+      },
+      "downstream_impact": {
+        "candidate_id": "pool_26-570584e2532c",
+        "status": "PARTIAL",
+        "root_target": "warehouse",
+        "downstream_components": [
+          {
+            "component": "analytics",
+            "depth": 1,
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-061816a3e976"
+            ]
+          }
+        ],
+        "edges_used": [
+          {
+            "source": "warehouse",
+            "target": "analytics",
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-061816a3e976"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "unresolved_edges": [],
+        "evidence_refs": [
+          "E-061816a3e976"
+        ],
+        "read_only": true
+      },
+      "validation_plan": {
+        "candidate_id": "pool_26-570584e2532c",
+        "method_reported": "simulated",
+        "preconditions": [
+          "Confirm the session allocation and service-time trace still apply."
+        ],
+        "hard_blockers": [
+          "Data integrity is not recorded as passing in the planner handoff.",
+          "Simulation must cover healthy history, duplicates and unintended output.",
+          "A supported intervention without conflicting evidence is required.",
+          "Resolve before review: Validate contention under concurrent database work"
+        ],
+        "planner_validation": {
+          "confidence": "medium",
+          "duplicates": null,
+          "feasible": true,
+          "healthy_batches": 0,
+          "integrity": "unknown",
+          "method": "simulated",
+          "observed_rows": null,
+          "predicted_rows": null,
+          "recovered_rows": null,
+          "regressions": 0,
+          "remaining": [
+            "0 checkout timeouts remain.",
+            "Database contention and write success remain unmeasured."
+          ],
+          "residual_rows": null,
+          "unintended": null
+        },
+        "steps": [
+          {
+            "step": 1,
+            "check": "Confirm the approved change scope and preconditions",
+            "success_criteria": "Every listed precondition is independently verified and the change scope matches the reviewed candidate.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ],
+            "execution": "human-operated; not run by TracePilot"
+          },
+          {
+            "step": 2,
+            "check": "Review the planner's validation basis",
+            "success_criteria": "The simulated result, feasibility, integrity, row counts and limitations are reviewed against the original evidence.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ],
+            "execution": "review existing evidence only"
+          },
+          {
+            "step": 3,
+            "check": "Observe service and data health after any separately authorized change",
+            "success_criteria": "Relevant service health, error rates, latency, throughput and data-quality indicators remain within the environment owner's documented thresholds.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ],
+            "execution": "human-operated; thresholds must be supplied by the service owner"
+          },
+          {
+            "step": 4,
+            "check": "Compare post-change behaviour with the pre-change baseline",
+            "success_criteria": "The diagnosed symptom is resolved without new regressions, integrity failures or unexpected downstream effects.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ],
+            "execution": "human-operated; no baseline is assumed by this plan"
+          }
+        ],
+        "blockers": [
+          "Data integrity is not recorded as passing in the planner handoff.",
+          "Simulation must cover healthy history, duplicates and unintended output.",
+          "A supported intervention without conflicting evidence is required.",
+          "Resolve before review: Validate contention under concurrent database work",
+          "Verify precondition: Confirm the session allocation and service-time trace still apply."
+        ],
+        "required_before_approval": true,
+        "not_executed": true,
+        "writes_performed": false
+      },
+      "rollback_plan": {
+        "candidate_id": "pool_26-570584e2532c",
+        "status": "UNKNOWN",
+        "summary": "Reversibility is unknown. A rollback procedure cannot be confirmed from the supplied handoff.",
+        "prerequisites": [
+          "Capture and verify the exact current configuration/state before any change.",
+          "Identify a tested restoration artifact and its owner.",
+          "Confirm whether data or external side effects can be reversed."
+        ],
+        "suggested_triggers": [
+          "A required validation criterion fails.",
+          "A new integrity, availability or security regression appears.",
+          "The observed blast radius exceeds the reviewed scope."
+        ],
+        "recovery_steps": [
+          "Stop further rollout through the separately authorized operational process.",
+          "Have the system owner restore the verified pre-change state, if a tested restoration path exists.",
+          "Re-check service health, data integrity and downstream dependencies.",
+          "Record the outcome and preserve evidence for follow-up investigation."
+        ],
+        "limitations": [
+          "No previous state, backup, snapshot, command or exact restoration value was inferred.",
+          "A rollback may not undo irreversible data or external side effects."
+        ],
+        "not_executed": true,
+        "writes_performed": false
+      }
+    }
+  ],
+  "assessment_version": "risk-assessment/1.0",
+  "assessment_digest": "a890539ede55bcf7cccb3339e360cf8b622c6c0d0d76be4bb33f912247f9c958",
+  "risk_feedback_for_planner": null,
+  "human_review": {
+    "required": true,
+    "status": "INVESTIGATION_REQUESTED",
+    "can_confirm": false,
+    "approval_ready": false,
+    "blockers": [
+      "No candidate is selected; the system abstains."
+    ],
+    "critical_risk_blocker": false,
+    "disqualified_candidate": false,
+    "reviewer": "demo-reviewer-1",
+    "decision_at": "2026-12-28T17:08:25.099516+00:00",
+    "comments": null,
+    "execution_authorized": false,
+    "confirmed_preconditions": []
+  },
+  "safety": {
+    "read_only": true,
+    "writes_performed": false,
+    "remediation_executed": false,
+    "approval_does_not_execute": true
+  },
+  "planning_usage": {
+    "cpu_ms": 0.0,
+    "elapsed_ms": 5.403,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "measurements": {
+    "capacity": {
+      "current": 16,
+      "deadline_ms": 1500,
+      "first_release_ms": 2000,
+      "last_arrival_ms": 0,
+      "limit": 26,
+      "max_hold_ms": 100,
+      "min_hold_ms": 100,
+      "requests": 108
+    },
+    "experiments": [],
+    "queue": {
+      "pool_17-a3e6ddcc6c45": {
+        "baseline": {
+          "capacity": 16,
+          "completed": 0,
+          "elapsed_ms": 1500,
+          "mean_wait_ms": 1500.0,
+          "peak_wait_ms": 1500,
+          "throughput_per_s": 0.0,
+          "timeouts": 108
+        },
+        "intervention": {
+          "capacity": 17,
+          "completed": 15,
+          "elapsed_ms": 1500,
+          "mean_wait_ms": 1388.889,
+          "peak_wait_ms": 1500,
+          "throughput_per_s": 10.0,
+          "timeouts": 93
+        },
+        "observed_timeouts": 108
+      },
+      "pool_26-570584e2532c": {
+        "baseline": {
+          "capacity": 16,
+          "completed": 0,
+          "elapsed_ms": 1500,
+          "mean_wait_ms": 1500.0,
+          "peak_wait_ms": 1500,
+          "throughput_per_s": 0.0,
+          "timeouts": 108
+        },
+        "intervention": {
+          "capacity": 26,
+          "completed": 108,
+          "elapsed_ms": 1100,
+          "mean_wait_ms": 490.741,
+          "peak_wait_ms": 1000,
+          "throughput_per_s": 98.1818,
+          "timeouts": 0
+        },
+        "observed_timeouts": 108
+      }
+    }
+  },
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Contributing at 2027-01-05T09:01:20Z on warehouse pool_exhaustion",
+    "Reproduced checkout expirations before evaluating capacity changes.",
+    "Checkout measurements ea03559db841862ba27ee0edcbc85be820fc6d52501d78ba90821f4b3a704df6",
+    "Selected pool_26-570584e2532c for independent review only.",
+    "No supported eligible intervention. Investigate further."
+  ],
+  "restrictions_applied": {
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "base_revision": "3def8823a7c204bc158f708bc3f5622bfcd5aadbd9200f17980bfb507b28b19b",
+    "decisions": [
+      {
+        "candidate_id": "pool_exhaustion-14f285d642ce",
+        "effect": "disqualify",
+        "assessment_ref": "E-8c4b7eefe59d"
+      },
+      {
+        "candidate_id": "lease_lifetime-c200843fa07a",
+        "effect": "disqualify",
+        "assessment_ref": "E-2e89a64951d0"
+      },
+      {
+        "candidate_id": "pool_17-a3e6ddcc6c45",
+        "effect": "disqualify",
+        "assessment_ref": "E-c27d13f79b43"
+      },
+      {
+        "candidate_id": "pool_26-570584e2532c",
+        "effect": "disqualify",
+        "assessment_ref": "E-5d1f13c6f0a2"
+      }
+    ]
+  },
+  "initial_assessment": {
+    "assessment_version": "risk-assessment/1.0",
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "masked-21339edd97b9",
+    "recommendation_id": "rec-05c9933e957c6c9a",
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "revision": "3def8823a7c204bc158f708bc3f5622bfcd5aadbd9200f17980bfb507b28b19b",
+    "handoff_digest": "603fcf7f3a0f02bccd98d0c93c33dfc594d97c22e9a4a25c7d24fc45b94d4799",
+    "assessments": [
+      {
+        "candidate_id": "pool_exhaustion-14f285d642ce",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 11,
+        "dimensions": [
+          {
+            "dimension": "availability",
+            "basis": "candidate wording indicates a possible exposure; confirm against source evidence"
+          }
+        ],
+        "factors": [
+          {
+            "code": "NO_VALIDATED_OUTCOME",
+            "level": "HIGH",
+            "reason": "The proposed intervention has no feasible observed or simulated validation in the handoff.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "REVIEW_DIMENSION_AVAILABILITY",
+            "level": "REVIEW",
+            "reason": "candidate wording indicates a possible exposure; confirm against source evidence",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-8c4b7eefe59d"
+      },
+      {
+        "candidate_id": "lease_lifetime-c200843fa07a",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 11,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NO_VALIDATED_OUTCOME",
+            "level": "HIGH",
+            "reason": "The proposed intervention has no feasible observed or simulated validation in the handoff.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-2e89a64951d0"
+      },
+      {
+        "candidate_id": "pool_17-a3e6ddcc6c45",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 10,
+        "dimensions": [
+          {
+            "dimension": "availability",
+            "basis": "candidate wording indicates a possible exposure; confirm against source evidence"
+          }
+        ],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVIEW_DIMENSION_AVAILABILITY",
+            "level": "REVIEW",
+            "reason": "candidate wording indicates a possible exposure; confirm against source evidence",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-c27d13f79b43"
+      },
+      {
+        "candidate_id": "pool_26-570584e2532c",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 10,
+        "dimensions": [
+          {
+            "dimension": "availability",
+            "basis": "candidate wording indicates a possible exposure; confirm against source evidence"
+          }
+        ],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVIEW_DIMENSION_AVAILABILITY",
+            "level": "REVIEW",
+            "reason": "candidate wording indicates a possible exposure; confirm against source evidence",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-5d1f13c6f0a2"
+      }
+    ],
+    "read_only": true,
+    "writes_performed": false
+  },
+  "assessment": {
+    "assessment_version": "risk-assessment/1.0",
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "masked-21339edd97b9",
+    "recommendation_id": "rec-05c9933e957c6c9a",
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0",
+    "handoff_digest": "70646b5fab1c25eef5b3fd2910a1985c3782c4ed2e668dafcd964e6320543b17",
+    "assessments": [
+      {
+        "candidate_id": "pool_exhaustion-14f285d642ce",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 11,
+        "dimensions": [
+          {
+            "dimension": "availability",
+            "basis": "candidate wording indicates a possible exposure; confirm against source evidence"
+          }
+        ],
+        "factors": [
+          {
+            "code": "NO_VALIDATED_OUTCOME",
+            "level": "HIGH",
+            "reason": "The proposed intervention has no feasible observed or simulated validation in the handoff.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "REVIEW_DIMENSION_AVAILABILITY",
+            "level": "REVIEW",
+            "reason": "candidate wording indicates a possible exposure; confirm against source evidence",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-5149a05c0012"
+      },
+      {
+        "candidate_id": "lease_lifetime-c200843fa07a",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 11,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NO_VALIDATED_OUTCOME",
+            "level": "HIGH",
+            "reason": "The proposed intervention has no feasible observed or simulated validation in the handoff.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-5bfabcec7d21"
+      },
+      {
+        "candidate_id": "pool_17-a3e6ddcc6c45",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 10,
+        "dimensions": [
+          {
+            "dimension": "availability",
+            "basis": "candidate wording indicates a possible exposure; confirm against source evidence"
+          }
+        ],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVIEW_DIMENSION_AVAILABILITY",
+            "level": "REVIEW",
+            "reason": "candidate wording indicates a possible exposure; confirm against source evidence",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-59ccb3d5169d"
+      },
+      {
+        "candidate_id": "pool_26-570584e2532c",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 10,
+        "dimensions": [
+          {
+            "dimension": "availability",
+            "basis": "candidate wording indicates a possible exposure; confirm against source evidence"
+          }
+        ],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "INTEGRITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Data integrity is not demonstrated as passing by the supplied validation result.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          },
+          {
+            "code": "REVIEW_DIMENSION_AVAILABILITY",
+            "level": "REVIEW",
+            "reason": "candidate wording indicates a possible exposure; confirm against source evidence",
+            "evidence_refs": [
+              "E-061816a3e976",
+              "E-06e7bfa6de2b",
+              "E-6fe414b89b8b",
+              "E-80177c992779",
+              "E-890df4009615",
+              "alert",
+              "checkout-sample"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-061816a3e976",
+          "E-06e7bfa6de2b",
+          "E-6fe414b89b8b",
+          "E-80177c992779",
+          "E-890df4009615",
+          "alert",
+          "checkout-sample"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-76e1067b3ab2"
+      }
+    ],
+    "read_only": true,
+    "writes_performed": false
+  },
+  "invalidated_ids": [],
+  "withdrawn_refs": [],
+  "diagnosis": {
+    "episodes": [
+      {
+        "at": "2027-01-05T09:01:20Z",
+        "causes": [
+          "pool_exhaustion"
+        ],
+        "component": "warehouse",
+        "evidence_ids": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615"
+        ],
+        "role": "contributing"
+      }
+    ],
+    "hypotheses": [
+      {
+        "assessment": "supported",
+        "counterevidence": [],
+        "hypothesis_id": "pool_exhaustion",
+        "support": [
+          "E-6fe414b89b8b",
+          "E-06e7bfa6de2b",
+          "E-061816a3e976",
+          "E-80177c992779",
+          "E-890df4009615"
+        ]
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "capacity",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "contract",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "cpu_saturation",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-06e7bfa6de2b",
+          "E-890df4009615"
+        ],
+        "hypothesis_id": "connection_failure",
+        "support": []
+      }
+    ],
+    "outcome": "incident"
+  },
+  "timeline": [
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "evidence_ref": "E-061816a3e976",
+      "source": "lineage",
+      "component": "warehouse"
+    },
+    {
+      "at": "2027-01-05T09:01:10Z",
+      "evidence_ref": "E-fb6e212faabd",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:15Z",
+      "evidence_ref": "E-8c3d86157b93",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-06e7bfa6de2b",
+      "source": "runs",
+      "component": "warehouse"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-6fe414b89b8b",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-80177c992779",
+      "source": "runs",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-890df4009615",
+      "source": "resources",
+      "component": "warehouse"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "alert",
+      "source": "alert",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "checkout-sample",
+      "source": "workload",
+      "component": "warehouse"
+    }
+  ],
+  "signal": {
+    "at": "2027-01-05T09:01:20Z",
+    "comparator": ">=",
+    "metric": "delivery_delay_seconds",
+    "observed": 20,
+    "target": "analytics",
+    "threshold": 10,
+    "window_start": "2027-01-05T09:01:10Z"
+  },
+  "title": "Database pool exhaustion",
+  "origin": "Synthetic lab",
+  "evidence_catalog": {
+    "E-061816a3e976": {
+      "source": "lineage",
+      "kind": "Observed",
+      "at": "2027-01-05T09:00:00Z",
+      "component": "warehouse",
+      "facts": {
+        "downstream": "analytics"
+      }
+    },
+    "E-06e7bfa6de2b": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "warehouse",
+      "facts": {
+        "rows_in": 108,
+        "rows_out": 0,
+        "outcome": "failed"
+      }
+    },
+    "E-6fe414b89b8b": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:00Z"
+      }
+    },
+    "E-80177c992779": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "rows_in": 108,
+        "rows_out": 0,
+        "outcome": "blocked"
+      }
+    },
+    "E-890df4009615": {
+      "source": "resources",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "warehouse",
+      "facts": {
+        "requested": 108,
+        "leased": 16,
+        "pool_size": 16,
+        "committed": 0,
+        "deadline_ms": 1500,
+        "wait_ms": 2000,
+        "sessions_free": 29,
+        "connect_errors": 0,
+        "rejected": 0
+      }
+    },
+    "E-8c3d86157b93": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:15Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:00Z"
+      }
+    },
+    "E-fb6e212faabd": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:10Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:00Z"
+      }
+    },
+    "alert": {
+      "source": "alert",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "observed": 20,
+        "threshold": 10,
+        "metric": "delivery_delay_seconds",
+        "comparator": ">="
+      }
+    },
+    "checkout-sample": {
+      "source": "workload",
+      "kind": "Synthetic",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "warehouse",
+      "facts": {
+        "counter_id": "E-890df4009615",
+        "max_pool": 26,
+        "timeouts": 108
+      }
+    }
+  },
+  "investigation_usage": {},
+  "review_number": 1,
+  "review_usage": {
+    "elapsed_ms": 16.554,
+    "cpu_ms": 0.0,
+    "peak_bytes": null,
+    "mode": "offline",
+    "external_calls": 0,
+    "estimated_usd": 0
+  },
+  "limitations": [
+    "Advice only. No change, deployment or rollback has been run.",
+    "Predictions are conditional on the retained inputs. End-to-end recovery is unmeasured.",
+    "Risk screening is heuristic. Only dependencies with retained evidence are shown.",
+    "Reviewer aliases are self-reported. This local history lasts for the review session.",
+    "Lab supplements are synthetic and apply only to this example."
+  ],
+  "history": [
+    {
+      "decision_id": "decision-2e6401ba6a60c5b5ece6ce4f",
+      "evidence_refs": [
+        "E-061816a3e976",
+        "E-06e7bfa6de2b",
+        "E-6fe414b89b8b",
+        "E-80177c992779",
+        "E-890df4009615",
+        "E-8c3d86157b93",
+        "E-fb6e212faabd",
+        "alert",
+        "checkout-sample"
+      ],
+      "confirmed_preconditions": [],
+      "binding": {
+        "handoff_digest": "70646b5fab1c25eef5b3fd2910a1985c3782c4ed2e668dafcd964e6320543b17",
+        "incident_id": "inc-db190b053321",
+        "investigation_id": "masked-21339edd97b9",
+        "recommendation_id": "rec-05c9933e957c6c9a",
+        "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+        "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0",
+        "selected_id": null,
+        "assessment_version": "risk-assessment/1.0",
+        "assessment_digest": "a890539ede55bcf7cccb3339e360cf8b622c6c0d0d76be4bb33f912247f9c958"
+      },
+      "action": "request_investigation",
+      "reviewer": "demo-reviewer-1",
+      "comments": "",
+      "decided_at": "2026-12-28T17:08:25.099516+00:00",
+      "execution_authorized": false,
+      "remediation_executed": false,
+      "writes_performed": false,
+      "current": true,
+      "review_number": 1
+    }
+  ]
+}

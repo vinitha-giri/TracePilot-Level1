@@ -1,0 +1,538 @@
+{
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-2da107cf18a1",
+    "recommendation_id": "rec-653ebfdfba7ffe87",
+    "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb",
+    "revision": "9612467aa92819321cffbe1720d8f7c5e9f048834e32a3b9b36c07898d3f97c1"
+  },
+  "assessment_digest": "7efd2bbdf1c42186f16690be4cbdcac97e384cbca04729b5fb03c53f9b97f10d",
+  "initial_assessment": {
+    "assessment_version": "risk-assessment/1.0",
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-2da107cf18a1",
+    "recommendation_id": "rec-653ebfdfba7ffe87",
+    "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb",
+    "revision": "1ab1cc67c688a8d758bd0fee564daa64a0d53bd9f8be32a0f5329703bd11af35",
+    "handoff_digest": "5b1343ee8ce5204f6a2ef5986bce549665e4a0aca2fee139abd4993e2794cf06",
+    "assessments": [
+      {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 12,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "INTEGRITY_FAILURE",
+            "level": "CRITICAL",
+            "reason": "The supplied validation result reports an integrity failure.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-000000000001",
+          "E-000000000002",
+          "E-000000000003",
+          "E-000000000004",
+          "E-000000000005",
+          "E-000000000006",
+          "alert",
+          "consumer-policy"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-a67b94c145db"
+      },
+      {
+        "candidate_id": "extend_filter-70c69b643cc5",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 12,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "OBSERVED_REGRESSION",
+            "level": "CRITICAL",
+            "reason": "The supplied replay reports one or more regressions.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-000000000001",
+          "E-000000000002",
+          "E-000000000003",
+          "E-000000000004",
+          "E-000000000005",
+          "E-000000000006",
+          "alert",
+          "consumer-policy"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-388627fcdd60"
+      }
+    ],
+    "read_only": true,
+    "writes_performed": false
+  },
+  "restrictions_applied": {
+    "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb",
+    "base_revision": "1ab1cc67c688a8d758bd0fee564daa64a0d53bd9f8be32a0f5329703bd11af35",
+    "decisions": [
+      {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "effect": "disqualify",
+        "assessment_ref": "E-a67b94c145db"
+      },
+      {
+        "candidate_id": "extend_filter-70c69b643cc5",
+        "effect": "disqualify",
+        "assessment_ref": "E-388627fcdd60"
+      }
+    ]
+  },
+  "final_assessment": {
+    "assessment_version": "risk-assessment/1.0",
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-2da107cf18a1",
+    "recommendation_id": "rec-653ebfdfba7ffe87",
+    "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb",
+    "revision": "9612467aa92819321cffbe1720d8f7c5e9f048834e32a3b9b36c07898d3f97c1",
+    "handoff_digest": "30845d81960740f569f56682c32544d0651f4b4aee805762a1bd711728aaf2aa",
+    "assessments": [
+      {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 12,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "INTEGRITY_FAILURE",
+            "level": "CRITICAL",
+            "reason": "The supplied validation result reports an integrity failure.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-000000000001",
+          "E-000000000002",
+          "E-000000000003",
+          "E-000000000004",
+          "E-000000000005",
+          "E-000000000006",
+          "alert",
+          "consumer-policy"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-a0d1644588d2"
+      },
+      {
+        "candidate_id": "extend_filter-70c69b643cc5",
+        "risk_level": "CRITICAL",
+        "confidence": "LOW",
+        "risk_score": 12,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "OBSERVED_REGRESSION",
+            "level": "CRITICAL",
+            "reason": "The supplied replay reports one or more regressions.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "MISSING_PRECONDITIONS_OR_EVIDENCE",
+            "level": "MEDIUM",
+            "reason": "The planner lists additional information needed before acting.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-000000000001",
+          "E-000000000002",
+          "E-000000000003",
+          "E-000000000004",
+          "E-000000000005",
+          "E-000000000006",
+          "alert",
+          "consumer-policy"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": true,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-99aabce32e9c"
+      }
+    ],
+    "read_only": true,
+    "writes_performed": false
+  },
+  "downstream_impacts": [
+    {
+      "candidate_id": "restore_filter-4ccef74b9d22",
+      "downstream_impact": {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "status": "PARTIAL",
+        "root_target": "stage",
+        "downstream_components": [
+          {
+            "component": "aggregate",
+            "depth": 1,
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-000000000002"
+            ]
+          }
+        ],
+        "edges_used": [
+          {
+            "source": "stage",
+            "target": "aggregate",
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-000000000002"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "unresolved_edges": [],
+        "evidence_refs": [
+          "E-000000000002"
+        ],
+        "read_only": true
+      }
+    },
+    {
+      "candidate_id": "extend_filter-70c69b643cc5",
+      "downstream_impact": {
+        "candidate_id": "extend_filter-70c69b643cc5",
+        "status": "PARTIAL",
+        "root_target": "stage",
+        "downstream_components": [
+          {
+            "component": "aggregate",
+            "depth": 1,
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-000000000002"
+            ]
+          }
+        ],
+        "edges_used": [
+          {
+            "source": "stage",
+            "target": "aggregate",
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-000000000002"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "unresolved_edges": [],
+        "evidence_refs": [
+          "E-000000000002"
+        ],
+        "read_only": true
+      }
+    }
+  ]
+}

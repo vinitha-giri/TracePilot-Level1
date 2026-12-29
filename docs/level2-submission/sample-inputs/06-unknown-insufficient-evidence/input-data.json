@@ -1,0 +1,145 @@
+{
+  "title": "Unknown incident",
+  "origin": "Synthetic lab",
+  "report": {
+    "alert": {
+      "at": "2027-01-05T09:01:20Z",
+      "comparator": ">=",
+      "metric": "delivery_delay_seconds",
+      "observed": 20,
+      "target": "analytics",
+      "threshold": 10,
+      "window_start": "2027-01-05T09:01:10Z"
+    },
+    "evidence": [
+      {
+        "record": {
+          "at": "2027-01-05T09:01:20Z",
+          "comparator": ">=",
+          "component": "analytics",
+          "id": "alert",
+          "metric": "delivery_delay_seconds",
+          "observed": 20,
+          "target": "analytics",
+          "threshold": 10,
+          "window_start": "2027-01-05T09:01:10Z"
+        },
+        "source": "alert"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:01:10Z",
+          "batch": "B-2db958ae6827",
+          "component": "analytics",
+          "delivered": 0,
+          "expected": 108,
+          "id": "E-fb6e212faabd",
+          "last_write_utc": "2027-01-05T09:01:00Z"
+        },
+        "source": "metrics"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:01:15Z",
+          "batch": "B-d32c58bbadcc",
+          "component": "analytics",
+          "delivered": 0,
+          "expected": 108,
+          "id": "E-8c3d86157b93",
+          "last_write_utc": "2027-01-05T09:01:00Z"
+        },
+        "source": "metrics"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:01:20Z",
+          "batch": "B-dedf0440a100",
+          "component": "analytics",
+          "delivered": 0,
+          "expected": 108,
+          "id": "E-6fe414b89b8b",
+          "last_write_utc": "2027-01-05T09:01:00Z"
+        },
+        "source": "metrics"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:00:00Z",
+          "component": "warehouse",
+          "downstream": "analytics",
+          "id": "E-061816a3e976"
+        },
+        "source": "lineage"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:00:00Z",
+          "component": "workers",
+          "downstream": "warehouse",
+          "id": "E-e475dc054cb6"
+        },
+        "source": "lineage"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:01:20Z",
+          "batch": "B-dedf0440a100",
+          "component": "analytics",
+          "expected_rows_out": 108,
+          "id": "E-80177c992779",
+          "outcome": "blocked",
+          "rows_in": 108,
+          "rows_out": 0,
+          "waiting_for": [
+            "warehouse"
+          ]
+        },
+        "source": "runs"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:01:20Z",
+          "batch": "B-dedf0440a100",
+          "component": "warehouse",
+          "expected_rows_out": 0,
+          "id": "E-b9b6dbc495a3",
+          "outcome": "blocked",
+          "rows_in": 0,
+          "rows_out": 0,
+          "waiting_for": [
+            "workers"
+          ]
+        },
+        "source": "runs"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:01:20Z",
+          "batch": "B-dedf0440a100",
+          "component": "workers",
+          "id": "E-dfe6b062e38e",
+          "outcome": "failed",
+          "rows_in": 108,
+          "rows_out": 0,
+          "waiting_for": []
+        },
+        "source": "runs"
+      },
+      {
+        "record": {
+          "at": "2027-01-05T09:01:20Z",
+          "batch": "B-dedf0440a100",
+          "component": "workers",
+          "cpu_pct": 49,
+          "deadline_ms": 5000,
+          "id": "E-b31294b8efce",
+          "runnable": 108,
+          "throttled_ms": 0
+        },
+        "source": "resources"
+      }
+    ]
+  },
+  "options": {},
+  "investigation_usage": {}
+}

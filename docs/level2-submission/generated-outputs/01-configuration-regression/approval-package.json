@@ -1,0 +1,1174 @@
+{
+  "package_version": "tracepilot-approval/1.0",
+  "generated_at": "2026-12-28T17:08:24.833351+00:00",
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-15ecff77af84",
+    "recommendation_id": "rec-7c9fb1deda930a4a",
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+    "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191"
+  },
+  "incident": {
+    "summary": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+    "domain": "Configuration",
+    "severity": "medium",
+    "diagnosis_confidence": "medium",
+    "verified_causes": [
+      {
+        "component": "stage",
+        "evidence_refs": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002",
+          "E-000000000001",
+          "alert"
+        ],
+        "mechanism": "configuration"
+      }
+    ],
+    "contributors": [],
+    "contradictions": [],
+    "uncertainty": [
+      "Simulation confidence covers counts under fixed input and rules. Business semantics depend on independent policy evidence."
+    ],
+    "missing": [],
+    "evidence_refs": [
+      "E-000000000001",
+      "E-000000000002",
+      "E-000000000003",
+      "E-000000000004",
+      "E-000000000005",
+      "E-000000000006",
+      "alert",
+      "consumer-policy"
+    ],
+    "affected_components": [
+      "aggregate",
+      "stage"
+    ],
+    "relationships": [
+      {
+        "evidence_refs": [
+          "E-000000000002"
+        ],
+        "relation": "feeds",
+        "source": "stage",
+        "target": "aggregate"
+      }
+    ]
+  },
+  "recommendation_state": {
+    "selected_id": "restore_filter-4ccef74b9d22",
+    "abstention": null,
+    "confidence": "low"
+  },
+  "selected_candidate": {
+    "recommendation": {
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "change": "Restore the previous band allowlist. Use the rule from E-000000000003.",
+      "confidence": "low",
+      "disposition": "eligible",
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "id": "restore_filter-4ccef74b9d22",
+      "justification": "The band filter on stage reduced accepted rows from 10 to 0 on this batch.",
+      "limitations": [
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery."
+      ],
+      "needed": [],
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "rank": 1,
+      "rationale": "Only eligible proposal. Residual 0 rows, integrity pass, scope 1. Independent downgrade applied.",
+      "reversible": null,
+      "risk_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "scope": 1,
+      "strategy": "restore_filter",
+      "target": "stage",
+      "validation": {
+        "confidence": "high",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 10,
+        "recovered_rows": 10,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested."
+        ],
+        "residual_rows": 0,
+        "unintended": 0
+      }
+    },
+    "risk_assessment": {
+      "candidate_id": "restore_filter-4ccef74b9d22",
+      "risk_level": "HIGH",
+      "confidence": "LOW",
+      "risk_score": 6,
+      "dimensions": [],
+      "factors": [
+        {
+          "code": "NON_PRODUCTION_VALIDATION",
+          "level": "MEDIUM",
+          "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+          "evidence_refs": [
+            "E-000000000001",
+            "E-000000000002",
+            "E-000000000003",
+            "E-000000000004",
+            "E-000000000005",
+            "E-000000000006",
+            "alert",
+            "consumer-policy"
+          ]
+        },
+        {
+          "code": "REVERSIBILITY_UNKNOWN",
+          "level": "MEDIUM",
+          "reason": "Reversibility has not been independently established.",
+          "evidence_refs": [
+            "E-000000000001",
+            "E-000000000002",
+            "E-000000000003",
+            "E-000000000004",
+            "E-000000000005",
+            "E-000000000006",
+            "alert",
+            "consumer-policy"
+          ]
+        },
+        {
+          "code": "UNVERIFIED_ASSUMPTIONS",
+          "level": "MEDIUM",
+          "reason": "The candidate depends on assumptions that require independent verification.",
+          "evidence_refs": [
+            "E-000000000001",
+            "E-000000000002",
+            "E-000000000003",
+            "E-000000000004",
+            "E-000000000005",
+            "E-000000000006",
+            "alert",
+            "consumer-policy"
+          ]
+        }
+      ],
+      "resolved_evidence_refs": [
+        "E-000000000001",
+        "E-000000000002",
+        "E-000000000003",
+        "E-000000000004",
+        "E-000000000005",
+        "E-000000000006",
+        "alert",
+        "consumer-policy"
+      ],
+      "unresolved_evidence_refs": [],
+      "contradictions_present": false,
+      "contradiction_count": 0,
+      "review_required": true,
+      "disqualify_recommendation": false,
+      "limitations": [
+        "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+        "No evidence of a hazard is not evidence that the change is safe."
+      ],
+      "assessment_ref": "E-8e7c2c8b930f"
+    },
+    "downstream_impact": {
+      "candidate_id": "restore_filter-4ccef74b9d22",
+      "status": "PARTIAL",
+      "root_target": "stage",
+      "downstream_components": [
+        {
+          "component": "aggregate",
+          "depth": 1,
+          "relation": "feeds",
+          "evidence_refs": [
+            "E-000000000002"
+          ]
+        }
+      ],
+      "edges_used": [
+        {
+          "source": "stage",
+          "target": "aggregate",
+          "relation": "feeds",
+          "evidence_refs": [
+            "E-000000000002"
+          ]
+        }
+      ],
+      "unresolved": [],
+      "unresolved_edges": [],
+      "evidence_refs": [
+        "E-000000000002"
+      ],
+      "read_only": true
+    },
+    "validation_plan": {
+      "candidate_id": "restore_filter-4ccef74b9d22",
+      "method_reported": "simulated",
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "hard_blockers": [],
+      "planner_validation": {
+        "confidence": "high",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 10,
+        "recovered_rows": 10,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested."
+        ],
+        "residual_rows": 0,
+        "unintended": 0
+      },
+      "steps": [
+        {
+          "step": 1,
+          "check": "Confirm the approved change scope and preconditions",
+          "success_criteria": "Every listed precondition is independently verified and the change scope matches the reviewed candidate.",
+          "evidence_refs": [
+            "E-000000000001",
+            "E-000000000002",
+            "E-000000000003",
+            "E-000000000004",
+            "E-000000000005",
+            "E-000000000006",
+            "alert",
+            "consumer-policy"
+          ],
+          "execution": "human-operated; not run by TracePilot"
+        },
+        {
+          "step": 2,
+          "check": "Review the planner's validation basis",
+          "success_criteria": "The simulated result, feasibility, integrity, row counts and limitations are reviewed against the original evidence.",
+          "evidence_refs": [
+            "E-000000000001",
+            "E-000000000002",
+            "E-000000000003",
+            "E-000000000004",
+            "E-000000000005",
+            "E-000000000006",
+            "alert",
+            "consumer-policy"
+          ],
+          "execution": "review existing evidence only"
+        },
+        {
+          "step": 3,
+          "check": "Observe service and data health after any separately authorized change",
+          "success_criteria": "Relevant service health, error rates, latency, throughput and data-quality indicators remain within the environment owner's documented thresholds.",
+          "evidence_refs": [
+            "E-000000000001",
+            "E-000000000002",
+            "E-000000000003",
+            "E-000000000004",
+            "E-000000000005",
+            "E-000000000006",
+            "alert",
+            "consumer-policy"
+          ],
+          "execution": "human-operated; thresholds must be supplied by the service owner"
+        },
+        {
+          "step": 4,
+          "check": "Compare post-change behaviour with the pre-change baseline",
+          "success_criteria": "The diagnosed symptom is resolved without new regressions, integrity failures or unexpected downstream effects.",
+          "evidence_refs": [
+            "E-000000000001",
+            "E-000000000002",
+            "E-000000000003",
+            "E-000000000004",
+            "E-000000000005",
+            "E-000000000006",
+            "alert",
+            "consumer-policy"
+          ],
+          "execution": "human-operated; no baseline is assumed by this plan"
+        }
+      ],
+      "blockers": [],
+      "required_before_approval": false,
+      "not_executed": true,
+      "writes_performed": false,
+      "confirmed_by": "demo-reviewer-1"
+    },
+    "rollback_plan": {
+      "candidate_id": "restore_filter-4ccef74b9d22",
+      "status": "UNKNOWN",
+      "summary": "Reversibility is unknown. A rollback procedure cannot be confirmed from the supplied handoff.",
+      "prerequisites": [
+        "Capture and verify the exact current configuration/state before any change.",
+        "Identify a tested restoration artifact and its owner.",
+        "Confirm whether data or external side effects can be reversed."
+      ],
+      "suggested_triggers": [
+        "A required validation criterion fails.",
+        "A new integrity, availability or security regression appears.",
+        "The observed blast radius exceeds the reviewed scope."
+      ],
+      "recovery_steps": [
+        "Stop further rollout through the separately authorized operational process.",
+        "Have the system owner restore the verified pre-change state, if a tested restoration path exists.",
+        "Re-check service health, data integrity and downstream dependencies.",
+        "Record the outcome and preserve evidence for follow-up investigation."
+      ],
+      "limitations": [
+        "No previous state, backup, snapshot, command or exact restoration value was inferred.",
+        "A rollback may not undo irreversible data or external side effects."
+      ],
+      "not_executed": true,
+      "writes_performed": false
+    }
+  },
+  "candidates": [
+    {
+      "recommendation": {
+        "assumptions": [
+          "Other pipeline stages remain unchanged."
+        ],
+        "change": "Restore the previous band allowlist. Use the rule from E-000000000003.",
+        "confidence": "low",
+        "disposition": "eligible",
+        "evidence_refs": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002",
+          "E-000000000001",
+          "alert",
+          "consumer-policy"
+        ],
+        "expected_effect": "Restore permitted output without accepting invalid records.",
+        "id": "restore_filter-4ccef74b9d22",
+        "justification": "The band filter on stage reduced accepted rows from 10 to 0 on this batch.",
+        "limitations": [
+          "Throughput and sampled key checks cannot establish business correctness or downstream delivery."
+        ],
+        "needed": [],
+        "preconditions": [
+          "Confirm intended policy and batch identity."
+        ],
+        "rank": 1,
+        "rationale": "Only eligible proposal. Residual 0 rows, integrity pass, scope 1. Independent downgrade applied.",
+        "reversible": null,
+        "risk_refs": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002",
+          "E-000000000001",
+          "alert",
+          "consumer-policy"
+        ],
+        "scope": 1,
+        "strategy": "restore_filter",
+        "target": "stage",
+        "validation": {
+          "confidence": "high",
+          "duplicates": 0,
+          "feasible": true,
+          "healthy_batches": 1,
+          "integrity": "pass",
+          "method": "simulated",
+          "observed_rows": 0,
+          "predicted_rows": 10,
+          "recovered_rows": 10,
+          "regressions": 0,
+          "remaining": [
+            "End-to-end delivery and other fields remain untested."
+          ],
+          "residual_rows": 0,
+          "unintended": 0
+        }
+      },
+      "risk_assessment": {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "risk_level": "HIGH",
+        "confidence": "LOW",
+        "risk_score": 6,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-000000000001",
+          "E-000000000002",
+          "E-000000000003",
+          "E-000000000004",
+          "E-000000000005",
+          "E-000000000006",
+          "alert",
+          "consumer-policy"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": false,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-8e7c2c8b930f"
+      },
+      "downstream_impact": {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "status": "PARTIAL",
+        "root_target": "stage",
+        "downstream_components": [
+          {
+            "component": "aggregate",
+            "depth": 1,
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-000000000002"
+            ]
+          }
+        ],
+        "edges_used": [
+          {
+            "source": "stage",
+            "target": "aggregate",
+            "relation": "feeds",
+            "evidence_refs": [
+              "E-000000000002"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "unresolved_edges": [],
+        "evidence_refs": [
+          "E-000000000002"
+        ],
+        "read_only": true
+      },
+      "validation_plan": {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "method_reported": "simulated",
+        "preconditions": [
+          "Confirm intended policy and batch identity."
+        ],
+        "hard_blockers": [],
+        "planner_validation": {
+          "confidence": "high",
+          "duplicates": 0,
+          "feasible": true,
+          "healthy_batches": 1,
+          "integrity": "pass",
+          "method": "simulated",
+          "observed_rows": 0,
+          "predicted_rows": 10,
+          "recovered_rows": 10,
+          "regressions": 0,
+          "remaining": [
+            "End-to-end delivery and other fields remain untested."
+          ],
+          "residual_rows": 0,
+          "unintended": 0
+        },
+        "steps": [
+          {
+            "step": 1,
+            "check": "Confirm the approved change scope and preconditions",
+            "success_criteria": "Every listed precondition is independently verified and the change scope matches the reviewed candidate.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ],
+            "execution": "human-operated; not run by TracePilot"
+          },
+          {
+            "step": 2,
+            "check": "Review the planner's validation basis",
+            "success_criteria": "The simulated result, feasibility, integrity, row counts and limitations are reviewed against the original evidence.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ],
+            "execution": "review existing evidence only"
+          },
+          {
+            "step": 3,
+            "check": "Observe service and data health after any separately authorized change",
+            "success_criteria": "Relevant service health, error rates, latency, throughput and data-quality indicators remain within the environment owner's documented thresholds.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ],
+            "execution": "human-operated; thresholds must be supplied by the service owner"
+          },
+          {
+            "step": 4,
+            "check": "Compare post-change behaviour with the pre-change baseline",
+            "success_criteria": "The diagnosed symptom is resolved without new regressions, integrity failures or unexpected downstream effects.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ],
+            "execution": "human-operated; no baseline is assumed by this plan"
+          }
+        ],
+        "blockers": [],
+        "required_before_approval": false,
+        "not_executed": true,
+        "writes_performed": false,
+        "confirmed_by": "demo-reviewer-1"
+      },
+      "rollback_plan": {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "status": "UNKNOWN",
+        "summary": "Reversibility is unknown. A rollback procedure cannot be confirmed from the supplied handoff.",
+        "prerequisites": [
+          "Capture and verify the exact current configuration/state before any change.",
+          "Identify a tested restoration artifact and its owner.",
+          "Confirm whether data or external side effects can be reversed."
+        ],
+        "suggested_triggers": [
+          "A required validation criterion fails.",
+          "A new integrity, availability or security regression appears.",
+          "The observed blast radius exceeds the reviewed scope."
+        ],
+        "recovery_steps": [
+          "Stop further rollout through the separately authorized operational process.",
+          "Have the system owner restore the verified pre-change state, if a tested restoration path exists.",
+          "Re-check service health, data integrity and downstream dependencies.",
+          "Record the outcome and preserve evidence for follow-up investigation."
+        ],
+        "limitations": [
+          "No previous state, backup, snapshot, command or exact restoration value was inferred.",
+          "A rollback may not undo irreversible data or external side effects."
+        ],
+        "not_executed": true,
+        "writes_performed": false
+      }
+    }
+  ],
+  "assessment_version": "risk-assessment/1.0",
+  "assessment_digest": "aafe74d3b3907bfa70201e9edfbd24cf5c0312c419cfb0daafc22bb0bc85362f",
+  "risk_feedback_for_planner": null,
+  "human_review": {
+    "required": true,
+    "status": "APPROVED",
+    "can_confirm": false,
+    "approval_ready": false,
+    "blockers": [],
+    "critical_risk_blocker": false,
+    "disqualified_candidate": false,
+    "reviewer": "demo-reviewer-1",
+    "decision_at": "2026-12-28T17:08:24.837835+00:00",
+    "comments": null,
+    "execution_authorized": false,
+    "confirmed_preconditions": [
+      "Confirm intended policy and batch identity."
+    ]
+  },
+  "safety": {
+    "read_only": true,
+    "writes_performed": false,
+    "remediation_executed": false,
+    "approval_does_not_execute": true
+  },
+  "planning_usage": {
+    "cpu_ms": 0.0,
+    "elapsed_ms": 3.7722,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "measurements": {
+    "experiments": [
+      {
+        "matrix": [
+          [
+            10,
+            0
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "role": "initiating"
+      }
+    ],
+    "queue": {}
+  },
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Initiating at 2026-12-17T11:46:00Z on stage configuration",
+    "Verified previous/current input by previous/current filter [[10, 0], [10, 0]].",
+    "Selected restore_filter-4ccef74b9d22 for independent review only.",
+    "Revised selection restore_filter-4ccef74b9d22"
+  ],
+  "restrictions_applied": {
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+    "base_revision": "b765e49097d123d5adb16778c6a36db800eb3a3df6eb3c72abdaf99c709d9991",
+    "decisions": [
+      {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "effect": "downgrade",
+        "assessment_ref": "E-76d478ef7238"
+      }
+    ]
+  },
+  "initial_assessment": {
+    "assessment_version": "risk-assessment/1.0",
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-15ecff77af84",
+    "recommendation_id": "rec-7c9fb1deda930a4a",
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+    "revision": "b765e49097d123d5adb16778c6a36db800eb3a3df6eb3c72abdaf99c709d9991",
+    "handoff_digest": "d3db010591410cb48c8f37ebf63afdb475dbb393268621807d4bcacc7ff464b7",
+    "assessments": [
+      {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "risk_level": "HIGH",
+        "confidence": "LOW",
+        "risk_score": 6,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-000000000001",
+          "E-000000000002",
+          "E-000000000003",
+          "E-000000000004",
+          "E-000000000005",
+          "E-000000000006",
+          "alert",
+          "consumer-policy"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": false,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-76d478ef7238"
+      }
+    ],
+    "read_only": true,
+    "writes_performed": false
+  },
+  "assessment": {
+    "assessment_version": "risk-assessment/1.0",
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-15ecff77af84",
+    "recommendation_id": "rec-7c9fb1deda930a4a",
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+    "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191",
+    "handoff_digest": "66a45ac5528b79376bcbf9c3a136216737b45ead9d7bebd782899f1b25e6691f",
+    "assessments": [
+      {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "risk_level": "HIGH",
+        "confidence": "LOW",
+        "risk_score": 6,
+        "dimensions": [],
+        "factors": [
+          {
+            "code": "NON_PRODUCTION_VALIDATION",
+            "level": "MEDIUM",
+            "reason": "Validation is analytical or simulated; production behaviour remains unproven.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "REVERSIBILITY_UNKNOWN",
+            "level": "MEDIUM",
+            "reason": "Reversibility has not been independently established.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          },
+          {
+            "code": "UNVERIFIED_ASSUMPTIONS",
+            "level": "MEDIUM",
+            "reason": "The candidate depends on assumptions that require independent verification.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ]
+          }
+        ],
+        "resolved_evidence_refs": [
+          "E-000000000001",
+          "E-000000000002",
+          "E-000000000003",
+          "E-000000000004",
+          "E-000000000005",
+          "E-000000000006",
+          "alert",
+          "consumer-policy"
+        ],
+        "unresolved_evidence_refs": [],
+        "contradictions_present": false,
+        "contradiction_count": 0,
+        "review_required": true,
+        "disqualify_recommendation": false,
+        "limitations": [
+          "Heuristic screening is not a substitute for an operator's environment-specific risk review.",
+          "No evidence of a hazard is not evidence that the change is safe."
+        ],
+        "assessment_ref": "E-8e7c2c8b930f"
+      }
+    ],
+    "read_only": true,
+    "writes_performed": false
+  },
+  "invalidated_ids": [],
+  "withdrawn_refs": [],
+  "diagnosis": {
+    "episodes": [
+      {
+        "at": "2026-12-17T11:46:00Z",
+        "causes": [
+          "configuration"
+        ],
+        "component": "stage",
+        "evidence_ids": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002"
+        ],
+        "role": "initiating"
+      }
+    ],
+    "hypotheses": [
+      {
+        "assessment": "supported",
+        "counterevidence": [],
+        "hypothesis_id": "configuration",
+        "support": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002"
+        ]
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "refusal",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "throughput",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-000000000004",
+          "E-000000000006"
+        ],
+        "hypothesis_id": "input_shift",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-000000000006"
+        ],
+        "hypothesis_id": "contract",
+        "support": []
+      }
+    ],
+    "outcome": "incident"
+  },
+  "timeline": [
+    {
+      "at": "2026-12-17T11:35:00Z",
+      "evidence_ref": "E-000000000002",
+      "source": "lineage",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:44:00Z",
+      "evidence_ref": "E-000000000003",
+      "source": "changes",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:45:00Z",
+      "evidence_ref": "E-000000000004",
+      "source": "runs",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:45:30Z",
+      "evidence_ref": "E-000000000005",
+      "source": "changes",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:46:00Z",
+      "evidence_ref": "E-000000000006",
+      "source": "runs",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T12:00:00Z",
+      "evidence_ref": "E-000000000001",
+      "source": "metrics",
+      "component": "aggregate"
+    },
+    {
+      "at": "2026-12-17T12:00:00Z",
+      "evidence_ref": "alert",
+      "source": "alert",
+      "component": "aggregate"
+    }
+  ],
+  "signal": {
+    "at": "2026-12-17T12:00:00Z",
+    "comparator": ">=",
+    "metric": "reported_lag_minutes",
+    "observed": 15,
+    "target": "aggregate",
+    "threshold": 15
+  },
+  "title": "Configuration regression",
+  "origin": "Synthetic lab",
+  "evidence_catalog": {
+    "E-000000000001": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "aggregate",
+      "facts": {
+        "last_write_utc": "2026-12-17T11:45:00Z"
+      }
+    },
+    "E-000000000002": {
+      "source": "lineage",
+      "kind": "Observed",
+      "at": "2026-12-17T11:35:00Z",
+      "component": "stage",
+      "facts": {
+        "downstream": "aggregate"
+      }
+    },
+    "E-000000000003": {
+      "source": "changes",
+      "kind": "Observed",
+      "at": "2026-12-17T11:44:00Z",
+      "component": "stage",
+      "facts": {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "field": "band"
+      }
+    },
+    "E-000000000004": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2026-12-17T11:45:00Z",
+      "component": "stage",
+      "facts": {
+        "rows_in": 10,
+        "rows_out": 10,
+        "outcome": "success",
+        "dimensions": {
+          "band": {
+            "A": 6,
+            "B": 4
+          }
+        }
+      }
+    },
+    "E-000000000005": {
+      "source": "changes",
+      "kind": "Observed",
+      "at": "2026-12-17T11:45:30Z",
+      "component": "stage",
+      "facts": {
+        "allowed": [],
+        "field": "band"
+      }
+    },
+    "E-000000000006": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2026-12-17T11:46:00Z",
+      "component": "stage",
+      "facts": {
+        "rows_in": 10,
+        "rows_out": 0,
+        "outcome": "success",
+        "dimensions": {
+          "band": {
+            "A": 6,
+            "B": 4
+          }
+        }
+      }
+    },
+    "alert": {
+      "source": "alert",
+      "kind": "Observed",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "aggregate",
+      "facts": {
+        "observed": 15,
+        "threshold": 15,
+        "metric": "reported_lag_minutes",
+        "comparator": ">="
+      }
+    },
+    "consumer-policy": {
+      "source": "policy",
+      "kind": "Synthetic",
+      "at": null,
+      "component": "stage",
+      "facts": {
+        "run_id": "E-000000000006",
+        "field": "band",
+        "permitted": [
+          "A",
+          "B"
+        ],
+        "aliases": {},
+        "identities": 10
+      }
+    }
+  },
+  "investigation_usage": {},
+  "review_number": 1,
+  "review_usage": {
+    "elapsed_ms": 9.818,
+    "cpu_ms": 15.625,
+    "peak_bytes": null,
+    "mode": "offline",
+    "external_calls": 0,
+    "estimated_usd": 0
+  },
+  "limitations": [
+    "Advice only. No change, deployment or rollback has been run.",
+    "Predictions are conditional on the retained inputs. End-to-end recovery is unmeasured.",
+    "Risk screening is heuristic. Only dependencies with retained evidence are shown.",
+    "Reviewer aliases are self-reported. This local history lasts for the review session.",
+    "Lab supplements are synthetic and apply only to this example."
+  ],
+  "history": [
+    {
+      "decision_id": "decision-6050678c032ff68785047561",
+      "evidence_refs": [
+        "E-000000000001",
+        "E-000000000002",
+        "E-000000000003",
+        "E-000000000004",
+        "E-000000000005",
+        "E-000000000006",
+        "alert",
+        "consumer-policy"
+      ],
+      "confirmed_preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "binding": {
+        "handoff_digest": "66a45ac5528b79376bcbf9c3a136216737b45ead9d7bebd782899f1b25e6691f",
+        "incident_id": "inc-dffecd0173fc",
+        "investigation_id": "inv-15ecff77af84",
+        "recommendation_id": "rec-7c9fb1deda930a4a",
+        "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+        "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191",
+        "selected_id": "restore_filter-4ccef74b9d22",
+        "assessment_version": "risk-assessment/1.0",
+        "assessment_digest": "aafe74d3b3907bfa70201e9edfbd24cf5c0312c419cfb0daafc22bb0bc85362f"
+      },
+      "action": "approve",
+      "reviewer": "demo-reviewer-1",
+      "comments": "",
+      "decided_at": "2026-12-28T17:08:24.837835+00:00",
+      "execution_authorized": false,
+      "remediation_executed": false,
+      "writes_performed": false,
+      "current": true,
+      "review_number": 1
+    }
+  ]
+}

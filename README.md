@@ -2,7 +2,7 @@
 
 TracePilot investigates an abnormal signal, compares repairs against retained evidence and asks a human to decide. **Approval records advice only.** The application has no remediation executor.
 
-IIT Madras FedEx SMART Center Hackathon · SHAASTRA 2027 · [Unified branch](https://github.com/Gopal1909/TracePilot-Level1/tree/level2-unified)
+IIT Madras FedEx SMART Center Hackathon · SHAASTRA 2027 · [Official repository](https://github.com/vinitha-giri/TracePilot-Level1) (`main` · PR #3 merged at `5ad2f2f`, latest verified `main` `e648b88`)
 
 ## Start the dashboard
 
@@ -90,7 +90,7 @@ The saved five-case Phase 4C comparison found **equal measured outcomes** for of
 
 | Evaluation | Observed Result |
 |---|---|
-| Unified Level 2 suite | **474/474** distinct tests passed, including the original 421, 26 teammate tests and 27 new integration tests |
+| Unified Level 2 suite | **490/490** passed on `main` (`e648b88`, including PR #4 approval tests); **474/474** on PR #3 (`5ad2f2f`, comprising 421 existing, 26 teammate, and 27 integration tests) |
 | Original regression suites | **225/225** profile and **206/206** shipment, with overlap |
 | Shipment replay (dev & robustness) | **9/9** dev & **44/44** robustness exact verdict/cause/proof (vs 6/9 & 32/44 without replay) |
 | Autonomous monitor (72 trials / 288 windows) | **60/60** incident windows detected (100% recall), **60/63** precision (3 stale alerts dismissed), **54/54** exact root-cause sets, **6/6** abstentions, **63/63** recoveries, **0** duplicates |
@@ -117,7 +117,18 @@ Original Level 1 contributions follow.
 - **Vinitha Giri** (`vinitha-giri/TracePilot-Level1@b6987d8`): OTLP/HTTP & Prometheus adapters, metric-profile verification, generic JSON bundle investigator, secret masking/injection checks, and review package.
 - **Vishwanath Venugopal** (`Gopal1909/Tracepilot@da163f0`): 11-component shipment simulator, autonomous monitoring, valid-time lineage, counterfactual replay & Shapley attribution, withdrawal explorer, and unified console.
 
-## Level 1 documentation
+## Level 2 submission package (Final)
+
+- [Level 2 Submission Index](docs/level2-submission/INDEX.md)
+- [Technical Design Document — Level 2 (4 pages)](docs/level2-submission/TracePilot-Technical-Design.pdf)
+- [Usage Declaration — Level 2 (PDF)](docs/level2-submission/TracePilot-Usage-Declaration.pdf) · [Markdown](docs/level2-submission/TracePilot-Usage-Declaration.md)
+- [Sample Incident Inputs (7 paired scenarios)](docs/level2-submission/sample-inputs/INDEX.md)
+- [Generated Approval Packages (JSON & script-free HTML), Diagnoses & Decision Traces (7 cases)](docs/level2-submission/generated-outputs/INDEX.md)
+- [Interactive Review Guide, FAQ Assessment & Package Fields](docs/Level2.md)
+
+*Large demonstration videos are distributed outside Git.*
+
+## Level 1 documentation (Archived Baseline)
 
 - [Technical Design Document (4 pages)](docs/TracePilot-Design.pdf)
 - [Presentation Deck](docs/TracePilot-Presentation.pdf)

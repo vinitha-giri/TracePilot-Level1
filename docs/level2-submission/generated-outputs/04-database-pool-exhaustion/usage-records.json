@@ -1,0 +1,28 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "masked-21339edd97b9",
+    "recommendation_id": "rec-05c9933e957c6c9a",
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0"
+  },
+  "investigation_usage": {},
+  "planning_usage": {
+    "cpu_ms": 0.0,
+    "elapsed_ms": 5.403,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "review_usage": {
+    "elapsed_ms": 16.554,
+    "cpu_ms": 0.0,
+    "peak_bytes": null,
+    "mode": "offline",
+    "external_calls": 0,
+    "estimated_usd": 0
+  },
+  "note": "Offline deterministic execution. 0 AI provider calls, 0 tokens, $0 cost."
+}

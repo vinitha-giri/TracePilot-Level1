@@ -1,0 +1,115 @@
+{
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-15ecff77af84",
+    "recommendation_id": "rec-7c9fb1deda930a4a",
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+    "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191"
+  },
+  "withdrawn_refs": [],
+  "evidence_catalog": {
+    "E-000000000001": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "aggregate",
+      "facts": {
+        "last_write_utc": "2026-12-17T11:45:00Z"
+      }
+    },
+    "E-000000000002": {
+      "source": "lineage",
+      "kind": "Observed",
+      "at": "2026-12-17T11:35:00Z",
+      "component": "stage",
+      "facts": {
+        "downstream": "aggregate"
+      }
+    },
+    "E-000000000003": {
+      "source": "changes",
+      "kind": "Observed",
+      "at": "2026-12-17T11:44:00Z",
+      "component": "stage",
+      "facts": {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "field": "band"
+      }
+    },
+    "E-000000000004": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2026-12-17T11:45:00Z",
+      "component": "stage",
+      "facts": {
+        "rows_in": 10,
+        "rows_out": 10,
+        "outcome": "success",
+        "dimensions": {
+          "band": {
+            "A": 6,
+            "B": 4
+          }
+        }
+      }
+    },
+    "E-000000000005": {
+      "source": "changes",
+      "kind": "Observed",
+      "at": "2026-12-17T11:45:30Z",
+      "component": "stage",
+      "facts": {
+        "allowed": [],
+        "field": "band"
+      }
+    },
+    "E-000000000006": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2026-12-17T11:46:00Z",
+      "component": "stage",
+      "facts": {
+        "rows_in": 10,
+        "rows_out": 0,
+        "outcome": "success",
+        "dimensions": {
+          "band": {
+            "A": 6,
+            "B": 4
+          }
+        }
+      }
+    },
+    "alert": {
+      "source": "alert",
+      "kind": "Observed",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "aggregate",
+      "facts": {
+        "observed": 15,
+        "threshold": 15,
+        "metric": "reported_lag_minutes",
+        "comparator": ">="
+      }
+    },
+    "consumer-policy": {
+      "source": "policy",
+      "kind": "Synthetic",
+      "at": null,
+      "component": "stage",
+      "facts": {
+        "run_id": "E-000000000006",
+        "field": "band",
+        "permitted": [
+          "A",
+          "B"
+        ],
+        "aliases": {},
+        "identities": 10
+      }
+    }
+  }
+}

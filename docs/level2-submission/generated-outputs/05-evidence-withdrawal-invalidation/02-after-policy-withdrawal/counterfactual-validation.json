@@ -1,0 +1,93 @@
+{
+  "binding": {
+    "incident_id": "masked-a5136edfaa5a",
+    "investigation_id": "inv-518b72b78296",
+    "recommendation_id": "rec-1ad22e6dfe4e3860",
+    "snapshot_id": "8fe2824fc834b193aabcb91d545949adab673bfdbb23382f5230e706b7eb87dc",
+    "revision": "5b3497300f4fcf5e256aeb2007f7502615c0d45c2be3515e477557126afc7f0e"
+  },
+  "measurements": {
+    "experiments": [
+      {
+        "matrix": [
+          [
+            120,
+            35
+          ],
+          [
+            85,
+            0
+          ]
+        ],
+        "role": "contributing"
+      }
+    ],
+    "queue": {}
+  },
+  "candidate_validations": [
+    {
+      "candidate_id": "historical_input-da6ce9f2c0bc",
+      "strategy": "historical_input",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "historical_replay",
+        "observed_rows": 0,
+        "predicted_rows": 35,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Current input remains unchanged."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "candidate_id": "verify_mapping-649737c9858d",
+      "strategy": "verify_mapping",
+      "validation": {
+        "confidence": "none",
+        "duplicates": null,
+        "feasible": false,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "unsupported",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Effect on delivery is unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "candidate_id": "restore_filter-1dc9c259e946",
+      "strategy": "restore_filter",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "unknown",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 85,
+        "recovered_rows": 85,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "35 rows below the historical output."
+        ],
+        "residual_rows": 35,
+        "unintended": null
+      }
+    }
+  ]
+}

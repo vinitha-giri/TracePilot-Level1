@@ -1,0 +1,64 @@
+{
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-15ecff77af84",
+    "recommendation_id": "rec-7c9fb1deda930a4a",
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+    "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191"
+  },
+  "reviewer_disclaimer": "All decisions in this sample package were recorded by simulated demonstration reviewer alias 'demo-reviewer-1' during offline submission generation. Approval grants zero execution permission.",
+  "human_review": {
+    "required": true,
+    "status": "APPROVED",
+    "can_confirm": false,
+    "approval_ready": false,
+    "blockers": [],
+    "critical_risk_blocker": false,
+    "disqualified_candidate": false,
+    "reviewer": "demo-reviewer-1",
+    "decision_at": "2026-12-28T17:08:24.837835+00:00",
+    "comments": null,
+    "execution_authorized": false,
+    "confirmed_preconditions": [
+      "Confirm intended policy and batch identity."
+    ]
+  },
+  "history": [
+    {
+      "decision_id": "decision-6050678c032ff68785047561",
+      "evidence_refs": [
+        "E-000000000001",
+        "E-000000000002",
+        "E-000000000003",
+        "E-000000000004",
+        "E-000000000005",
+        "E-000000000006",
+        "alert",
+        "consumer-policy"
+      ],
+      "confirmed_preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "binding": {
+        "handoff_digest": "66a45ac5528b79376bcbf9c3a136216737b45ead9d7bebd782899f1b25e6691f",
+        "incident_id": "inc-dffecd0173fc",
+        "investigation_id": "inv-15ecff77af84",
+        "recommendation_id": "rec-7c9fb1deda930a4a",
+        "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+        "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191",
+        "selected_id": "restore_filter-4ccef74b9d22",
+        "assessment_version": "risk-assessment/1.0",
+        "assessment_digest": "aafe74d3b3907bfa70201e9edfbd24cf5c0312c419cfb0daafc22bb0bc85362f"
+      },
+      "action": "approve",
+      "reviewer": "demo-reviewer-1",
+      "comments": "",
+      "decided_at": "2026-12-28T17:08:24.837835+00:00",
+      "execution_authorized": false,
+      "remediation_executed": false,
+      "writes_performed": false,
+      "current": true,
+      "review_number": 1
+    }
+  ]
+}

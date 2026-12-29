@@ -1,0 +1,110 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "masked-21339edd97b9",
+    "recommendation_id": "rec-05c9933e957c6c9a",
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0"
+  },
+  "withdrawn_refs": [],
+  "evidence_catalog": {
+    "E-061816a3e976": {
+      "source": "lineage",
+      "kind": "Observed",
+      "at": "2027-01-05T09:00:00Z",
+      "component": "warehouse",
+      "facts": {
+        "downstream": "analytics"
+      }
+    },
+    "E-06e7bfa6de2b": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "warehouse",
+      "facts": {
+        "rows_in": 108,
+        "rows_out": 0,
+        "outcome": "failed"
+      }
+    },
+    "E-6fe414b89b8b": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:00Z"
+      }
+    },
+    "E-80177c992779": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "rows_in": 108,
+        "rows_out": 0,
+        "outcome": "blocked"
+      }
+    },
+    "E-890df4009615": {
+      "source": "resources",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "warehouse",
+      "facts": {
+        "requested": 108,
+        "leased": 16,
+        "pool_size": 16,
+        "committed": 0,
+        "deadline_ms": 1500,
+        "wait_ms": 2000,
+        "sessions_free": 29,
+        "connect_errors": 0,
+        "rejected": 0
+      }
+    },
+    "E-8c3d86157b93": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:15Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:00Z"
+      }
+    },
+    "E-fb6e212faabd": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:10Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:00Z"
+      }
+    },
+    "alert": {
+      "source": "alert",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "observed": 20,
+        "threshold": 10,
+        "metric": "delivery_delay_seconds",
+        "comparator": ">="
+      }
+    },
+    "checkout-sample": {
+      "source": "workload",
+      "kind": "Synthetic",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "warehouse",
+      "facts": {
+        "counter_id": "E-890df4009615",
+        "max_pool": 26,
+        "timeouts": 108
+      }
+    }
+  }
+}
