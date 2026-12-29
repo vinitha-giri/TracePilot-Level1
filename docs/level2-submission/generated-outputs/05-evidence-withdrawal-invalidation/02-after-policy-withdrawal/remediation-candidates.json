@@ -1,0 +1,149 @@
+{
+  "binding": {
+    "incident_id": "masked-a5136edfaa5a",
+    "investigation_id": "inv-518b72b78296",
+    "recommendation_id": "rec-1ad22e6dfe4e3860",
+    "snapshot_id": "8fe2824fc834b193aabcb91d545949adab673bfdbb23382f5230e706b7eb87dc",
+    "revision": "5b3497300f4fcf5e256aeb2007f7502615c0d45c2be3515e477557126afc7f0e"
+  },
+  "selected_id": null,
+  "abstention": "No supported eligible intervention. Investigate further.",
+  "candidates": [
+    {
+      "id": "historical_input-da6ce9f2c0bc",
+      "strategy": "historical_input",
+      "target": "normalize",
+      "change": "Compare historical input under the current filter.",
+      "disposition": "diagnostic",
+      "rank": null,
+      "rationale": "Diagnostic control only. Cannot replace the affected batch.",
+      "expected_effect": "Isolate input sensitivity.",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "historical_replay",
+        "observed_rows": 0,
+        "predicted_rows": 35,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Current input remains unchanged."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      },
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ]
+    },
+    {
+      "id": "verify_mapping-649737c9858d",
+      "strategy": "verify_mapping",
+      "target": "normalize",
+      "change": "Obtain producer confirmation of category semantics.",
+      "disposition": "investigate",
+      "rank": null,
+      "rationale": "No supported normalization mapping.",
+      "expected_effect": "Resolve input drift.",
+      "validation": {
+        "confidence": "none",
+        "duplicates": null,
+        "feasible": false,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "unsupported",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Effect on delivery is unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      },
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ]
+    },
+    {
+      "id": "restore_filter-1dc9c259e946",
+      "strategy": "restore_filter",
+      "target": "normalize",
+      "change": "Restore the previous region allowlist. Use the rule from E-4b60db0cd5c4.",
+      "disposition": "investigate",
+      "rank": null,
+      "rationale": "Previous behavior alone cannot prove policy intent.",
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "unknown",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 85,
+        "recovered_rows": 85,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "35 rows below the historical output."
+        ],
+        "residual_rows": 35,
+        "unintended": null
+      },
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ]
+    }
+  ]
+}

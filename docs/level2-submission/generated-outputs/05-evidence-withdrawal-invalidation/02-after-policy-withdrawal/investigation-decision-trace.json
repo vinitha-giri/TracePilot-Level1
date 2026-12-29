@@ -1,0 +1,28 @@
+{
+  "binding": {
+    "incident_id": "masked-a5136edfaa5a",
+    "investigation_id": "inv-518b72b78296",
+    "recommendation_id": "rec-1ad22e6dfe4e3860",
+    "snapshot_id": "8fe2824fc834b193aabcb91d545949adab673bfdbb23382f5230e706b7eb87dc",
+    "revision": "5b3497300f4fcf5e256aeb2007f7502615c0d45c2be3515e477557126afc7f0e"
+  },
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Contributing at 2026-12-17T11:46:00Z on normalize input_shift, configuration",
+    "Verified previous/current input by previous/current filter [[120, 35], [85, 0]].",
+    "No supported eligible intervention. Investigate further.",
+    "No supported eligible intervention. Investigate further."
+  ],
+  "withdrawn_refs": [
+    "region-policy"
+  ],
+  "invalidated_ids": [
+    "combined-8299be330e87",
+    "restore_filter-1dc9c259e946"
+  ],
+  "recommendation_state": {
+    "selected_id": null,
+    "abstention": "No supported eligible intervention. Investigate further.",
+    "confidence": "none"
+  }
+}

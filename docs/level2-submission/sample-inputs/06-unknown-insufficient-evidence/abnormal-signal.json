@@ -1,0 +1,9 @@
+{
+  "at": "2027-01-05T09:01:20Z",
+  "comparator": ">=",
+  "metric": "delivery_delay_seconds",
+  "observed": 20,
+  "target": "analytics",
+  "threshold": 10,
+  "window_start": "2027-01-05T09:01:10Z"
+}

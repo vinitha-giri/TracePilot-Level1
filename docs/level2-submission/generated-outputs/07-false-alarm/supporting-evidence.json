@@ -1,0 +1,33 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-9cabd6aa3b35",
+    "recommendation_id": "rec-2e5255303cf107f6",
+    "snapshot_id": "4078dc4d8320ce37df5ecfaeff673b61a36e260ae6c1550ff3617b844e764acb",
+    "revision": "6bd7e0fe30e8d379604fdc9a010fe92692df8d93ed73d782d99850f33bb0e223"
+  },
+  "withdrawn_refs": [],
+  "evidence_catalog": {
+    "E-6f187489d8e6": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "last_write_utc": "2027-01-05T09:01:20Z"
+      }
+    },
+    "alert": {
+      "source": "alert",
+      "kind": "Observed",
+      "at": "2027-01-05T09:01:20Z",
+      "component": "analytics",
+      "facts": {
+        "observed": 20,
+        "threshold": 10,
+        "metric": "delivery_delay_seconds",
+        "comparator": ">="
+      }
+    }
+  }
+}

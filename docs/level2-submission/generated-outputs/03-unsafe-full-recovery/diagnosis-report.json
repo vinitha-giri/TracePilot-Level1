@@ -1,0 +1,178 @@
+{
+  "title": "Unsafe full recovery",
+  "origin": "Synthetic lab",
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-2da107cf18a1",
+    "recommendation_id": "rec-653ebfdfba7ffe87",
+    "snapshot_id": "a1dce0f6b7f6667e3ec9d6bca61d894276f1a5209dbc2bf6b4288bc83be686cb",
+    "revision": "9612467aa92819321cffbe1720d8f7c5e9f048834e32a3b9b36c07898d3f97c1"
+  },
+  "signal": {
+    "at": "2026-12-17T12:00:00Z",
+    "comparator": ">=",
+    "metric": "reported_lag_minutes",
+    "observed": 15,
+    "target": "aggregate",
+    "threshold": 15
+  },
+  "incident": {
+    "summary": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+    "domain": "Configuration",
+    "severity": "medium",
+    "diagnosis_confidence": "medium",
+    "verified_causes": [
+      {
+        "component": "stage",
+        "evidence_refs": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002",
+          "E-000000000001",
+          "alert"
+        ],
+        "mechanism": "configuration"
+      }
+    ],
+    "contributors": [],
+    "contradictions": [],
+    "uncertainty": [
+      "Simulation confidence covers counts under fixed input and rules. Business semantics depend on independent policy evidence."
+    ],
+    "missing": [],
+    "evidence_refs": [
+      "E-000000000001",
+      "E-000000000002",
+      "E-000000000003",
+      "E-000000000004",
+      "E-000000000005",
+      "E-000000000006",
+      "alert",
+      "consumer-policy"
+    ],
+    "affected_components": [
+      "aggregate",
+      "stage"
+    ],
+    "relationships": [
+      {
+        "evidence_refs": [
+          "E-000000000002"
+        ],
+        "relation": "feeds",
+        "source": "stage",
+        "target": "aggregate"
+      }
+    ]
+  },
+  "diagnosis": {
+    "episodes": [
+      {
+        "at": "2026-12-17T11:46:00Z",
+        "causes": [
+          "configuration"
+        ],
+        "component": "stage",
+        "evidence_ids": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002"
+        ],
+        "role": "initiating"
+      }
+    ],
+    "hypotheses": [
+      {
+        "assessment": "supported",
+        "counterevidence": [],
+        "hypothesis_id": "configuration",
+        "support": [
+          "E-000000000004",
+          "E-000000000006",
+          "E-000000000003",
+          "E-000000000005",
+          "E-000000000002"
+        ]
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "refusal",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "throughput",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-000000000004",
+          "E-000000000006"
+        ],
+        "hypothesis_id": "input_shift",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-000000000006"
+        ],
+        "hypothesis_id": "contract",
+        "support": []
+      }
+    ],
+    "outcome": "incident"
+  },
+  "timeline": [
+    {
+      "at": "2026-12-17T11:35:00Z",
+      "evidence_ref": "E-000000000002",
+      "source": "lineage",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:44:00Z",
+      "evidence_ref": "E-000000000003",
+      "source": "changes",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:45:00Z",
+      "evidence_ref": "E-000000000004",
+      "source": "runs",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:45:30Z",
+      "evidence_ref": "E-000000000005",
+      "source": "changes",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T11:46:00Z",
+      "evidence_ref": "E-000000000006",
+      "source": "runs",
+      "component": "stage"
+    },
+    {
+      "at": "2026-12-17T12:00:00Z",
+      "evidence_ref": "E-000000000001",
+      "source": "metrics",
+      "component": "aggregate"
+    },
+    {
+      "at": "2026-12-17T12:00:00Z",
+      "evidence_ref": "alert",
+      "source": "alert",
+      "component": "aggregate"
+    }
+  ],
+  "note": "Restore-filter recovers all 10 rows but introduces 4 unintended records outside policy. CRITICAL risk disqualifies it; extend-filter causes 1 healthy regression. Planner abstains; simulated reviewer rejects."
+}

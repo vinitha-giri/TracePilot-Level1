@@ -1,0 +1,104 @@
+{
+  "binding": {
+    "incident_id": "masked-a5136edfaa5a",
+    "investigation_id": "inv-518b72b78296",
+    "recommendation_id": "rec-1ad22e6dfe4e3860",
+    "snapshot_id": "8fe2824fc834b193aabcb91d545949adab673bfdbb23382f5230e706b7eb87dc",
+    "revision": "5b3497300f4fcf5e256aeb2007f7502615c0d45c2be3515e477557126afc7f0e"
+  },
+  "withdrawn_refs": [
+    "region-policy"
+  ],
+  "evidence_catalog": {
+    "E-1e92e4b6ab29": {
+      "source": "changes",
+      "kind": "Observed",
+      "at": "2026-12-17T11:45:45Z",
+      "component": "normalize",
+      "facts": {
+        "allowed": [
+          "SG",
+          "IND"
+        ],
+        "field": "region"
+      }
+    },
+    "E-1eb9ca157609": {
+      "source": "lineage",
+      "kind": "Observed",
+      "at": "2026-12-17T11:45:00Z",
+      "component": "normalize",
+      "facts": {
+        "downstream": "shipment_view"
+      }
+    },
+    "E-2bb19a4161cd": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2026-12-17T11:46:00Z",
+      "component": "normalize",
+      "facts": {
+        "rows_in": 120,
+        "rows_out": 0,
+        "outcome": "success",
+        "dimensions": {
+          "region": {
+            "IN": 85,
+            "SGP": 35
+          }
+        }
+      }
+    },
+    "E-4b60db0cd5c4": {
+      "source": "changes",
+      "kind": "Observed",
+      "at": "2026-12-17T11:42:00Z",
+      "component": "normalize",
+      "facts": {
+        "allowed": [
+          "IN",
+          "SG"
+        ],
+        "field": "region"
+      }
+    },
+    "E-4e05daf00d4b": {
+      "source": "runs",
+      "kind": "Observed",
+      "at": "2026-12-17T11:45:00Z",
+      "component": "normalize",
+      "facts": {
+        "rows_in": 120,
+        "rows_out": 120,
+        "outcome": "success",
+        "dimensions": {
+          "region": {
+            "IN": 85,
+            "SG": 35
+          }
+        }
+      }
+    },
+    "E-e3f04c8f3309": {
+      "source": "metrics",
+      "kind": "Observed",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "shipment_view",
+      "facts": {
+        "last_write_utc": "2026-12-17T11:45:00Z"
+      }
+    },
+    "alert": {
+      "source": "alert",
+      "kind": "Observed",
+      "at": "2026-12-17T12:00:00Z",
+      "component": "shipment_view",
+      "facts": {
+        "observed": 15,
+        "threshold": 15,
+        "metric": "reported_lag_minutes",
+        "comparator": ">="
+      }
+    }
+  }
+}

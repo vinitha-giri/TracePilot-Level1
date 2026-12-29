@@ -1,0 +1,46 @@
+{
+  "abstention": "False alarm. No operational change.",
+  "affected_components": [
+    "analytics"
+  ],
+  "candidates": [],
+  "contradictions": [],
+  "contributors": [],
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "False alarm. No operational change."
+  ],
+  "diagnosis_confidence": "high",
+  "domain": "Monitoring",
+  "evidence_refs": [
+    "E-6f187489d8e6",
+    "alert"
+  ],
+  "executed": false,
+  "incident_id": "inc-db190b053321",
+  "invalidated_ids": [],
+  "investigation_id": "inv-9cabd6aa3b35",
+  "missing": [],
+  "recommendation_confidence": "none",
+  "recommendation_id": "rec-2e5255303cf107f6",
+  "relationships": [],
+  "revision": "6bd7e0fe30e8d379604fdc9a010fe92692df8d93ed73d782d99850f33bb0e223",
+  "risk_feedback": null,
+  "schema_version": "1.0",
+  "selected_id": null,
+  "severity": "none",
+  "snapshot_id": "4078dc4d8320ce37df5ecfaeff673b61a36e260ae6c1550ff3617b844e764acb",
+  "summary": "Direct delivery delay seconds was 0.00 s against a 10 s limit. Signal window 09:01:10–09:01:20 UTC.",
+  "uncertainty": [],
+  "usage": {
+    "cpu_ms": 0.0,
+    "elapsed_ms": 0.8581,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "verified_causes": [],
+  "withdrawn_refs": []
+}

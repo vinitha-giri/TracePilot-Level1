@@ -1,0 +1,11 @@
+{
+  "case_id": "06-unknown-insufficient-evidence",
+  "dashboard_key": "example/unknown",
+  "title": "Unknown incident",
+  "origin": "Synthetic lab",
+  "simulated_reviewer_alias": "demo-reviewer-1",
+  "simulated_action": "request_investigation",
+  "offline_mode": true,
+  "ai_provider_calls": 0,
+  "note": "Simulated demonstration review action only. No remediation executed."
+}

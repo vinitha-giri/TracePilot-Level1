@@ -1,0 +1,11 @@
+{
+  "case_id": "04-database-pool-exhaustion",
+  "dashboard_key": "example/pool",
+  "title": "Database pool exhaustion",
+  "origin": "Synthetic lab",
+  "simulated_reviewer_alias": "demo-reviewer-1",
+  "simulated_action": "request_investigation",
+  "offline_mode": true,
+  "ai_provider_calls": 0,
+  "note": "Simulated demonstration review action only. No remediation executed."
+}

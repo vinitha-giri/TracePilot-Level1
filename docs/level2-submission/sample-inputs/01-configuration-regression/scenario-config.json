@@ -1,0 +1,11 @@
+{
+  "case_id": "01-configuration-regression",
+  "dashboard_key": "example/single",
+  "title": "Configuration regression",
+  "origin": "Synthetic lab",
+  "simulated_reviewer_alias": "demo-reviewer-1",
+  "simulated_action": "approve",
+  "offline_mode": true,
+  "ai_provider_calls": 0,
+  "note": "Simulated demonstration review action only. No remediation executed."
+}

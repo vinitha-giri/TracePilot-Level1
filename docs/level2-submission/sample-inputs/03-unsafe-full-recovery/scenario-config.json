@@ -1,0 +1,11 @@
+{
+  "case_id": "03-unsafe-full-recovery",
+  "dashboard_key": "example/unsafe",
+  "title": "Unsafe full recovery",
+  "origin": "Synthetic lab",
+  "simulated_reviewer_alias": "demo-reviewer-1",
+  "simulated_action": "reject",
+  "offline_mode": true,
+  "ai_provider_calls": 0,
+  "note": "Simulated demonstration review action only. No remediation executed."
+}

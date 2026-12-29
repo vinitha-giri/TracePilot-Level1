@@ -1,0 +1,24 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "masked-21339edd97b9",
+    "recommendation_id": "rec-05c9933e957c6c9a",
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0"
+  },
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Contributing at 2027-01-05T09:01:20Z on warehouse pool_exhaustion",
+    "Reproduced checkout expirations before evaluating capacity changes.",
+    "Checkout measurements ea03559db841862ba27ee0edcbc85be820fc6d52501d78ba90821f4b3a704df6",
+    "Selected pool_26-570584e2532c for independent review only.",
+    "No supported eligible intervention. Investigate further."
+  ],
+  "withdrawn_refs": [],
+  "invalidated_ids": [],
+  "recommendation_state": {
+    "selected_id": null,
+    "abstention": "No supported eligible intervention. Investigate further.",
+    "confidence": "none"
+  }
+}

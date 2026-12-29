@@ -1,0 +1,12 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-0e1ea6a751dd",
+    "recommendation_id": "rec-c9c9ee536384b9ec",
+    "snapshot_id": "e78f4c8166586d13ba6665eaf36e3e199695e3f3376ab5a7e934eb43ac518304",
+    "revision": "55976ee68cfdbfa7323c6b10c503f4d2ee33cc03a0932444477c4e98ad35d632"
+  },
+  "selected_id": null,
+  "abstention": "Investigate further. No unambiguous supported mechanism.",
+  "candidates": []
+}

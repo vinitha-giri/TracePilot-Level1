@@ -1,0 +1,138 @@
+{
+  "title": "Configuration regression",
+  "origin": "Synthetic lab",
+  "report": {
+    "alert": {
+      "at": "2026-12-17T12:00:00Z",
+      "comparator": ">=",
+      "metric": "reported_lag_minutes",
+      "observed": 15,
+      "target": "aggregate",
+      "threshold": 15
+    },
+    "evidence": [
+      {
+        "record": {
+          "at": "2026-12-17T12:00:00Z",
+          "comparator": ">=",
+          "component": "aggregate",
+          "id": "alert",
+          "metric": "reported_lag_minutes",
+          "observed": 15,
+          "target": "aggregate",
+          "threshold": 15
+        },
+        "source": "alert"
+      },
+      {
+        "record": {
+          "at": "2026-12-17T12:00:00Z",
+          "component": "aggregate",
+          "id": "E-000000000001",
+          "last_write_utc": "2026-12-17T11:45:00Z"
+        },
+        "source": "metrics"
+      },
+      {
+        "record": {
+          "at": "2026-12-17T11:35:00Z",
+          "component": "stage",
+          "downstream": "aggregate",
+          "id": "E-000000000002"
+        },
+        "source": "lineage"
+      },
+      {
+        "record": {
+          "allowed": [
+            "A",
+            "B"
+          ],
+          "at": "2026-12-17T11:44:00Z",
+          "component": "stage",
+          "field": "band",
+          "id": "E-000000000003"
+        },
+        "source": "changes"
+      },
+      {
+        "record": {
+          "allowed": [],
+          "at": "2026-12-17T11:45:30Z",
+          "component": "stage",
+          "field": "band",
+          "id": "E-000000000005"
+        },
+        "source": "changes"
+      },
+      {
+        "record": {
+          "applied_filter": "f2314439597c",
+          "at": "2026-12-17T11:45:00Z",
+          "component": "stage",
+          "dimensions": {
+            "band": {
+              "A": 6,
+              "B": 4
+            }
+          },
+          "id": "E-000000000004",
+          "outcome": "success",
+          "rows_in": 10,
+          "rows_out": 10
+        },
+        "source": "runs"
+      },
+      {
+        "record": {
+          "applied_filter": "4f53cda18c2b",
+          "at": "2026-12-17T11:46:00Z",
+          "component": "stage",
+          "dimensions": {
+            "band": {
+              "A": 6,
+              "B": 4
+            }
+          },
+          "id": "E-000000000006",
+          "outcome": "success",
+          "rows_in": 10,
+          "rows_out": 0
+        },
+        "source": "runs"
+      }
+    ]
+  },
+  "options": {
+    "policies": [
+      {
+        "aliases": {},
+        "component": "stage",
+        "field": "band",
+        "id": "consumer-policy",
+        "keys": {
+          "A": [
+            "A-0",
+            "A-1",
+            "A-2",
+            "A-3",
+            "A-4",
+            "A-5"
+          ],
+          "B": [
+            "B-0",
+            "B-1",
+            "B-2",
+            "B-3"
+          ]
+        },
+        "permitted": [
+          "A",
+          "B"
+        ],
+        "run_id": "E-000000000006"
+      }
+    ]
+  },
+  "investigation_usage": {}
+}

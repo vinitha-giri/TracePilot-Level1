@@ -1,0 +1,307 @@
+{
+  "abstention": "No supported eligible intervention. Investigate further.",
+  "affected_components": [
+    "normalize",
+    "shipment_view"
+  ],
+  "candidates": [
+    {
+      "assumptions": [
+        "Observed constraint persists."
+      ],
+      "change": "Compare historical input under the current filter.",
+      "confidence": "none",
+      "disposition": "diagnostic",
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "expected_effect": "Isolate input sensitivity.",
+      "id": "historical_input-da6ce9f2c0bc",
+      "justification": "Multiple factors account for the replayed loss.",
+      "limitations": [
+        "Historical data is not a repair."
+      ],
+      "needed": [
+        "Producer intent"
+      ],
+      "preconditions": [
+        "Hold the current rule fixed."
+      ],
+      "rank": null,
+      "rationale": "Diagnostic control only. Cannot replace the affected batch.",
+      "reversible": null,
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "scope": 1,
+      "strategy": "historical_input",
+      "target": "normalize",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "historical_replay",
+        "observed_rows": 0,
+        "predicted_rows": 35,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Current input remains unchanged."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "assumptions": [
+        "Observed constraint persists."
+      ],
+      "change": "Obtain producer confirmation of category semantics.",
+      "confidence": "none",
+      "disposition": "investigate",
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "expected_effect": "Resolve input drift.",
+      "id": "verify_mapping-649737c9858d",
+      "justification": "Multiple factors account for the replayed loss.",
+      "limitations": [
+        "No quantitative intervention model."
+      ],
+      "needed": [
+        "Observed-to-canonical mapping"
+      ],
+      "preconditions": [
+        "Establish a versioned equivalence."
+      ],
+      "rank": null,
+      "rationale": "No supported normalization mapping.",
+      "reversible": null,
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "scope": 1,
+      "strategy": "verify_mapping",
+      "target": "normalize",
+      "validation": {
+        "confidence": "none",
+        "duplicates": null,
+        "feasible": false,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "unsupported",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Effect on delivery is unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "change": "Restore the previous region allowlist. Use the rule from E-4b60db0cd5c4.",
+      "confidence": "none",
+      "disposition": "investigate",
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "id": "restore_filter-1dc9c259e946",
+      "justification": "Multiple factors account for the replayed loss.",
+      "limitations": [
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery."
+      ],
+      "needed": [
+        "Independent field contract and unique row identities"
+      ],
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "rank": null,
+      "rationale": "Previous behavior alone cannot prove policy intent.",
+      "reversible": null,
+      "risk_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "scope": 1,
+      "strategy": "restore_filter",
+      "target": "normalize",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "unknown",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 85,
+        "recovered_rows": 85,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "35 rows below the historical output."
+        ],
+        "residual_rows": 35,
+        "unintended": null
+      }
+    }
+  ],
+  "contradictions": [],
+  "contributors": [
+    {
+      "component": "normalize",
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "mechanism": "input_shift"
+    },
+    {
+      "component": "normalize",
+      "evidence_refs": [
+        "E-4e05daf00d4b",
+        "E-2bb19a4161cd",
+        "E-4b60db0cd5c4",
+        "E-1e92e4b6ab29",
+        "E-1eb9ca157609",
+        "E-e3f04c8f3309",
+        "alert"
+      ],
+      "mechanism": "configuration"
+    }
+  ],
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Contributing at 2026-12-17T11:46:00Z on normalize input_shift, configuration",
+    "Verified previous/current input by previous/current filter [[120, 35], [85, 0]].",
+    "No supported eligible intervention. Investigate further.",
+    "No supported eligible intervention. Investigate further."
+  ],
+  "diagnosis_confidence": "low",
+  "domain": "Pipeline",
+  "evidence_refs": [
+    "E-1e92e4b6ab29",
+    "E-1eb9ca157609",
+    "E-2bb19a4161cd",
+    "E-4b60db0cd5c4",
+    "E-4e05daf00d4b",
+    "E-e3f04c8f3309",
+    "alert"
+  ],
+  "executed": false,
+  "incident_id": "masked-a5136edfaa5a",
+  "invalidated_ids": [
+    "combined-8299be330e87",
+    "restore_filter-1dc9c259e946"
+  ],
+  "investigation_id": "inv-518b72b78296",
+  "missing": [
+    "Obtain independent evidence of intended values, filter policy and downstream delivery before assigning a unique operational cause."
+  ],
+  "recommendation_confidence": "none",
+  "recommendation_id": "rec-1ad22e6dfe4e3860",
+  "relationships": [
+    {
+      "evidence_refs": [
+        "E-1eb9ca157609"
+      ],
+      "relation": "feeds",
+      "source": "normalize",
+      "target": "shipment_view"
+    }
+  ],
+  "revision": "5b3497300f4fcf5e256aeb2007f7502615c0d45c2be3515e477557126afc7f0e",
+  "risk_feedback": {
+    "base_revision": "27aee4baff91a1ead61fb5f92f12af58a145b82588b244e62e174963d328d6c1",
+    "decisions": [
+      {
+        "assessment_ref": "E-a9090965512a",
+        "candidate_id": "historical_input-da6ce9f2c0bc",
+        "effect": "downgrade"
+      },
+      {
+        "assessment_ref": "E-d46a9ac8126c",
+        "candidate_id": "verify_mapping-649737c9858d",
+        "effect": "disqualify"
+      },
+      {
+        "assessment_ref": "E-971053becf4f",
+        "candidate_id": "restore_filter-1dc9c259e946",
+        "effect": "disqualify"
+      }
+    ],
+    "snapshot_id": "8fe2824fc834b193aabcb91d545949adab673bfdbb23382f5230e706b7eb87dc"
+  },
+  "schema_version": "1.0",
+  "selected_id": null,
+  "severity": "medium",
+  "snapshot_id": "8fe2824fc834b193aabcb91d545949adab673bfdbb23382f5230e706b7eb87dc",
+  "summary": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+  "uncertainty": [
+    "Simulation confidence covers counts under fixed input and rules. Business semantics depend on independent policy evidence.",
+    "The initiating cause is unresolved. Medium action confidence is conditional on the supplied policy, tested identities and healthy history.",
+    "Integrity or intervention effect remains unverified for some alternatives."
+  ],
+  "usage": {
+    "cpu_ms": 0.0,
+    "elapsed_ms": 0.7607,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "verified_causes": [],
+  "withdrawn_refs": [
+    "region-policy"
+  ]
+}

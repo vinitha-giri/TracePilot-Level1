@@ -1,0 +1,64 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-0e1ea6a751dd",
+    "recommendation_id": "rec-c9c9ee536384b9ec",
+    "snapshot_id": "e78f4c8166586d13ba6665eaf36e3e199695e3f3376ab5a7e934eb43ac518304",
+    "revision": "55976ee68cfdbfa7323c6b10c503f4d2ee33cc03a0932444477c4e98ad35d632"
+  },
+  "reviewer_disclaimer": "All decisions in this sample package were recorded by simulated demonstration reviewer alias 'demo-reviewer-1' during offline submission generation. Approval grants zero execution permission.",
+  "human_review": {
+    "required": true,
+    "status": "INVESTIGATION_REQUESTED",
+    "can_confirm": false,
+    "approval_ready": false,
+    "blockers": [
+      "No candidate is selected; the system abstains."
+    ],
+    "critical_risk_blocker": false,
+    "disqualified_candidate": false,
+    "reviewer": "demo-reviewer-1",
+    "decision_at": "2026-12-28T17:08:25.151522+00:00",
+    "comments": null,
+    "execution_authorized": false,
+    "confirmed_preconditions": []
+  },
+  "history": [
+    {
+      "decision_id": "decision-c37f6cbe1b7065dafe5d2344",
+      "evidence_refs": [
+        "E-061816a3e976",
+        "E-6fe414b89b8b",
+        "E-80177c992779",
+        "E-8c3d86157b93",
+        "E-b31294b8efce",
+        "E-b9b6dbc495a3",
+        "E-dfe6b062e38e",
+        "E-e475dc054cb6",
+        "E-fb6e212faabd",
+        "alert"
+      ],
+      "confirmed_preconditions": [],
+      "binding": {
+        "handoff_digest": "b3f62cda9a0c8d6c00377b8bf5cc2e428d25aa6d94a80ba744d866fc6c1423c6",
+        "incident_id": "inc-db190b053321",
+        "investigation_id": "inv-0e1ea6a751dd",
+        "recommendation_id": "rec-c9c9ee536384b9ec",
+        "snapshot_id": "e78f4c8166586d13ba6665eaf36e3e199695e3f3376ab5a7e934eb43ac518304",
+        "revision": "55976ee68cfdbfa7323c6b10c503f4d2ee33cc03a0932444477c4e98ad35d632",
+        "selected_id": null,
+        "assessment_version": "risk-assessment/1.0",
+        "assessment_digest": "8806412f5dcfa22bcecac17b987509d7a8198c30f5fb6409d859221079218329"
+      },
+      "action": "request_investigation",
+      "reviewer": "demo-reviewer-1",
+      "comments": "",
+      "decided_at": "2026-12-28T17:08:25.151522+00:00",
+      "execution_authorized": false,
+      "remediation_executed": false,
+      "writes_performed": false,
+      "current": true,
+      "review_number": 1
+    }
+  ]
+}

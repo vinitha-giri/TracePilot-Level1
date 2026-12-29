@@ -1,0 +1,59 @@
+{
+  "title": "False alarm",
+  "origin": "Synthetic lab",
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-9cabd6aa3b35",
+    "recommendation_id": "rec-2e5255303cf107f6",
+    "snapshot_id": "4078dc4d8320ce37df5ecfaeff673b61a36e260ae6c1550ff3617b844e764acb",
+    "revision": "6bd7e0fe30e8d379604fdc9a010fe92692df8d93ed73d782d99850f33bb0e223"
+  },
+  "signal": {
+    "at": "2027-01-05T09:01:20Z",
+    "comparator": ">=",
+    "metric": "delivery_delay_seconds",
+    "observed": 20,
+    "target": "analytics",
+    "threshold": 10,
+    "window_start": "2027-01-05T09:01:10Z"
+  },
+  "incident": {
+    "summary": "Direct delivery delay seconds was 0.00 s against a 10 s limit. Signal window 09:01:10–09:01:20 UTC.",
+    "domain": "Monitoring",
+    "severity": "none",
+    "diagnosis_confidence": "high",
+    "verified_causes": [],
+    "contributors": [],
+    "contradictions": [],
+    "uncertainty": [],
+    "missing": [],
+    "evidence_refs": [
+      "E-6f187489d8e6",
+      "alert"
+    ],
+    "affected_components": [
+      "analytics"
+    ],
+    "relationships": []
+  },
+  "diagnosis": {
+    "episodes": [],
+    "hypotheses": [],
+    "outcome": "false_alarm"
+  },
+  "timeline": [
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "E-6f187489d8e6",
+      "source": "metrics",
+      "component": "analytics"
+    },
+    {
+      "at": "2027-01-05T09:01:20Z",
+      "evidence_ref": "alert",
+      "source": "alert",
+      "component": "analytics"
+    }
+  ],
+  "note": "Alert disproven as a false alarm by direct measurement. Planner abstains with zero candidates and disabled Approve button. No approval decision fabricated."
+}

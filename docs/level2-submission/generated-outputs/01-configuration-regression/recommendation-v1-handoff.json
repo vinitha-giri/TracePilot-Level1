@@ -1,0 +1,153 @@
+{
+  "abstention": null,
+  "affected_components": [
+    "aggregate",
+    "stage"
+  ],
+  "candidates": [
+    {
+      "assumptions": [
+        "Other pipeline stages remain unchanged."
+      ],
+      "change": "Restore the previous band allowlist. Use the rule from E-000000000003.",
+      "confidence": "low",
+      "disposition": "eligible",
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "expected_effect": "Restore permitted output without accepting invalid records.",
+      "id": "restore_filter-4ccef74b9d22",
+      "justification": "The band filter on stage reduced accepted rows from 10 to 0 on this batch.",
+      "limitations": [
+        "Throughput and sampled key checks cannot establish business correctness or downstream delivery."
+      ],
+      "needed": [],
+      "preconditions": [
+        "Confirm intended policy and batch identity."
+      ],
+      "rank": 1,
+      "rationale": "Only eligible proposal. Residual 0 rows, integrity pass, scope 1. Independent downgrade applied.",
+      "reversible": null,
+      "risk_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert",
+        "consumer-policy"
+      ],
+      "scope": 1,
+      "strategy": "restore_filter",
+      "target": "stage",
+      "validation": {
+        "confidence": "high",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 10,
+        "recovered_rows": 10,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested."
+        ],
+        "residual_rows": 0,
+        "unintended": 0
+      }
+    }
+  ],
+  "contradictions": [],
+  "contributors": [],
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Initiating at 2026-12-17T11:46:00Z on stage configuration",
+    "Verified previous/current input by previous/current filter [[10, 0], [10, 0]].",
+    "Selected restore_filter-4ccef74b9d22 for independent review only.",
+    "Revised selection restore_filter-4ccef74b9d22"
+  ],
+  "diagnosis_confidence": "medium",
+  "domain": "Configuration",
+  "evidence_refs": [
+    "E-000000000001",
+    "E-000000000002",
+    "E-000000000003",
+    "E-000000000004",
+    "E-000000000005",
+    "E-000000000006",
+    "alert",
+    "consumer-policy"
+  ],
+  "executed": false,
+  "incident_id": "inc-dffecd0173fc",
+  "invalidated_ids": [],
+  "investigation_id": "inv-15ecff77af84",
+  "missing": [],
+  "recommendation_confidence": "low",
+  "recommendation_id": "rec-7c9fb1deda930a4a",
+  "relationships": [
+    {
+      "evidence_refs": [
+        "E-000000000002"
+      ],
+      "relation": "feeds",
+      "source": "stage",
+      "target": "aggregate"
+    }
+  ],
+  "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191",
+  "risk_feedback": {
+    "base_revision": "b765e49097d123d5adb16778c6a36db800eb3a3df6eb3c72abdaf99c709d9991",
+    "decisions": [
+      {
+        "assessment_ref": "E-76d478ef7238",
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "effect": "downgrade"
+      }
+    ],
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c"
+  },
+  "schema_version": "1.0",
+  "selected_id": "restore_filter-4ccef74b9d22",
+  "severity": "medium",
+  "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+  "summary": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+  "uncertainty": [
+    "Simulation confidence covers counts under fixed input and rules. Business semantics depend on independent policy evidence."
+  ],
+  "usage": {
+    "cpu_ms": 0.0,
+    "elapsed_ms": 3.7722,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "verified_causes": [
+    {
+      "component": "stage",
+      "evidence_refs": [
+        "E-000000000004",
+        "E-000000000006",
+        "E-000000000003",
+        "E-000000000005",
+        "E-000000000002",
+        "E-000000000001",
+        "alert"
+      ],
+      "mechanism": "configuration"
+    }
+  ],
+  "withdrawn_refs": []
+}

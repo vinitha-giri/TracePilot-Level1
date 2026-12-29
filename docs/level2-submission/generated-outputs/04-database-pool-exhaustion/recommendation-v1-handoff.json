@@ -1,0 +1,352 @@
+{
+  "abstention": "No supported eligible intervention. Investigate further.",
+  "affected_components": [
+    "analytics",
+    "warehouse"
+  ],
+  "candidates": [
+    {
+      "assumptions": [
+        "Observed constraint persists."
+      ],
+      "change": "Bound concurrent lease demand at the client pool.",
+      "confidence": "none",
+      "disposition": "rejected",
+      "evidence_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert"
+      ],
+      "expected_effect": "Reduce acquisition waits.",
+      "id": "pool_exhaustion-14f285d642ce",
+      "justification": "warehouse · all 16 leases held past the 1,500 ms checkout deadline.",
+      "limitations": [
+        "No quantitative intervention model."
+      ],
+      "needed": [
+        "Lease hold times and queue depth"
+      ],
+      "preconditions": [
+        "Queueing must fit the request deadline."
+      ],
+      "rank": null,
+      "rationale": "Disqualified by independent assessment.",
+      "reversible": null,
+      "risk_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert"
+      ],
+      "scope": 1,
+      "strategy": "pool_exhaustion",
+      "target": "warehouse",
+      "validation": {
+        "confidence": "none",
+        "duplicates": null,
+        "feasible": false,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "unvalidated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Effect on delivery is unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "assumptions": [
+        "Observed constraint persists."
+      ],
+      "change": "Shorten lease occupancy by releasing idle checkouts.",
+      "confidence": "none",
+      "disposition": "investigate",
+      "evidence_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert"
+      ],
+      "expected_effect": "Free held leases.",
+      "id": "lease_lifetime-c200843fa07a",
+      "justification": "warehouse · all 16 leases held past the 1,500 ms checkout deadline.",
+      "limitations": [
+        "No quantitative intervention model."
+      ],
+      "needed": [
+        "Checkout and release trace"
+      ],
+      "preconditions": [
+        "Establish idle checkouts in a lease trace."
+      ],
+      "rank": null,
+      "rationale": "Saturation alone does not prove idle or leaked leases.",
+      "reversible": null,
+      "risk_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert"
+      ],
+      "scope": 1,
+      "strategy": "lease_lifetime",
+      "target": "warehouse",
+      "validation": {
+        "confidence": "none",
+        "duplicates": null,
+        "feasible": false,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "unvalidated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Effect on delivery is unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "assumptions": [
+        "FCFS checkout, no retries, idle new leases and unchanged sampled hold times.",
+        "A checkout at its deadline expires. Each admitted operation releases one lease."
+      ],
+      "change": "Evaluate a client pool of 17 leases within the measured ceiling.",
+      "confidence": "none",
+      "disposition": "rejected",
+      "evidence_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert",
+        "checkout-sample"
+      ],
+      "expected_effect": "Timeouts 108 to 93, mean wait 1500.0 to 1388.889 ms, completed holds 0.0 to 10.0/s.",
+      "id": "pool_17-a3e6ddcc6c45",
+      "justification": "warehouse · all 16 leases held past the 1,500 ms checkout deadline.",
+      "limitations": [
+        "Throughput counts completed lease holds, not successful database writes."
+      ],
+      "needed": [
+        "Validate contention under concurrent database work"
+      ],
+      "preconditions": [
+        "Confirm the session allocation and service-time trace still apply."
+      ],
+      "rank": null,
+      "rationale": "Disqualified by independent assessment.",
+      "reversible": null,
+      "risk_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert",
+        "checkout-sample"
+      ],
+      "scope": 1,
+      "strategy": "pool_17",
+      "target": "warehouse",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "simulated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "93 checkout timeouts remain.",
+          "Database contention and write success remain unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "assumptions": [
+        "FCFS checkout, no retries, idle new leases and unchanged sampled hold times.",
+        "A checkout at its deadline expires. Each admitted operation releases one lease."
+      ],
+      "change": "Evaluate a client pool of 26 leases within the measured ceiling.",
+      "confidence": "none",
+      "disposition": "rejected",
+      "evidence_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert",
+        "checkout-sample"
+      ],
+      "expected_effect": "Timeouts 108 to 0, mean wait 1500.0 to 490.741 ms, completed holds 0.0 to 98.1818/s.",
+      "id": "pool_26-570584e2532c",
+      "justification": "warehouse · all 16 leases held past the 1,500 ms checkout deadline.",
+      "limitations": [
+        "Throughput counts completed lease holds, not successful database writes."
+      ],
+      "needed": [
+        "Validate contention under concurrent database work"
+      ],
+      "preconditions": [
+        "Confirm the session allocation and service-time trace still apply."
+      ],
+      "rank": null,
+      "rationale": "Disqualified by independent assessment.",
+      "reversible": null,
+      "risk_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert",
+        "checkout-sample"
+      ],
+      "scope": 1,
+      "strategy": "pool_26",
+      "target": "warehouse",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "simulated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "0 checkout timeouts remain.",
+          "Database contention and write success remain unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    }
+  ],
+  "contradictions": [],
+  "contributors": [],
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Contributing at 2027-01-05T09:01:20Z on warehouse pool_exhaustion",
+    "Reproduced checkout expirations before evaluating capacity changes.",
+    "Checkout measurements ea03559db841862ba27ee0edcbc85be820fc6d52501d78ba90821f4b3a704df6",
+    "Selected pool_26-570584e2532c for independent review only.",
+    "No supported eligible intervention. Investigate further."
+  ],
+  "diagnosis_confidence": "medium",
+  "domain": "Database",
+  "evidence_refs": [
+    "E-061816a3e976",
+    "E-06e7bfa6de2b",
+    "E-6fe414b89b8b",
+    "E-80177c992779",
+    "E-890df4009615",
+    "E-8c3d86157b93",
+    "E-fb6e212faabd",
+    "alert",
+    "checkout-sample"
+  ],
+  "executed": false,
+  "incident_id": "inc-db190b053321",
+  "invalidated_ids": [],
+  "investigation_id": "masked-21339edd97b9",
+  "missing": [],
+  "recommendation_confidence": "none",
+  "recommendation_id": "rec-05c9933e957c6c9a",
+  "relationships": [
+    {
+      "evidence_refs": [
+        "E-061816a3e976"
+      ],
+      "relation": "feeds",
+      "source": "warehouse",
+      "target": "analytics"
+    }
+  ],
+  "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0",
+  "risk_feedback": {
+    "base_revision": "3def8823a7c204bc158f708bc3f5622bfcd5aadbd9200f17980bfb507b28b19b",
+    "decisions": [
+      {
+        "assessment_ref": "E-8c4b7eefe59d",
+        "candidate_id": "pool_exhaustion-14f285d642ce",
+        "effect": "disqualify"
+      },
+      {
+        "assessment_ref": "E-2e89a64951d0",
+        "candidate_id": "lease_lifetime-c200843fa07a",
+        "effect": "disqualify"
+      },
+      {
+        "assessment_ref": "E-c27d13f79b43",
+        "candidate_id": "pool_17-a3e6ddcc6c45",
+        "effect": "disqualify"
+      },
+      {
+        "assessment_ref": "E-5d1f13c6f0a2",
+        "candidate_id": "pool_26-570584e2532c",
+        "effect": "disqualify"
+      }
+    ],
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea"
+  },
+  "schema_version": "1.0",
+  "selected_id": null,
+  "severity": "high",
+  "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+  "summary": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10–09:01:20 UTC.",
+  "uncertainty": [
+    "Integrity or intervention effect remains unverified for some alternatives."
+  ],
+  "usage": {
+    "cpu_ms": 0.0,
+    "elapsed_ms": 5.403,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "verified_causes": [
+    {
+      "component": "warehouse",
+      "evidence_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert"
+      ],
+      "mechanism": "pool_exhaustion"
+    }
+  ],
+  "withdrawn_refs": []
+}

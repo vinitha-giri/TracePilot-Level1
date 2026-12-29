@@ -1,0 +1,199 @@
+{
+  "title": "Joint contributors",
+  "origin": "Synthetic lab",
+  "binding": {
+    "incident_id": "masked-a5136edfaa5a",
+    "investigation_id": "inv-518b72b78296",
+    "recommendation_id": "rec-1ad22e6dfe4e3860",
+    "snapshot_id": "bfc24811fd89ec8fae16d191c8fe74c760f520a134c9f803a953c1a37d6e827c",
+    "revision": "6fc828d6b24e64e3468359c8ce58cc79c96eb356a6f8520b0ef6e3a75c95be79"
+  },
+  "signal": {
+    "at": "2026-12-17T12:00:00Z",
+    "comparator": ">=",
+    "metric": "reported_lag_minutes",
+    "observed": 15,
+    "target": "shipment_view",
+    "threshold": 15
+  },
+  "incident": {
+    "summary": "Direct lag is 15 min. The last write was at 11:45 UTC.",
+    "domain": "Pipeline",
+    "severity": "medium",
+    "diagnosis_confidence": "low",
+    "verified_causes": [],
+    "contributors": [
+      {
+        "component": "normalize",
+        "evidence_refs": [
+          "E-4e05daf00d4b",
+          "E-2bb19a4161cd",
+          "E-4b60db0cd5c4",
+          "E-1e92e4b6ab29",
+          "E-1eb9ca157609",
+          "E-e3f04c8f3309",
+          "alert"
+        ],
+        "mechanism": "input_shift"
+      },
+      {
+        "component": "normalize",
+        "evidence_refs": [
+          "E-4e05daf00d4b",
+          "E-2bb19a4161cd",
+          "E-4b60db0cd5c4",
+          "E-1e92e4b6ab29",
+          "E-1eb9ca157609",
+          "E-e3f04c8f3309",
+          "alert"
+        ],
+        "mechanism": "configuration"
+      }
+    ],
+    "contradictions": [],
+    "uncertainty": [
+      "Simulation confidence covers counts under fixed input and rules. Business semantics depend on independent policy evidence.",
+      "The initiating cause is unresolved. Medium action confidence is conditional on the supplied policy, tested identities and healthy history.",
+      "Integrity or intervention effect remains unverified for some alternatives."
+    ],
+    "missing": [
+      "Obtain independent evidence of intended values, filter policy and downstream delivery before assigning a unique operational cause."
+    ],
+    "evidence_refs": [
+      "E-1e92e4b6ab29",
+      "E-1eb9ca157609",
+      "E-2bb19a4161cd",
+      "E-4b60db0cd5c4",
+      "E-4e05daf00d4b",
+      "E-e3f04c8f3309",
+      "alert",
+      "region-policy"
+    ],
+    "affected_components": [
+      "normalize",
+      "shipment_view"
+    ],
+    "relationships": [
+      {
+        "evidence_refs": [
+          "E-1eb9ca157609"
+        ],
+        "relation": "feeds",
+        "source": "normalize",
+        "target": "shipment_view"
+      }
+    ]
+  },
+  "diagnosis": {
+    "episodes": [
+      {
+        "at": "2026-12-17T11:46:00Z",
+        "causes": [
+          "input_shift",
+          "configuration"
+        ],
+        "component": "normalize",
+        "evidence_ids": [
+          "E-4e05daf00d4b",
+          "E-2bb19a4161cd",
+          "E-4b60db0cd5c4",
+          "E-1e92e4b6ab29",
+          "E-1eb9ca157609"
+        ],
+        "role": "contributing"
+      }
+    ],
+    "hypotheses": [
+      {
+        "assessment": "supported",
+        "counterevidence": [],
+        "hypothesis_id": "input_shift",
+        "support": [
+          "E-4e05daf00d4b",
+          "E-2bb19a4161cd",
+          "E-4b60db0cd5c4",
+          "E-1e92e4b6ab29",
+          "E-1eb9ca157609"
+        ]
+      },
+      {
+        "assessment": "supported",
+        "counterevidence": [],
+        "hypothesis_id": "configuration",
+        "support": [
+          "E-4e05daf00d4b",
+          "E-2bb19a4161cd",
+          "E-4b60db0cd5c4",
+          "E-1e92e4b6ab29",
+          "E-1eb9ca157609"
+        ]
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "refusal",
+        "support": []
+      },
+      {
+        "assessment": "open",
+        "counterevidence": [],
+        "hypothesis_id": "throughput",
+        "support": []
+      },
+      {
+        "assessment": "weakened",
+        "counterevidence": [
+          "E-2bb19a4161cd"
+        ],
+        "hypothesis_id": "contract",
+        "support": []
+      }
+    ],
+    "outcome": "incident"
+  },
+  "timeline": [
+    {
+      "at": "2026-12-17T11:42:00Z",
+      "evidence_ref": "E-4b60db0cd5c4",
+      "source": "changes",
+      "component": "normalize"
+    },
+    {
+      "at": "2026-12-17T11:45:00Z",
+      "evidence_ref": "E-1eb9ca157609",
+      "source": "lineage",
+      "component": "normalize"
+    },
+    {
+      "at": "2026-12-17T11:45:00Z",
+      "evidence_ref": "E-4e05daf00d4b",
+      "source": "runs",
+      "component": "normalize"
+    },
+    {
+      "at": "2026-12-17T11:45:45Z",
+      "evidence_ref": "E-1e92e4b6ab29",
+      "source": "changes",
+      "component": "normalize"
+    },
+    {
+      "at": "2026-12-17T11:46:00Z",
+      "evidence_ref": "E-2bb19a4161cd",
+      "source": "runs",
+      "component": "normalize"
+    },
+    {
+      "at": "2026-12-17T12:00:00Z",
+      "evidence_ref": "E-e3f04c8f3309",
+      "source": "metrics",
+      "component": "shipment_view"
+    },
+    {
+      "at": "2026-12-17T12:00:00Z",
+      "evidence_ref": "alert",
+      "source": "alert",
+      "component": "shipment_view"
+    }
+  ],
+  "note": "Step 3: Evidence restored. Revision increments; prior approval remains permanently Invalidated and a fresh review is required."
+}

@@ -1,0 +1,137 @@
+{
+  "binding": {
+    "incident_id": "inc-dffecd0173fc",
+    "investigation_id": "inv-15ecff77af84",
+    "recommendation_id": "rec-7c9fb1deda930a4a",
+    "snapshot_id": "fcb9beec66c5f85d787ba2d260002d6c774798a0f8826cc22e26c5007db1e49c",
+    "revision": "a9aacc1d4ee3520ccd1b220ea1e49cce18e26e1228bb2fdfdff5e4ed2b8e4191"
+  },
+  "plans": [
+    {
+      "candidate_id": "restore_filter-4ccef74b9d22",
+      "validation_plan": {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "method_reported": "simulated",
+        "preconditions": [
+          "Confirm intended policy and batch identity."
+        ],
+        "hard_blockers": [],
+        "planner_validation": {
+          "confidence": "high",
+          "duplicates": 0,
+          "feasible": true,
+          "healthy_batches": 1,
+          "integrity": "pass",
+          "method": "simulated",
+          "observed_rows": 0,
+          "predicted_rows": 10,
+          "recovered_rows": 10,
+          "regressions": 0,
+          "remaining": [
+            "End-to-end delivery and other fields remain untested."
+          ],
+          "residual_rows": 0,
+          "unintended": 0
+        },
+        "steps": [
+          {
+            "step": 1,
+            "check": "Confirm the approved change scope and preconditions",
+            "success_criteria": "Every listed precondition is independently verified and the change scope matches the reviewed candidate.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ],
+            "execution": "human-operated; not run by TracePilot"
+          },
+          {
+            "step": 2,
+            "check": "Review the planner's validation basis",
+            "success_criteria": "The simulated result, feasibility, integrity, row counts and limitations are reviewed against the original evidence.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ],
+            "execution": "review existing evidence only"
+          },
+          {
+            "step": 3,
+            "check": "Observe service and data health after any separately authorized change",
+            "success_criteria": "Relevant service health, error rates, latency, throughput and data-quality indicators remain within the environment owner's documented thresholds.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ],
+            "execution": "human-operated; thresholds must be supplied by the service owner"
+          },
+          {
+            "step": 4,
+            "check": "Compare post-change behaviour with the pre-change baseline",
+            "success_criteria": "The diagnosed symptom is resolved without new regressions, integrity failures or unexpected downstream effects.",
+            "evidence_refs": [
+              "E-000000000001",
+              "E-000000000002",
+              "E-000000000003",
+              "E-000000000004",
+              "E-000000000005",
+              "E-000000000006",
+              "alert",
+              "consumer-policy"
+            ],
+            "execution": "human-operated; no baseline is assumed by this plan"
+          }
+        ],
+        "blockers": [],
+        "required_before_approval": false,
+        "not_executed": true,
+        "writes_performed": false,
+        "confirmed_by": "demo-reviewer-1"
+      },
+      "rollback_plan": {
+        "candidate_id": "restore_filter-4ccef74b9d22",
+        "status": "UNKNOWN",
+        "summary": "Reversibility is unknown. A rollback procedure cannot be confirmed from the supplied handoff.",
+        "prerequisites": [
+          "Capture and verify the exact current configuration/state before any change.",
+          "Identify a tested restoration artifact and its owner.",
+          "Confirm whether data or external side effects can be reversed."
+        ],
+        "suggested_triggers": [
+          "A required validation criterion fails.",
+          "A new integrity, availability or security regression appears.",
+          "The observed blast radius exceeds the reviewed scope."
+        ],
+        "recovery_steps": [
+          "Stop further rollout through the separately authorized operational process.",
+          "Have the system owner restore the verified pre-change state, if a tested restoration path exists.",
+          "Re-check service health, data integrity and downstream dependencies.",
+          "Record the outcome and preserve evidence for follow-up investigation."
+        ],
+        "limitations": [
+          "No previous state, backup, snapshot, command or exact restoration value was inferred.",
+          "A rollback may not undo irreversible data or external side effects."
+        ],
+        "not_executed": true,
+        "writes_performed": false
+      }
+    }
+  ]
+}

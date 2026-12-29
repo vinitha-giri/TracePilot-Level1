@@ -1,0 +1,56 @@
+{
+  "abstention": "Investigate further. No unambiguous supported mechanism.",
+  "affected_components": [
+    "analytics"
+  ],
+  "candidates": [],
+  "contradictions": [],
+  "contributors": [],
+  "decisions": [
+    "Recomputed incident and causal support from retained Level 1 observations.",
+    "Investigate further. No unambiguous supported mechanism."
+  ],
+  "diagnosis_confidence": "none",
+  "domain": "Monitoring",
+  "evidence_refs": [
+    "E-061816a3e976",
+    "E-6fe414b89b8b",
+    "E-80177c992779",
+    "E-8c3d86157b93",
+    "E-b31294b8efce",
+    "E-b9b6dbc495a3",
+    "E-dfe6b062e38e",
+    "E-e475dc054cb6",
+    "E-fb6e212faabd",
+    "alert"
+  ],
+  "executed": false,
+  "incident_id": "inc-db190b053321",
+  "invalidated_ids": [],
+  "investigation_id": "inv-0e1ea6a751dd",
+  "missing": [
+    "Recover operation counters or versioned contracts and applied rules for workers. The trace alone cannot identify the mechanism."
+  ],
+  "recommendation_confidence": "none",
+  "recommendation_id": "rec-c9c9ee536384b9ec",
+  "relationships": [],
+  "revision": "55976ee68cfdbfa7323c6b10c503f4d2ee33cc03a0932444477c4e98ad35d632",
+  "risk_feedback": null,
+  "schema_version": "1.0",
+  "selected_id": null,
+  "severity": "high",
+  "snapshot_id": "e78f4c8166586d13ba6665eaf36e3e199695e3f3376ab5a7e934eb43ac518304",
+  "summary": "Direct delivery delay seconds was 20.00 s against a 10 s limit. Signal window 09:01:10–09:01:20 UTC.",
+  "uncertainty": [],
+  "usage": {
+    "cpu_ms": 15.625,
+    "elapsed_ms": 6.6476,
+    "evidence_reads": 0,
+    "external_calls": 0,
+    "model_attempts": 0,
+    "peak_bytes": null,
+    "tokens": 0
+  },
+  "verified_causes": [],
+  "withdrawn_refs": []
+}

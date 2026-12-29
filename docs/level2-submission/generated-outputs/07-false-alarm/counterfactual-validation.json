@@ -1,0 +1,14 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "inv-9cabd6aa3b35",
+    "recommendation_id": "rec-2e5255303cf107f6",
+    "snapshot_id": "4078dc4d8320ce37df5ecfaeff673b61a36e260ae6c1550ff3617b844e764acb",
+    "revision": "6bd7e0fe30e8d379604fdc9a010fe92692df8d93ed73d782d99850f33bb0e223"
+  },
+  "measurements": {
+    "experiments": [],
+    "queue": {}
+  },
+  "candidate_validations": []
+}

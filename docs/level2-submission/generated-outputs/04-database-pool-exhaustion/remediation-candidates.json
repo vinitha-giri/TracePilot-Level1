@@ -1,0 +1,191 @@
+{
+  "binding": {
+    "incident_id": "inc-db190b053321",
+    "investigation_id": "masked-21339edd97b9",
+    "recommendation_id": "rec-05c9933e957c6c9a",
+    "snapshot_id": "a96e512fae9f2b9327449cfc72ec7bdfec9b4a08468e740c1a24ade0ebc018ea",
+    "revision": "0efb4abf122ac794424314dfb19d864bfbec003812b859486351e0d7f595add0"
+  },
+  "selected_id": null,
+  "abstention": "No supported eligible intervention. Investigate further.",
+  "candidates": [
+    {
+      "id": "pool_exhaustion-14f285d642ce",
+      "strategy": "pool_exhaustion",
+      "target": "warehouse",
+      "change": "Bound concurrent lease demand at the client pool.",
+      "disposition": "rejected",
+      "rank": null,
+      "rationale": "Disqualified by independent assessment.",
+      "expected_effect": "Reduce acquisition waits.",
+      "validation": {
+        "confidence": "none",
+        "duplicates": null,
+        "feasible": false,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "unvalidated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Effect on delivery is unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      },
+      "evidence_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert"
+      ],
+      "risk_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert"
+      ]
+    },
+    {
+      "id": "lease_lifetime-c200843fa07a",
+      "strategy": "lease_lifetime",
+      "target": "warehouse",
+      "change": "Shorten lease occupancy by releasing idle checkouts.",
+      "disposition": "investigate",
+      "rank": null,
+      "rationale": "Saturation alone does not prove idle or leaked leases.",
+      "expected_effect": "Free held leases.",
+      "validation": {
+        "confidence": "none",
+        "duplicates": null,
+        "feasible": false,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "unvalidated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Effect on delivery is unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      },
+      "evidence_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert"
+      ],
+      "risk_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert"
+      ]
+    },
+    {
+      "id": "pool_17-a3e6ddcc6c45",
+      "strategy": "pool_17",
+      "target": "warehouse",
+      "change": "Evaluate a client pool of 17 leases within the measured ceiling.",
+      "disposition": "rejected",
+      "rank": null,
+      "rationale": "Disqualified by independent assessment.",
+      "expected_effect": "Timeouts 108 to 93, mean wait 1500.0 to 1388.889 ms, completed holds 0.0 to 10.0/s.",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "simulated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "93 checkout timeouts remain.",
+          "Database contention and write success remain unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      },
+      "evidence_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert",
+        "checkout-sample"
+      ],
+      "risk_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert",
+        "checkout-sample"
+      ]
+    },
+    {
+      "id": "pool_26-570584e2532c",
+      "strategy": "pool_26",
+      "target": "warehouse",
+      "change": "Evaluate a client pool of 26 leases within the measured ceiling.",
+      "disposition": "rejected",
+      "rank": null,
+      "rationale": "Disqualified by independent assessment.",
+      "expected_effect": "Timeouts 108 to 0, mean wait 1500.0 to 490.741 ms, completed holds 0.0 to 98.1818/s.",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "simulated",
+        "observed_rows": null,
+        "predicted_rows": null,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "0 checkout timeouts remain.",
+          "Database contention and write success remain unmeasured."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      },
+      "evidence_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert",
+        "checkout-sample"
+      ],
+      "risk_refs": [
+        "E-6fe414b89b8b",
+        "E-06e7bfa6de2b",
+        "E-061816a3e976",
+        "E-80177c992779",
+        "E-890df4009615",
+        "alert",
+        "checkout-sample"
+      ]
+    }
+  ]
+}

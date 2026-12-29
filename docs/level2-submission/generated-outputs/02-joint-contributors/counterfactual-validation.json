@@ -1,0 +1,138 @@
+{
+  "binding": {
+    "incident_id": "masked-a5136edfaa5a",
+    "investigation_id": "inv-518b72b78296",
+    "recommendation_id": "rec-1ad22e6dfe4e3860",
+    "snapshot_id": "bfc24811fd89ec8fae16d191c8fe74c760f520a134c9f803a953c1a37d6e827c",
+    "revision": "6fc828d6b24e64e3468359c8ce58cc79c96eb356a6f8520b0ef6e3a75c95be79"
+  },
+  "measurements": {
+    "experiments": [
+      {
+        "matrix": [
+          [
+            120,
+            35
+          ],
+          [
+            85,
+            0
+          ]
+        ],
+        "role": "contributing"
+      }
+    ],
+    "queue": {}
+  },
+  "candidate_validations": [
+    {
+      "candidate_id": "historical_input-da6ce9f2c0bc",
+      "strategy": "historical_input",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": null,
+        "feasible": true,
+        "healthy_batches": 0,
+        "integrity": "unknown",
+        "method": "historical_replay",
+        "observed_rows": 0,
+        "predicted_rows": 35,
+        "recovered_rows": null,
+        "regressions": 0,
+        "remaining": [
+          "Current input remains unchanged."
+        ],
+        "residual_rows": null,
+        "unintended": null
+      }
+    },
+    {
+      "candidate_id": "restore_filter-1dc9c259e946",
+      "strategy": "restore_filter",
+      "validation": {
+        "confidence": "high",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 85,
+        "recovered_rows": 85,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "35 rows below the historical output."
+        ],
+        "residual_rows": 35,
+        "unintended": 0
+      }
+    },
+    {
+      "candidate_id": "extend_filter-bb712251db81",
+      "strategy": "extend_filter",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 85,
+        "recovered_rows": 85,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "35 rows below the historical output."
+        ],
+        "residual_rows": 35,
+        "unintended": 0
+      }
+    },
+    {
+      "candidate_id": "normalize-9b416d1d1343",
+      "strategy": "normalize",
+      "validation": {
+        "confidence": "medium",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 35,
+        "recovered_rows": 35,
+        "regressions": 1,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested.",
+          "85 rows below the historical output.",
+          "A healthy batch would change accepted categories or values."
+        ],
+        "residual_rows": 85,
+        "unintended": 0
+      }
+    },
+    {
+      "candidate_id": "combined-8299be330e87",
+      "strategy": "combined",
+      "validation": {
+        "confidence": "high",
+        "duplicates": 0,
+        "feasible": true,
+        "healthy_batches": 1,
+        "integrity": "pass",
+        "method": "simulated",
+        "observed_rows": 0,
+        "predicted_rows": 120,
+        "recovered_rows": 120,
+        "regressions": 0,
+        "remaining": [
+          "End-to-end delivery and other fields remain untested."
+        ],
+        "residual_rows": 0,
+        "unintended": 0
+      }
+    }
+  ]
+}
